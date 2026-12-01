@@ -12,7 +12,13 @@ from rhodium import *
 ##------------------------------------------------------------------------------
 
 # Parameters pulled from the paper describing each dike ring
-params = ("c", "b", "lam", "alpha", "eta", "zeta", "V0", "P0", "max_Pf")
+# (maybe adding another parameter for the weight of the dike ring ?
+# - based on the socioeconomic importance of the area protected by the dike ring)
+params = ("c", "b", "lam", "alpha", "eta", "zeta", "V0", "P0", "max_Pf") 
+# these parameters respectively mean: c = acceleration of sea-level rise, b = linear rate of sea-level rise, 
+# lam = ?, alpha = decrease of flood probability with dike height, eta = structural water-level rise,
+# zeta = increase of losses per cm of heigtening, V0 = initial value of the expected loss,
+# P0 = initial failure probability, max_Pf = maximum failure probability allowed for the ring
 raw_data = {
     10 : ( 16.6939, 0.6258, 0.0014, 0.033027, 0.320, 0.003774,  1564.9, 0.00044, 1/2000),
     11 : ( 42.6200, 1.7068, 0.0000, 0.032000, 0.320, 0.003469,  1700.1, 0.00117, 1/2000),
@@ -27,7 +33,7 @@ raw_data = {
     42 : ( 21.8254, 0.4625, 0.0019, 0.026194, 0.442, 0.001241,  1090.8, 0.00171, 1/1250),
     43 : (340.5081, 4.2975, 0.0043, 0.025321, 0.448, 0.002043, 19767.6, 0.00171, 1/1250),
     44 : ( 24.0977, 0.7300, 0.0054, 0.031651, 0.316, 0.003485, 37596.3, 0.00033, 1/1250),
-    45 : (  3.4375, 0.1375, 0.0069, 0.033027, 0.320, 0.002397, 10421.2, 0.00016, 1/1250),
+    45 : ( 3.4375, 0.1375, 0.0069, 0.033027, 0.320, 0.002397, 10421.2, 0.00016, 1/1250),
     47 : (  8.7813, 0.3513, 0.0026, 0.029000, 0.358, 0.003257,  1369.0, 0.00171, 1/1250),
     48 : ( 35.6250, 1.4250, 0.0063, 0.023019, 0.496, 0.003076,  7046.4, 0.00171, 1/1250),
     49 : ( 20.0000, 0.8000, 0.0046, 0.034529, 0.304, 0.003744,   823.3, 0.00171, 1/1250),
@@ -38,10 +44,21 @@ raw_data = {
 data = {i : {k : v for k, v in zip(params, raw_data[i])} for i in raw_data.keys()}
 
 # Set the ring we are analyzing
-ring = 15
-max_failure_probability = data[ring]["max_Pf"]
+ring = 15 # initially set to 15
+# (paper uses 15, but we can change this to any of the rings in the data dictionary)
+# (i guess we could analyse multiple rings at once, but that would require some changes to the model and the plotting functions.)
+# (the idea would be to have a list of rings, and then for each ring, we would have a list of dike heightenings and times, and then we would compute the total investment, total loss, total cost, and failure probabilities for each ring, and then we would sum them up to get the total investment, total loss, total cost, and failure probabilities for all rings combined.)
+# (this is a good way to take socioeconomic disparities into account, as some rings are more important than others, and we can weight them accordingly.)
+
+# Set the maximum failure probability for the ring we are analyzing, which is used in the constraints and in the plotting functions
+max_failure_probability = data[ring]["max_Pf"] 
 
 # Compute the investment cost to increase the dike height
+# (The investment cost is given by the formula in Table 1 of the paper,
+# which is an exponential function of the dike height increase and the original dike height. 
+# The parameters c, b, and lam are taken from Table 1 of the paper for the specific ring we are analyzing.
+# u and h0 are not parameters of the model, but are inputs to the function that computes the investment cost.)
+
 def exponential_investment_cost(u,     # increase in dike height
                                 h0,    # original height of the dike
                                 c,     # constant from Table 1
@@ -56,8 +73,18 @@ def exponential_investment_cost(u,     # increase in dike height
 def eijgenraam(Xs,                          # list of dike heightenings
                Ts,                          # time of dike heightenings
                T = 300,                     # planning horizon
+               # (should we change this?)
+               # (to compare short-term vs long-term policies?)
+               # (or to compare different rings with different planning horizons?)
                P0 = data[ring]["P0"],       # constant from Table 1
+               # (should we make this an uncertainty, like in Garner, Keller, 2018?)
+               # (this would make sense, as the initial failure probability is not known with certainty, and could vary depending on the specific dike ring and its condition.)
                V0 = data[ring]["V0"],       # constant from Table 1
+               # (It will get hard to add uncertainty to V0 estimation; we might yet want to weight them by the socioeconomic importance of the area protected by the dike ring, but that would require some additional data and analysis.)
+               
+               # (below are some parameters that are assumed to be known with certainty,
+               # but we could also make them uncertainties if we wanted to explore the sensitivity of the model
+               # to these parameters.)
                alpha = data[ring]["alpha"], # constant from Table 1
                delta = 0.04,                # discount rate, mentioned in Section 2.2
                eta = data[ring]["eta"],     # constant from Table 1
