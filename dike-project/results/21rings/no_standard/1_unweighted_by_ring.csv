@@ -1,0 +1,22 @@
+ring,name,first_raise_cm,first_year,n_raises,investment,loss,pf_after_first,max_pf,income,area,economy,standard
+10,Mastenbroek,58,46,5,10.2,29.8,"1/9,491","1/1,413",below average,rural,mostly residential,1/2000
+11,IJsseldelta,62,42,5,30.6,79.7,"1/4,043",1/562,below average,rural,mostly residential,1/2000
+15,Lopiker- en Krimpenerwaard,56,0,6,416.4,128.6,"1/12,139","1/1,802",below average,rural,mostly residential,1/2000
+16,Alblasserwaard en de Vijfheerenlanden,52,3,6,807.1,281.7,"1/15,778",1/833,below average,rural,mostly residential,1/2000
+22,Eiland van Dordrecht,54,13,5,196.6,111.7,"1/45,315","1/1,080",below average,urban,mostly residential,1/2000
+23,Biesbosch,56,56,5,8.7,11.4,"1/1,327",1/70,above average,rural,industrial,1/2000
+24,Land van Altena,62,8,7,195.2,101.9,"1/5,575",1/384,below average,rural,mostly residential,1/2000
+35,Donge,64,0,8,241.6,103.3,"1/5,109","1/1,110",below average,rural,industrial,1/2000
+38,Bommelerwaard,66,0,6,109.4,62.7,"1/3,110","1/1,846",below average,rural,industrial,1/1250
+41,Land van Maas en Waal,100,0,5,233.7,92.3,"1/7,357","1/3,916",below average,rural,mostly residential,1/1250
+42,Ooij en Millingen,72,15,5,38.4,40.9,"1/3,241",1/497,below average,rural,mostly residential,1/1250
+43,"Betuwe, Tieler- en Culemborgerwaarden",74,8,5,729.1,576.0,"1/3,478",1/540,below average,rural,mostly residential,1/1250
+44,Kromme Rijn,78,0,6,141.8,65.2,"1/35,782","1/21,701",above average,urban,industrial,1/1250
+45,Gelderse Vallei,62,0,6,21.8,11.6,"1/48,437","1/29,788",below average,urban,mostly residential,1/1250
+47,Arnhemse- en Velpsebroek,66,0,6,43.7,20.4,"1/3,965","1/2,335",below average,urban,mostly residential,1/1250
+48,Rijn en IJssel,58,0,8,227.7,175.4,"1/2,222","1/1,424",below average,rural,mostly residential,1/1250
+49,IJsselland,46,32,6,22.9,51.1,"1/2,046",1/422,below average,rural,mostly residential,1/1250
+50,Zutphen,96,0,6,42.3,11.2,"1/13,931","1/7,547",below average,urban,mostly residential,1/1250
+51,Gorssel,40,35,6,15.4,38.7,"1/1,713",1/407,above average,rural,mostly residential,1/1250
+52,Oost Veluwe,46,4,6,148.4,97.0,"1/2,955",1/566,below average,rural,mostly residential,1/1250
+53,Salland,86,0,5,232.9,74.6,"1/8,895","1/4,456",below average,rural,mostly residential,1/1250

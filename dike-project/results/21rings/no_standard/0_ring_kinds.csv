@@ -1,0 +1,22 @@
+ring,name,income_keur,density_per_km2,share_res,share_ind,income,area,economy,standard
+10,Mastenbroek,28.29,616,0.693,0.292,below average,rural,mostly residential,1/2000
+11,IJsseldelta,26.87,518,0.726,0.231,below average,rural,mostly residential,1/2000
+15,Lopiker- en Krimpenerwaard,30.74,672,0.738,0.235,below average,rural,mostly residential,1/2000
+16,Alblasserwaard en de Vijfheerenlanden,29.13,579,0.72,0.252,below average,rural,mostly residential,1/2000
+22,Eiland van Dordrecht,29.54,2444,0.762,0.214,below average,urban,mostly residential,1/2000
+23,Biesbosch,38.11,9,0.024,0.967,above average,rural,industrial,1/2000
+24,Land van Altena,29.48,348,0.754,0.23,below average,rural,mostly residential,1/2000
+35,Donge,29.64,808,0.66,0.303,below average,rural,industrial,1/2000
+38,Bommelerwaard,30.16,463,0.645,0.341,below average,rural,industrial,1/1250
+41,Land van Maas en Waal,29.07,785,0.721,0.254,below average,rural,mostly residential,1/1250
+42,Ooij en Millingen,30.05,402,0.834,0.151,below average,rural,mostly residential,1/1250
+43,"Betuwe, Tieler- en Culemborgerwaarden",29.85,605,0.707,0.267,below average,rural,mostly residential,1/1250
+44,Kromme Rijn,35.32,1325,0.618,0.337,above average,urban,industrial,1/1250
+45,Gelderse Vallei,30.42,1033,0.702,0.262,below average,urban,mostly residential,1/1250
+47,Arnhemse- en Velpsebroek,29.27,3848,0.721,0.217,below average,urban,mostly residential,1/1250
+48,Rijn en IJssel,28.56,537,0.71,0.262,below average,rural,mostly residential,1/1250
+49,IJsselland,30.68,212,0.735,0.222,below average,rural,mostly residential,1/1250
+50,Zutphen,28.86,1112,0.765,0.195,below average,urban,mostly residential,1/1250
+51,Gorssel,34.16,197,0.887,0.104,above average,rural,mostly residential,1/1250
+52,Oost Veluwe,29.42,389,0.752,0.215,below average,rural,mostly residential,1/1250
+53,Salland,29.49,586,0.735,0.223,below average,rural,mostly residential,1/1250

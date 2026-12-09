@@ -1,0 +1,16 @@
+case,weight,ring,name,first_raise_cm,first_year,n_raises,investment,loss,pf_after_first,max_pf
+e=0,1.0,11,IJsseldelta,62,42,5,30.6,79.7,"1/4,043",1/562
+e=0,1.0,16,Alblasserwaard en de Vijfheerenlanden,52,3,6,807.1,281.7,"1/15,778",1/833
+e=0,1.0,44,Kromme Rijn,78,0,6,141.8,65.2,"1/35,782","1/21,701"
+e=1.2,1.129,11,IJsseldelta,62,38,5,35.9,74.8,"1/4,212",1/585
+e=1.2,1.05,16,Alblasserwaard en de Vijfheerenlanden,52,3,6,812.5,276.5,"1/15,778",1/833
+e=1.2,0.906,44,Kromme Rijn,74,0,6,135.1,72.1,"1/31,527","1/19,312"
+e=2,1.228,11,IJsseldelta,62,36,5,39.0,72.1,"1/4,299",1/597
+e=2,1.085,16,Alblasserwaard en de Vijfheerenlanden,52,2,6,840.3,250.3,"1/16,482",1/870
+e=2,0.852,44,Kromme Rijn,74,0,6,133.7,73.8,"1/31,527","1/18,930"
+"e=1.2, gap x3",1.461,11,IJsseldelta,62,30,5,49.6,64.2,"1/4,571",1/635
+"e=1.2, gap x3",1.16,16,Alblasserwaard en de Vijfheerenlanden,52,1,6,874.6,219.9,"1/17,216",1/909
+"e=1.2, gap x3",0.759,44,Kromme Rijn,70,0,6,127.2,81.7,"1/27,778","1/16,847"
+"e=1.2, gap x5",1.921,11,IJsseldelta,62,21,5,71.0,51.3,"1/5,013",1/696
+"e=1.2, gap x5",1.286,16,Alblasserwaard en de Vijfheerenlanden,52,0,6,917.3,184.5,"1/17,984","1/1,861"
+"e=1.2, gap x5",0.654,44,Kromme Rijn,66,0,6,119.7,92.4,"1/24,474","1/14,695"

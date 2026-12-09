@@ -1,0 +1,11 @@
+start,seed,n_solutions,cost_gap_pct,frontier_gap_pct,budget_levels_reached_pct,seconds
+random,1,0,nan,nan,0,594
+random,2,0,nan,nan,0,2223
+random,3,0,nan,nan,0,71
+random,4,0,nan,nan,0,228
+random,5,0,nan,nan,0,93
+DP seeds,1,282,0.01,0.2,100,252
+DP seeds,2,275,0.01,0.2,94,73
+DP seeds,3,289,0.01,0.2,94,68
+DP seeds,4,284,0.01,0.2,100,62
+DP seeds,5,291,0.02,0.2,94,59
