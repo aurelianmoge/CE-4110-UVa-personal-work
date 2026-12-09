@@ -1,0 +1,17 @@
+weighted_losses,standards,planner,group,n_rings,investment e=0,investment e=1.2,"investment e=1.2, gap x5",change e=1.2 (%),"change e=1.2, gap x5 (%)"
+residential only,with standards,risk-neutral,below average,18,5519.9,5537.2,5584.7,0.3,1.2
+residential only,with standards,risk-neutral,above average,3,319.6,312.9,297.6,-2.1,-6.9
+residential only,with standards,risk-averse,below average,18,5944.8,5991.7,6217.3,0.8,4.6
+residential only,with standards,risk-averse,above average,3,329.9,324.7,306.8,-1.6,-7.0
+residential only,without standards,risk-neutral,below average,18,4277.8,4397.4,4774.0,2.8,11.6
+residential only,without standards,risk-neutral,above average,3,181.2,172.4,150.4,-4.9,-17.0
+residential only,without standards,risk-averse,below average,18,5462.5,5555.3,5939.2,1.7,8.7
+residential only,without standards,risk-averse,above average,3,213.7,205.3,177.7,-3.9,-16.9
+all losses,with standards,risk-neutral,below average,18,5519.9,5541.3,5643.3,0.4,2.2
+all losses,with standards,risk-neutral,above average,3,319.6,311.2,280.5,-2.6,-12.3
+all losses,with standards,risk-averse,below average,18,5944.8,6010.7,6313.3,1.1,6.2
+all losses,with standards,risk-averse,above average,3,329.9,320.7,288.6,-2.8,-12.5
+all losses,without standards,risk-neutral,below average,18,4277.8,4406.5,4973.9,3.0,16.3
+all losses,without standards,risk-neutral,above average,3,181.2,168.7,124.6,-6.9,-31.3
+all losses,without standards,risk-averse,below average,18,5462.5,5582.6,6063.0,2.2,11.0
+all losses,without standards,risk-averse,above average,3,213.7,197.6,145.8,-7.6,-31.8
