@@ -1,0 +1,10 @@
+case,policy,seed,investment,expected_weighted_loss,cvar95_weighted_loss,total_cost,expected_loss,worst_ring_reliability
+e=1.2,deterministic optimum,,3964.2,5866.9,49544.8,9831.1,5662.3,0.0
+e=1.2,"risk-neutral, DP benchmark",,4569.8,2201.8,4559.6,6771.6,2133.7,0.0
+e=1.2,"risk-averse (CVaR 95%), DP benchmark",,5760.6,1408.4,2328.2,7169.0,1366.5,0.0
+e=1.2,"risk-neutral, NSGAII",1,4569.8,2201.8,4559.6,6771.6,2133.7,0.0
+e=1.2,"risk-averse (CVaR 95%), NSGAII",1,5760.6,1408.4,2328.2,7169.0,1366.5,0.0
+e=1.2,"risk-neutral, NSGAII",2,4569.8,2201.8,4559.6,6771.6,2133.7,0.0
+e=1.2,"risk-averse (CVaR 95%), NSGAII",2,5760.6,1408.4,2328.2,7169.0,1366.5,0.0
+e=1.2,"risk-neutral, NSGAII",3,4569.8,2201.8,4559.5,6771.6,2133.7,0.0
+e=1.2,"risk-averse (CVaR 95%), NSGAII",3,5760.6,1408.4,2328.2,7169.0,1366.5,0.0
