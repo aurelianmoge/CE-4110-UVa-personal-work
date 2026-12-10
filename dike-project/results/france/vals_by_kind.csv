@@ -1,0 +1,9 @@
+standards,planner,group,vals,investment e=0,investment e=1.2,"investment e=1.2, gap x5",change e=1.2 (%),"change e=1.2, gap x5 (%)"
+no standard (French practice),risk-neutral,below average,Tours Authion,340.8,344.0,372.8,0.9,9.4
+no standard (French practice),risk-neutral,above average,Orléans Cisse,128.1,127.3,123.6,-0.6,-3.5
+no standard (French practice),risk-averse,below average,Tours Authion,427.0,432.3,452.6,1.2,6.0
+no standard (French practice),risk-averse,above average,Orléans Cisse,151.3,150.6,146.7,-0.5,-3.0
+Dutch-style 1/1250 standard,risk-neutral,below average,Tours Authion,408.2,410.8,429.1,0.6,5.1
+Dutch-style 1/1250 standard,risk-neutral,above average,Orléans Cisse,150.9,150.4,149.6,-0.3,-0.9
+Dutch-style 1/1250 standard,risk-averse,below average,Tours Authion,461.0,463.2,477.4,0.5,3.6
+Dutch-style 1/1250 standard,risk-averse,above average,Orléans Cisse,161.9,161.2,158.2,-0.4,-2.3
