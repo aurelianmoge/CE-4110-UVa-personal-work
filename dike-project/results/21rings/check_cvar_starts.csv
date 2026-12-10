@@ -1,0 +1,13 @@
+case,start,objective,investment,investment below average,investment above average,change below average (%),change above average (%)
+e=0,risk-neutral plan (default),8243.8,6274.7,5944.8,329.9,,
+e=0,highest water-level rise,8243.8,6274.7,5944.8,329.9,,
+e=0,random set 1,8243.8,6274.7,5944.8,329.9,,
+e=0,random set 2,8243.8,6274.7,5944.8,329.9,,
+e=0,random set 3,8243.8,6274.7,5944.8,329.9,,
+e=0,worst SOWs of the deterministic plan,8243.8,6274.7,5944.8,329.9,,
+"e=1.2, gap x5",risk-neutral plan (default),8587.4,6524.1,6217.3,306.8,4.6,-7.0
+"e=1.2, gap x5",highest water-level rise,8587.4,6524.1,6217.3,306.8,4.6,-7.0
+"e=1.2, gap x5",random set 1,8587.4,6524.1,6217.3,306.8,4.6,-7.0
+"e=1.2, gap x5",random set 2,8587.4,6524.1,6217.3,306.8,4.6,-7.0
+"e=1.2, gap x5",random set 3,8587.4,6524.1,6217.3,306.8,4.6,-7.0
+"e=1.2, gap x5",worst SOWs of the deterministic plan,8587.4,6524.1,6217.3,306.8,4.6,-7.0
