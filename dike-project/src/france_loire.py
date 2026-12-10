@@ -5,7 +5,15 @@ Calibration (see FR_SOURCES; flagged values are assumptions, tested in the sensi
   P0    1/170 per year: Loire danger study, failure probability "not negligible" beyond the ~170-year flood
   alpha fitted on the Orléans gauge: 4.60 m ~ 70-year, 5.60 m ~ 170-year, 5.75 m ~ 200-year flood
   V0    1000 M€: damages of an uncontrolled flood during a 100-year flood (older danger study) [price year unclear]
-  c, b, lam, zeta, eta: medians of the Dutch river rings 38-53 [ASSUMPTION: no French data found]
+  c, b, lam: from the French cost reference (Cerema / Eau France, "Coût des protections contre les inondations
+        fluviales", July 2014, p. 69; prices of March 2011): rebuilding a levee with earth and rock costs
+        600<800<1000 €/m for heights 1.5-5 m, 1000<1500<2000 €/m for 5-8 m, 2000<2500<3000 €/m for 8-10 m.
+        Fit cost per metre C(H) = exp(a + g*H) on the class midpoints. A raise of u cm on L metres of levee:
+        b = L*C'(H0) per cm, lam = g per cm, c = fixed part = share*L*C(H0)
+        L = 42 km of Val d'Orléans levees; H0 = 6.5 m [ASSUMPTION, tested 4 and 8 m];
+        share = 10% [ASSUMPTION: site installation 2-8% (p. 93) plus studies; tested: every raise = full rebuild]
+  eta   0 cm/yr: no clear trend expected in Loire flood levels (Explore2 "uncertain"); Dutch river median tested
+  zeta  median of the Dutch river rings 38-53 [ASSUMPTION]
   max_Pf: France has no national standard; a Dutch-style 1/1250 standard is tested as a policy option
 Run from dike-project: ../venv/bin/python src/france_loire.py   (--plot-only: redraw the figure from comparison.csv)
 Writes results/france/comparison.csv, sensitivity.csv and fig_france_vs_nl.png"""
@@ -23,8 +31,17 @@ FR = 900                                          # id of the French ring
 river = [38, 41, 42, 43, 44, 45, 47, 48, 49, 50, 51, 52, 53]
 gauge = np.array([[460, 70], [560, 170], [575, 200]])          # cm at Orléans gauge, return period (yr)
 alpha_fr = np.polyfit(gauge[:, 0], np.log(gauge[:, 1]), 1)[0]  # ln(return period) linear in height
-fr = dict(P0=1/170, alpha=float(alpha_fr), V0=1000.0, max_Pf=1/1250,
-          **{k: float(np.median([data[r][k] for r in river])) for k in ("c", "b", "lam", "zeta", "eta")})
+cost_classes = np.array([[3.25, 800], [6.5, 1500], [9.0, 2500]])  # height (m), median €/m (class midpoints)
+g_fit, a_fit = np.polyfit(cost_classes[:, 0], np.log(cost_classes[:, 1]), 1)
+length_m = 42_000
+
+def fr_costs(H0=6.5, share=0.10):
+    """c (M€), b (M€/cm), lam (1/cm) for the Val d'Orléans levees of height H0 (m)."""
+    C = math.exp(a_fit + g_fit*H0)                # €/m of levee
+    return dict(c=share*length_m*C/1e6, b=length_m*g_fit*C/100/1e6, lam=g_fit/100)
+
+fr = dict(P0=1/170, alpha=float(alpha_fr), V0=1000.0, max_Pf=1/1250, eta=0.0,
+          zeta=float(np.median([data[r]["zeta"] for r in river])), **fr_costs())
 rng = np.random.default_rng(900)                  # own draws for the French ring; eta factor shared (common climate)
 u.f_P0[FR] = np.exp(rng.uniform(math.log(0.5), math.log(2), n_sows))
 u.f_V0[FR] = rng.uniform(0.7, 1.3, n_sows)
@@ -78,9 +95,11 @@ def main():
 
     # sensitivity of the French result to the assumptions
     sens = []
-    for label, change in (("base", {}), ("costs x0.5", dict(c=fr["c"]*0.5, b=fr["b"]*0.5)), ("costs x2", dict(c=fr["c"]*2, b=fr["b"]*2)),
-                          ("no water-level rise (eta=0)", dict(eta=0.0)), ("V0 x2", dict(V0=fr["V0"]*2)),
-                          ("P0 = 1/70", dict(P0=1/70)), ("Dutch river alpha", dict(alpha=float(np.median([data[r]["alpha"] for r in river]))))):
+    dutch = lambda keys: {k: float(np.median([data[r][k] for r in river])) for k in keys}
+    for label, change in (("base", {}), ("levee height 4 m", fr_costs(H0=4.0)), ("levee height 8 m", fr_costs(H0=8.0)),
+                          ("every raise = full rebuild", fr_costs(share=1.0)), ("Dutch river costs (previous run)", dutch(("c", "b", "lam"))),
+                          ("rising flood levels (Dutch river eta)", dutch(("eta",))), ("V0 x2", dict(V0=fr["V0"]*2)),
+                          ("P0 = 1/70", dict(P0=1/70)), ("Dutch river alpha", dutch(("alpha",)))):
         data[FR] = dict(fr, **change)
         sens.append(dict(case=label, **{k: v for k, v in describe(FR, "Val d'Orléans (FR)").items() if k != "ring"}))
         print(sens[-1]["case"], sens[-1]["nostd investment"], flush=True)
