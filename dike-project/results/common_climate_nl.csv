@@ -1,0 +1,9 @@
+country,variant,standards,planner,equity change below average (%),equity change above average (%),investment_e0,total_cost_e0,cvar95_e0,cost_of_ignoring_uncertainty_pct
+nl,shared water-level rise (base),no standard,risk-neutral,11.6,-17.0,4459.0,6700.5,4604.9,46.0
+nl,shared water-level rise (base),no standard,risk-averse,8.7,-16.8,5676.3,7099.0,2337.1,46.0
+nl,shared water-level rise (base),with standard,risk-neutral,1.2,-6.9,5839.6,7213.0,2964.2,37.6
+nl,shared water-level rise (base),with standard,risk-averse,4.6,-7.0,6274.7,7398.0,1969.1,37.6
+nl,independent water-level rise per ring,no standard,risk-neutral,12.1,-17.2,4490.8,6755.4,3597.5,63.6
+nl,independent water-level rise per ring,no standard,risk-averse,7.1,-14.3,5356.6,6980.9,2290.7,63.6
+nl,independent water-level rise per ring,with standard,risk-neutral,1.2,-7.1,5866.9,7257.5,2241.1,54.3
+nl,independent water-level rise per ring,with standard,risk-averse,3.4,-6.7,6077.9,7313.2,1824.9,54.3
