@@ -1,0 +1,17 @@
+country,standard,planner,binding_rn_pct,binding_own_pct,equity change below average (%),equity change above average (%)
+nl,none,risk-neutral,0.0,0.0,11.6,-17.0
+nl,none,risk-averse,0.0,0.0,8.7,-16.9
+nl,x8,risk-neutral,0.8,0.8,11.6,-14.2
+nl,x8,risk-averse,0.8,0.4,8.7,-15.0
+nl,x4,risk-neutral,4.6,4.6,9.4,-9.7
+nl,x4,risk-averse,4.6,2.4,7.6,-11.3
+nl,x2,risk-neutral,15.9,15.9,3.9,-8.1
+nl,x2,risk-averse,15.9,6.4,5.4,-8.5
+nl,x1.5,risk-neutral,20.9,20.9,3.5,-7.2
+nl,x1.5,risk-averse,20.9,8.4,4.9,-7.6
+nl,x1,risk-neutral,31.0,31.0,1.2,-6.9
+nl,x1,risk-averse,31.0,10.5,4.6,-7.0
+nl,x0.75,risk-neutral,40.6,40.6,1.0,-6.4
+nl,x0.75,risk-averse,40.6,16.1,2.0,-6.4
+nl,x0.5,risk-neutral,57.3,57.3,0.7,-5.7
+nl,x0.5,risk-averse,57.3,26.6,1.4,-5.6
