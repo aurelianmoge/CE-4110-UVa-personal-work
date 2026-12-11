@@ -4,7 +4,14 @@ Risk-neutral planner over the 500 futures, no standard, e=0. Each site may spend
 population (present value); the cap is met with a price mu >= 1 on investment (Lagrange multiplier, bisection).
 Systems: French coast (6 sites) and Loire (4 vals). Outcomes per site: investment, the investment the site would
 choose without a cap (per inhabitant), mean yearly flood probability over the next 100 years (as a return period).
-Run from dike-project: ../venv/bin/python src/ext_budget_cap.py   Writes results/extensions/budget_cap.csv"""
+Who pays (French coast only, file budget_cap_bases.csv; the Loire data has no commune populations):
+  residents   permanent residents of the flood zone (the base of budget_cap.csv)
+  occupants   residents + second-home occupants (they also pay the GEMAPI tax, through the property tax)
+  communes    all permanent residents of the site's communes, flooded or not (TRI commune layer); the tax is
+              levied on the whole intercommunality, so this is closer to the real tax base (Île de Ré: 17,926,
+              about the population of the Communauté de communes)
+Run from dike-project: ../venv/bin/python src/ext_budget_cap.py
+Writes results/extensions/budget_cap.csv and budget_cap_bases.csv"""
 import csv
 import os
 import numpy as np
@@ -27,7 +34,7 @@ def capped_plan(r, cap):
         else: hi = mid
     return u.solve_dp_expected(r, 1.0, mu=hi)[:2], hi
 
-def run(system, setup, population):
+def run(system, setup, population, basis="residents"):
     setup(False)
     rows = []
     for r in m.rings:
@@ -36,7 +43,7 @@ def run(system, setup, population):
             cap = None if b is None else b*population[r]/1e6
             plan, mu = capped_plan(r, cap)
             pf = pf_path(r, *plan)
-            rows.append(dict(system=system, site=m.ring_data[r]["name"], population=round(population[r]),
+            rows.append(dict(system=system, basis=basis, site=m.ring_data[r]["name"], payers=round(population[r]),
                              income_ratio=round(m.income[r]/m.national_income, 3),
                              needed_EUR_per_inhabitant=round(1e6*free/population[r]),
                              budget_EUR_per_inhabitant="none" if b is None else b, price_on_investment=round(mu, 2),
@@ -53,3 +60,7 @@ if __name__ == "__main__":
     vals_pop = {r: loire[v[0]] for r, v in fv.vals.items()}
     rows = run("French coast", fc.setup, coast_pop) + run("Loire", fv.setup, vals_pop)
     write("budget_cap.csv", rows)
+    bases = {"residents": coast_pop,
+             "occupants": {r: float(fc.coast[n]["population"])*(1 + float(fc.coast[n]["seasonal_per_permanent"])) for r, (n, _) in fc.sites.items()},
+             "communes": {r: float(fc.coast[n]["communes_population"]) for r, (n, _) in fc.sites.items()}}
+    write("budget_cap_bases.csv", [row for b, pop in bases.items() for row in run("French coast", fc.setup, pop, b)])

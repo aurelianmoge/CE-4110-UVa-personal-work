@@ -88,7 +88,8 @@ for name, (d, c, *_) in sites.items():
                income_ratio=round(snv[inside].sum()/ind[inside].sum()/national, 3),
                flood_zone_km2=round(zones["02Moy"].area/1e6, 1) if name not in ("Île de Ré", "Île d'Oléron", "La Rochelle",
                                                                                   "Rochefort-Marennes-Royan") else "",
-               seasonal_per_permanent=round(seasonal/perm, 2))
+               seasonal_per_permanent=round(seasonal/perm, 2),
+               communes_population=perm)   # whole communes (TRI commune layer, hab_perm): the tax base
     if not zones["03Mcc"].is_empty:
         cc = np.isin(code, list(members[name])) & contains_xy(zones["03Mcc"], x, y)
         row["population_with_climate_change"] = round(ind[cc].sum())
