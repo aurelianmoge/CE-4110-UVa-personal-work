@@ -38,10 +38,10 @@ with open(os.path.join(m.here, "..", "data", "loire_vals.csv")) as f:
     loire = {r["val"]: r for r in csv.DictReader(f)}
 national_fr = 24.0                                # k€, mean standard of living 2019 over the INSEE grid (build_loire_data.py)
 
-def setup(enforce_standard):
+def setup(enforce_standard, seed=901):
     """Replace the Dutch rings by the French vals in both modules."""
     rings = list(vals)
-    rng = np.random.default_rng(901)
+    rng = np.random.default_rng(seed)
     for r, (name, T_safe, damage_F, km) in vals.items():
         fl.length_m = km*1000
         m.data[r] = dict(fl.fr, P0=1/T_safe, V0=damage_F*1000/FRANC*1.22, **fl.fr_costs())
