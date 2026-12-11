@@ -1,0 +1,73 @@
+costs,k,site,payers,spend_20y_uncapped_MEUR,needed_EUR_per_payer,budget_EUR_per_payer,price_on_investment,return_period_next_100y
+model costs,1.0,Île de Ré,17926,13.0,845,1000,1.0,5626
+model costs,1.0,Île de Ré,17926,13.0,845,2000,1.0,5626
+model costs,1.0,Île de Ré,17926,13.0,845,4000,1.0,5626
+model costs,1.0,Île de Ré,17926,13.0,845,none,1.0,5626
+model costs,1.0,La Rochelle,111364,13.8,146,1000,1.0,4730
+model costs,1.0,La Rochelle,111364,13.8,146,2000,1.0,4730
+model costs,1.0,La Rochelle,111364,13.8,146,4000,1.0,4730
+model costs,1.0,La Rochelle,111364,13.8,146,none,1.0,4730
+model costs,1.0,Île d'Oléron,21869,10.1,546,1000,1.0,17233
+model costs,1.0,Île d'Oléron,21869,10.1,546,2000,1.0,17233
+model costs,1.0,Île d'Oléron,21869,10.1,546,4000,1.0,17233
+model costs,1.0,Île d'Oléron,21869,10.1,546,none,1.0,17233
+model costs,1.0,Rochefort-Marennes-Royan,121762,36.4,357,1000,1.0,5876
+model costs,1.0,Rochefort-Marennes-Royan,121762,36.4,357,2000,1.0,5876
+model costs,1.0,Rochefort-Marennes-Royan,121762,36.4,357,4000,1.0,5876
+model costs,1.0,Rochefort-Marennes-Royan,121762,36.4,357,none,1.0,5876
+model costs,1.0,Baie de l'Aiguillon,29127,23.5,928,1000,1.0,8818
+model costs,1.0,Baie de l'Aiguillon,29127,23.5,928,2000,1.0,8818
+model costs,1.0,Baie de l'Aiguillon,29127,23.5,928,4000,1.0,8818
+model costs,1.0,Baie de l'Aiguillon,29127,23.5,928,none,1.0,8818
+model costs,1.0,Dunkerque,178449,12.6,84,1000,1.0,11302
+model costs,1.0,Dunkerque,178449,12.6,84,2000,1.0,11302
+model costs,1.0,Dunkerque,178449,12.6,84,4000,1.0,11302
+model costs,1.0,Dunkerque,178449,12.6,84,none,1.0,11302
+calibrated: Ré spends 65 M EUR in 20 years,6.95,Île de Ré,17926,65.0,3716,1000,7.15,82
+calibrated: Ré spends 65 M EUR in 20 years,6.95,Île de Ré,17926,65.0,3716,2000,2.46,201
+calibrated: Ré spends 65 M EUR in 20 years,6.95,Île de Ré,17926,65.0,3716,4000,1.0,614
+calibrated: Ré spends 65 M EUR in 20 years,6.95,Île de Ré,17926,65.0,3716,none,1.0,614
+calibrated: Ré spends 65 M EUR in 20 years,6.95,La Rochelle,111364,71.5,590,1000,1.0,471
+calibrated: Ré spends 65 M EUR in 20 years,6.95,La Rochelle,111364,71.5,590,2000,1.0,471
+calibrated: Ré spends 65 M EUR in 20 years,6.95,La Rochelle,111364,71.5,590,4000,1.0,471
+calibrated: Ré spends 65 M EUR in 20 years,6.95,La Rochelle,111364,71.5,590,none,1.0,471
+calibrated: Ré spends 65 M EUR in 20 years,6.95,Île d'Oléron,21869,53.1,2954,1000,12.64,122
+calibrated: Ré spends 65 M EUR in 20 years,6.95,Île d'Oléron,21869,53.1,2954,2000,3.32,464
+calibrated: Ré spends 65 M EUR in 20 years,6.95,Île d'Oléron,21869,53.1,2954,4000,1.0,2384
+calibrated: Ré spends 65 M EUR in 20 years,6.95,Île d'Oléron,21869,53.1,2954,none,1.0,2384
+calibrated: Ré spends 65 M EUR in 20 years,6.95,Rochefort-Marennes-Royan,121762,196.1,1646,1000,2.59,194
+calibrated: Ré spends 65 M EUR in 20 years,6.95,Rochefort-Marennes-Royan,121762,196.1,1646,2000,1.0,605
+calibrated: Ré spends 65 M EUR in 20 years,6.95,Rochefort-Marennes-Royan,121762,196.1,1646,4000,1.0,605
+calibrated: Ré spends 65 M EUR in 20 years,6.95,Rochefort-Marennes-Royan,121762,196.1,1646,none,1.0,605
+calibrated: Ré spends 65 M EUR in 20 years,6.95,Baie de l'Aiguillon,29127,110.9,4552,1000,10.78,86
+calibrated: Ré spends 65 M EUR in 20 years,6.95,Baie de l'Aiguillon,29127,110.9,4552,2000,3.85,206
+calibrated: Ré spends 65 M EUR in 20 years,6.95,Baie de l'Aiguillon,29127,110.9,4552,4000,1.46,722
+calibrated: Ré spends 65 M EUR in 20 years,6.95,Baie de l'Aiguillon,29127,110.9,4552,none,1.0,1221
+calibrated: Ré spends 65 M EUR in 20 years,6.95,Dunkerque,178449,66.9,461,1000,1.0,1619
+calibrated: Ré spends 65 M EUR in 20 years,6.95,Dunkerque,178449,66.9,461,2000,1.0,1619
+calibrated: Ré spends 65 M EUR in 20 years,6.95,Dunkerque,178449,66.9,461,4000,1.0,1619
+calibrated: Ré spends 65 M EUR in 20 years,6.95,Dunkerque,178449,66.9,461,none,1.0,1619
+calibrated: Ré spends 100 M EUR in 20 years,10.69,Île de Ré,17926,100.0,4333,1000,9.35,49
+calibrated: Ré spends 100 M EUR in 20 years,10.69,Île de Ré,17926,100.0,4333,2000,3.18,113
+calibrated: Ré spends 100 M EUR in 20 years,10.69,Île de Ré,17926,100.0,4333,4000,1.13,286
+calibrated: Ré spends 100 M EUR in 20 years,10.69,Île de Ré,17926,100.0,4333,none,1.0,345
+calibrated: Ré spends 100 M EUR in 20 years,10.69,La Rochelle,111364,110.0,690,1000,1.0,288
+calibrated: Ré spends 100 M EUR in 20 years,10.69,La Rochelle,111364,110.0,690,2000,1.0,288
+calibrated: Ré spends 100 M EUR in 20 years,10.69,La Rochelle,111364,110.0,690,4000,1.0,288
+calibrated: Ré spends 100 M EUR in 20 years,10.69,La Rochelle,111364,110.0,690,none,1.0,288
+calibrated: Ré spends 100 M EUR in 20 years,10.69,Île d'Oléron,21869,76.5,4297,1000,20.55,59
+calibrated: Ré spends 100 M EUR in 20 years,10.69,Île d'Oléron,21869,76.5,4297,2000,5.0,190
+calibrated: Ré spends 100 M EUR in 20 years,10.69,Île d'Oléron,21869,76.5,4297,4000,1.35,1032
+calibrated: Ré spends 100 M EUR in 20 years,10.69,Île d'Oléron,21869,76.5,4297,none,1.0,1604
+calibrated: Ré spends 100 M EUR in 20 years,10.69,Rochefort-Marennes-Royan,121762,308.7,2022,1000,3.87,94
+calibrated: Ré spends 100 M EUR in 20 years,10.69,Rochefort-Marennes-Royan,121762,308.7,2022,2000,1.01,319
+calibrated: Ré spends 100 M EUR in 20 years,10.69,Rochefort-Marennes-Royan,121762,308.7,2022,4000,1.0,339
+calibrated: Ré spends 100 M EUR in 20 years,10.69,Rochefort-Marennes-Royan,121762,308.7,2022,none,1.0,339
+calibrated: Ré spends 100 M EUR in 20 years,10.69,Baie de l'Aiguillon,29127,163.5,5950,1000,13.75,53
+calibrated: Ré spends 100 M EUR in 20 years,10.69,Baie de l'Aiguillon,29127,163.5,5950,2000,4.79,115
+calibrated: Ré spends 100 M EUR in 20 years,10.69,Baie de l'Aiguillon,29127,163.5,5950,4000,1.74,295
+calibrated: Ré spends 100 M EUR in 20 years,10.69,Baie de l'Aiguillon,29127,163.5,5950,none,1.0,670
+calibrated: Ré spends 100 M EUR in 20 years,10.69,Dunkerque,178449,100.6,617,1000,1.0,819
+calibrated: Ré spends 100 M EUR in 20 years,10.69,Dunkerque,178449,100.6,617,2000,1.0,819
+calibrated: Ré spends 100 M EUR in 20 years,10.69,Dunkerque,178449,100.6,617,4000,1.0,819
+calibrated: Ré spends 100 M EUR in 20 years,10.69,Dunkerque,178449,100.6,617,none,1.0,819
