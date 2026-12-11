@@ -111,8 +111,9 @@ def run(weights, nfe, seed, seed_policies):
 ##==============================================================================
 ## Benchmark: DP on the expected losses over all SOWs (risk-neutral planner)
 ##------------------------------------------------------------------------------
-def solve_dp_expected(ring, w=1.0, stress=None, q=None):
-    """Minimize investment + w * expected losses over the SOWs (exact on the grid).
+def solve_dp_expected(ring, w=1.0, stress=None, q=None, mu=1.0):
+    """Minimize mu * investment + w * expected losses over the SOWs (exact on the grid).
+    mu > 1: price on investment (Lagrange multiplier of a budget cap; mu = 1: no cap).
     stress: the standard must hold for P0 and eta multiplied by stress (None: no standard).
     q: probability of each SOW in the expectation (None: all equal)."""
     q = np.full(n_sows, 1/n_sows) if q is None else q
@@ -136,7 +137,7 @@ def solve_dp_expected(ring, w=1.0, stress=None, q=None):
             unsafe = pf(t) > m.standard(ring)
             if t == T - 1: unsafe |= pf(T) > m.standard(ring)
             after = np.where(unsafe, np.inf, after)
-        total = math.exp(-delta*t)*cost + after[None, :]
+        total = mu*math.exp(-delta*t)*cost + after[None, :]
         choice.append(total.argmin(axis=1)); value = total.min(axis=1)
     i, last, Xs, Ts = 0, 0, [], []
     for n, best in enumerate(reversed(choice)):
