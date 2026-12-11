@@ -2,6 +2,7 @@
   fig_routes_to_equity.png   ext_safety_floor.py + ext_people_objective.py
   fig_budget_cap.png         ext_budget_cap.py
   fig_budget_bases.png       ext_budget_cap.py (who pays)
+  fig_cost_calibration.png   ext_cost_calibration.py
   fig_adaptive.png           ext_adaptive.py
 Run from dike-project: ../venv/bin/python src/plot_extensions.py   Writes results/extensions/*.png"""
 import csv
@@ -91,6 +92,25 @@ if bases:
     axs[0].set_ylabel("Return period, mean over the next 100 years"); axs[0].legend(frameon=False, fontsize=8, loc="upper left")
     fig.suptitle("French coast: the cap binds only if the payers are the flood-zone residents (model costs, risk-neutral, no standard)", fontsize=12)
     fig.tight_layout(); fig.savefig(os.path.join(res, "fig_budget_bases.png"), dpi=200); plt.close(fig)
+
+cal = read("cost_calibration.csv")
+if cal:
+    labels = list(dict.fromkeys(r["costs"] for r in cal))
+    sites = list(dict.fromkeys(r["site"] for r in cal))
+    fig, axs = plt.subplots(1, len(labels), figsize=(17, 4.8), sharey=True)
+    for ax, lab in zip(axs, labels):
+        for k, (b, col) in enumerate((("1000", "#c0392b"), ("2000", "#e09f3e"), ("none", "#1f7a6f"))):
+            ys = [float(next(r for r in cal if r["costs"] == lab and r["site"] == s and r["budget_EUR_per_payer"] == b)["return_period_next_100y"]) for s in sites]
+            ax.bar([i + (k - 1)*0.27 for i in range(len(sites))], ys, 0.27, color=col,
+                   label={"1000": "1,000 € per payer (40 €/yr tax)", "2000": "2,000 € (+ 50% subsidy)", "none": "no cap"}[b])
+        ax.axhline(100, color="#999", lw=0.8, ls="--"); ax.text(-0.4, 108, "today: 1/100", fontsize=8, color="#666")
+        k = next(r for r in cal if r["costs"] == lab)["k"]
+        ax.set_title(f"{lab}\n(costs × {float(k):.1f})", fontsize=10)
+        ax.set_yscale("log"); ax.set_xticks(range(len(sites))); ax.set_xticklabels(sites, rotation=25, ha="right", fontsize=8.5)
+        ax.grid(axis="y", color="#e5e5e5", lw=0.6)
+    axs[0].set_ylabel("Return period, mean over the next 100 years"); axs[1].legend(frameon=False, fontsize=8.5, loc="upper center", ncol=3)
+    fig.suptitle("French coast, payers = whole communes (≈ real tax base): with realistic costs the cap binds on the sparse sites", fontsize=12)
+    fig.tight_layout(); fig.savefig(os.path.join(res, "fig_cost_calibration.png"), dpi=200); plt.close(fig)
 
 adapt = read("adaptive.csv")
 if adapt:
