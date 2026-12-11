@@ -1,0 +1,61 @@
+system,ring,name,eta_cm_per_yr,delay_years,plan,expected_cost_MEUR,cvar95_cost_MEUR,gain_vs_fixed_rn_pct,P_target,buffer_cm,horizon_years
+Dutch coast,16,Alblasserwaard en de Vijfheerenlanden,0.76,0,"fixed, median future",2598.7,19884.2,-102.9,,,
+Dutch coast,16,Alblasserwaard en de Vijfheerenlanden,0.76,0,"fixed, risk-neutral",1280.9,2159.9,0.0,,,
+Dutch coast,16,Alblasserwaard en de Vijfheerenlanden,0.76,0,adaptive,1207.5,1747.8,5.7,1/1186,45,0
+Dutch coast,16,Alblasserwaard en de Vijfheerenlanden,0.76,5,"fixed, median future",2605.6,19903.4,-102.5,,,
+Dutch coast,16,Alblasserwaard en de Vijfheerenlanden,0.76,5,"fixed, risk-neutral",1286.6,2193.3,0.0,,,
+Dutch coast,16,Alblasserwaard en de Vijfheerenlanden,0.76,5,adaptive,1228.4,1811.8,4.5,1/1248,44,0
+Dutch coast,16,Alblasserwaard en de Vijfheerenlanden,0.76,10,"fixed, median future",2654.5,20011.0,-99.1,,,
+Dutch coast,16,Alblasserwaard en de Vijfheerenlanden,0.76,10,"fixed, risk-neutral",1333.2,2370.1,0.0,,,
+Dutch coast,16,Alblasserwaard en de Vijfheerenlanden,0.76,10,adaptive,1274.6,1956.5,4.4,1/1104,49,0
+Dutch coast,16,Alblasserwaard en de Vijfheerenlanden,0.76,20,"fixed, median future",2892.0,20551.1,-84.4,,,
+Dutch coast,16,Alblasserwaard en de Vijfheerenlanden,0.76,20,"fixed, risk-neutral",1568.3,3115.5,0.0,,,
+Dutch coast,16,Alblasserwaard en de Vijfheerenlanden,0.76,20,adaptive,1489.5,2684.0,5.0,1/1236,45,0
+Dutch coast,16,Alblasserwaard en de Vijfheerenlanden,0.76,30,"fixed, median future",3346.3,21760.1,-65.4,,,
+Dutch coast,16,Alblasserwaard en de Vijfheerenlanden,0.76,30,"fixed, risk-neutral",2022.9,4613.5,0.0,,,
+Dutch coast,16,Alblasserwaard en de Vijfheerenlanden,0.76,30,adaptive,1930.7,4199.7,4.6,1/1178,49,0
+Dutch rivers,49,IJsselland,0.304,0,"fixed, median future",80.2,138.4,-0.5,,,
+Dutch rivers,49,IJsselland,0.304,0,"fixed, risk-neutral",79.8,133.3,0.0,,,
+Dutch rivers,49,IJsselland,0.304,0,adaptive,86.9,133.4,-8.9,1/279,42,1
+Dutch rivers,49,IJsselland,0.304,5,"fixed, median future",80.2,138.4,-0.5,,,
+Dutch rivers,49,IJsselland,0.304,5,"fixed, risk-neutral",79.8,133.3,0.0,,,
+Dutch rivers,49,IJsselland,0.304,5,adaptive,85.7,133.8,-7.4,1/246,36,3
+Dutch rivers,49,IJsselland,0.304,10,"fixed, median future",80.2,138.4,-0.5,,,
+Dutch rivers,49,IJsselland,0.304,10,"fixed, risk-neutral",79.8,133.3,0.0,,,
+Dutch rivers,49,IJsselland,0.304,10,adaptive,84.1,129.4,-5.3,1/279,33,2
+Dutch rivers,49,IJsselland,0.304,20,"fixed, median future",80.2,138.4,-0.5,,,
+Dutch rivers,49,IJsselland,0.304,20,"fixed, risk-neutral",79.8,133.3,0.0,,,
+Dutch rivers,49,IJsselland,0.304,20,adaptive,81.9,128.9,-2.6,1/345,30,0
+Dutch rivers,49,IJsselland,0.304,30,"fixed, median future",80.2,138.4,-0.4,,,
+Dutch rivers,49,IJsselland,0.304,30,"fixed, risk-neutral",79.8,134.3,0.0,,,
+Dutch rivers,49,IJsselland,0.304,30,adaptive,82.3,136.6,-3.0,1/317,34,0
+French coast,914,Rochefort-Marennes-Royan,0.67,0,"fixed, median future",67.3,318.5,-35.2,,,
+French coast,914,Rochefort-Marennes-Royan,0.67,0,"fixed, risk-neutral",49.8,73.3,0.0,,,
+French coast,914,Rochefort-Marennes-Royan,0.67,0,adaptive,48.8,61.3,2.1,1/1508,40,0
+French coast,914,Rochefort-Marennes-Royan,0.67,5,"fixed, median future",91.6,361.4,-23.9,,,
+French coast,914,Rochefort-Marennes-Royan,0.67,5,"fixed, risk-neutral",73.9,125.5,0.0,,,
+French coast,914,Rochefort-Marennes-Royan,0.67,5,adaptive,72.8,115.3,1.5,1/1267,46,0
+French coast,914,Rochefort-Marennes-Royan,0.67,10,"fixed, median future",122.3,429.0,-17.1,,,
+French coast,914,Rochefort-Marennes-Royan,0.67,10,"fixed, risk-neutral",104.5,201.1,0.0,,,
+French coast,914,Rochefort-Marennes-Royan,0.67,10,adaptive,103.1,189.8,1.3,1/1225,47,0
+French coast,914,Rochefort-Marennes-Royan,0.67,20,"fixed, median future",207.7,664.2,-9.5,,,
+French coast,914,Rochefort-Marennes-Royan,0.67,20,"fixed, risk-neutral",189.8,444.9,0.0,,,
+French coast,914,Rochefort-Marennes-Royan,0.67,20,adaptive,187.4,430.6,1.3,1/1582,40,0
+French coast,914,Rochefort-Marennes-Royan,0.67,30,"fixed, median future",338.0,1120.2,-5.6,,,
+French coast,914,Rochefort-Marennes-Royan,0.67,30,"fixed, risk-neutral",320.2,902.3,0.0,,,
+French coast,914,Rochefort-Marennes-Royan,0.67,30,adaptive,317.1,886.5,1.0,1/1988,44,0
+Loire,901,Orléans,0.0,0,"fixed, median future",120.6,181.9,0.1,,,
+Loire,901,Orléans,0.0,0,"fixed, risk-neutral",120.7,179.2,0.0,,,
+Loire,901,Orléans,0.0,0,adaptive,125.3,177.8,-3.8,1/757,81,0
+Loire,901,Orléans,0.0,5,"fixed, median future",133.4,220.4,0.0,,,
+Loire,901,Orléans,0.0,5,"fixed, risk-neutral",133.4,217.9,0.0,,,
+Loire,901,Orléans,0.0,5,adaptive,137.4,216.0,-3.0,1/724,82,0
+Loire,901,Orléans,0.0,10,"fixed, median future",145.8,256.0,-0.0,,,
+Loire,901,Orléans,0.0,10,"fixed, risk-neutral",145.8,253.8,0.0,,,
+Loire,901,Orléans,0.0,10,adaptive,149.1,250.1,-2.3,1/810,68,0
+Loire,901,Orléans,0.0,20,"fixed, median future",169.1,319.4,-0.0,,,
+Loire,901,Orléans,0.0,20,"fixed, risk-neutral",169.1,317.6,0.0,,,
+Loire,901,Orléans,0.0,20,adaptive,172.2,316.0,-1.8,1/924,68,0
+Loire,901,Orléans,0.0,30,"fixed, median future",190.0,373.1,0.0,,,
+Loire,901,Orléans,0.0,30,"fixed, risk-neutral",190.0,371.7,0.0,,,
+Loire,901,Orléans,0.0,30,adaptive,193.9,374.2,-2.0,1/750,110,0
