@@ -1,0 +1,7 @@
+site,tri,communes,population,income_keur,income_ratio,flood_zone_km2,seasonal_per_permanent,population_with_climate_change
+Île de Ré,ROCH,10,1418,26.98,1.124,,5.34,
+La Rochelle,ROCH,11,6393,26.65,1.11,,0.34,
+Île d'Oléron,CHAR,8,2306,22.69,0.946,,6.07,
+Rochefort-Marennes-Royan,CHAR,33,7724,21.47,0.894,,1.98,
+Baie de l'Aiguillon,AIGU,16,5912,22.84,0.952,289.7,3.05,
+Dunkerque,DUNK,11,12678,22.48,0.936,6.1,0.05,19053
