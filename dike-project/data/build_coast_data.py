@@ -1,4 +1,4 @@
-"""Build coast_sites.csv: who lives in the sea-flood zones of six French coastal sites (same method as build_loire_data.py).
+"""Build coast_sites.csv: who lives in the sea-flood zones of six French coastal sites.
 
 Sources (open data):
   - Flood maps of the EU Floods Directive (Géorisques, 2013-2014), sea flooding (typ_inond 03), medium scenario 02Moy

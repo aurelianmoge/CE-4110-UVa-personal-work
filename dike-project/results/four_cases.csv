@@ -1,5 +1,0 @@
-case,rings,standard,water_rise_cm_per_yr,median_return_period_now,median_alpha_per_m,cost_of_ignoring_uncertainty_pct,shift no standard risk-neutral (%),below_average_rings,shift no standard risk-averse (%),shift with standard risk-neutral (%),shift with standard risk-averse (%)
-A Dutch coast,6,yes (legal standard per ring),0.62-1.06,730,5.2,83.7,8.3,5,5.7,-0.2,2.9
-B Dutch rivers,15,yes (legal standard per ring),0.29-0.50,585,3.2,0.4,15.1,13,12.2,2.8,6.5
-C French coast,6,no (local choice),0.67,100,5.8,19.9,1.7,4,1.8,0.4,2.0
-D Loire,4,no (local choice),0,120,0.9,0.1,9.4,2,6.0,5.1,3.6
