@@ -1,0 +1,43 @@
+system,regime,floor,site,residents,income_ratio,return_period_now,return_period_next_100y,deaths_per_century,investment_MEUR,total_cost_MEUR
+FR,cost-benefit,none,Île de Ré,1418,1.124,100,834,1.7,85.25,101.95
+FR,cost-benefit,none,La Rochelle,6393,1.11,100,616,10.37,85.8,109.0
+FR,cost-benefit,none,Île d'Oléron,2306,0.946,100,2391,0.96,73.03,83.02
+FR,cost-benefit,none,Rochefort-Marennes-Royan,7724,0.894,100,723,10.69,253.58,302.23
+FR,cost-benefit,none,Baie de l'Aiguillon,5912,0.952,100,1311,4.51,151.2,181.04
+FR,cost-benefit,none,Dunkerque,12678,0.936,100,1574,8.05,93.65,105.36
+FR,"basic safety, mortality 0.1%",1/100,Île de Ré,1418,1.124,100,834,1.7,85.25,101.95
+FR,"basic safety, mortality 0.1%",1/100,La Rochelle,6393,1.11,100,739,8.65,91.95,109.56
+FR,"basic safety, mortality 0.1%",1/100,Île d'Oléron,2306,0.946,100,2391,0.96,73.03,83.02
+FR,"basic safety, mortality 0.1%",1/100,Rochefort-Marennes-Royan,7724,0.894,100,842,9.18,264.82,302.99
+FR,"basic safety, mortality 0.1%",1/100,Baie de l'Aiguillon,5912,0.952,100,1311,4.51,151.2,181.04
+FR,"basic safety, mortality 0.1%",1/100,Dunkerque,12678,0.936,100,1574,8.05,93.65,105.36
+FR,"basic safety, mortality 0.3%",1/300,Île de Ré,1418,1.124,100,1346,1.05,94.1,104.41
+FR,"basic safety, mortality 0.3%",1/300,La Rochelle,6393,1.11,100,1193,5.36,102.57,113.53
+FR,"basic safety, mortality 0.3%",1/300,Île d'Oléron,2306,0.946,100,2391,0.96,73.03,83.02
+FR,"basic safety, mortality 0.3%",1/300,Rochefort-Marennes-Royan,7724,0.894,100,1605,4.81,292.8,313.96
+FR,"basic safety, mortality 0.3%",1/300,Baie de l'Aiguillon,5912,0.952,100,1470,4.02,154.48,181.26
+FR,"basic safety, mortality 0.3%",1/300,Dunkerque,12678,0.936,100,2068,6.13,96.77,106.02
+FR,"basic safety, mortality 1%",1/1000,Île de Ré,1418,1.124,100,4421,0.32,113.05,117.32
+FR,"basic safety, mortality 1%",1/1000,La Rochelle,6393,1.11,100,4104,1.56,123.22,127.58
+FR,"basic safety, mortality 1%",1/1000,Île d'Oléron,2306,0.946,100,5152,0.45,81.3,86.34
+FR,"basic safety, mortality 1%",1/1000,Rochefort-Marennes-Royan,7724,0.894,100,5377,1.44,337.22,345.78
+FR,"basic safety, mortality 1%",1/1000,Baie de l'Aiguillon,5912,0.952,100,4200,1.41,186.31,197.31
+FR,"basic safety, mortality 1%",1/1000,Dunkerque,12678,0.936,100,5800,2.19,109.48,113.58
+FR,"basic safety, mortality 3%",1/3000,Île de Ré,1418,1.124,100,13043,0.11,132.75,134.46
+FR,"basic safety, mortality 3%",1/3000,La Rochelle,6393,1.11,100,12857,0.5,145.63,147.35
+FR,"basic safety, mortality 3%",1/3000,Île d'Oléron,2306,0.946,100,16643,0.14,92.22,94.39
+FR,"basic safety, mortality 3%",1/3000,Rochefort-Marennes-Royan,7724,0.894,100,15994,0.48,381.35,385.08
+FR,"basic safety, mortality 3%",1/3000,Baie de l'Aiguillon,5912,0.952,100,12862,0.46,220.34,224.87
+FR,"basic safety, mortality 3%",1/3000,Dunkerque,12678,0.936,100,18077,0.7,123.25,124.98
+FR,Dutch legal standard 1/2000,1/2000,Île de Ré,1418,1.124,100,8823,0.16,125.45,127.88
+FR,Dutch legal standard 1/2000,1/2000,La Rochelle,6393,1.11,100,8697,0.74,137.77,140.1
+FR,Dutch legal standard 1/2000,1/2000,Île d'Oléron,2306,0.946,100,10261,0.22,87.65,90.62
+FR,Dutch legal standard 1/2000,1/2000,Rochefort-Marennes-Royan,7724,0.894,100,10597,0.73,364.02,369.2
+FR,Dutch legal standard 1/2000,1/2000,Baie de l'Aiguillon,5912,0.952,100,8482,0.7,207.09,213.51
+FR,Dutch legal standard 1/2000,1/2000,Dunkerque,12678,0.936,100,12179,1.04,118.66,120.9
+FR,"equity weights e=1.2, gaps x5",none,Île de Ré,1418,1.124,100,781,1.82,83.48,101.97
+FR,"equity weights e=1.2, gaps x5",none,La Rochelle,6393,1.11,100,530,12.06,81.36,109.14
+FR,"equity weights e=1.2, gaps x5",none,Île d'Oléron,2306,0.946,100,2441,0.94,73.1,83.02
+FR,"equity weights e=1.2, gaps x5",none,Rochefort-Marennes-Royan,7724,0.894,100,826,9.35,261.71,302.55
+FR,"equity weights e=1.2, gaps x5",none,Baie de l'Aiguillon,5912,0.952,100,1356,4.36,152.01,181.05
+FR,"equity weights e=1.2, gaps x5",none,Dunkerque,12678,0.936,100,1734,7.31,94.5,105.42

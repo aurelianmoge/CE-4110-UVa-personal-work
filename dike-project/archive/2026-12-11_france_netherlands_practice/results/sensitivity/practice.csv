@@ -1,0 +1,105 @@
+variant,system,plan,extra_cost_100y_pct,deaths_per_century
+base,NL,optimum,0.0,95.5
+base,NL,Dutch practice,70.4,40.8
+base,NL,French practice,50.2,564.5
+base,NL,adaptive rule,0.4,34.2
+base,FR,optimum,0.0,5.1
+base,FR,Dutch practice,28.0,2.3
+base,FR,French practice,348.7,250.2
+base,FR,adaptive rule,-3.8,3.9
+French flood probability today 1/50,NL,optimum,0.0,95.5
+French flood probability today 1/50,NL,Dutch practice,70.4,40.8
+French flood probability today 1/50,NL,French practice,50.2,564.5
+French flood probability today 1/50,NL,adaptive rule,0.4,34.2
+French flood probability today 1/50,FR,optimum,0.0,5.1
+French flood probability today 1/50,FR,Dutch practice,26.6,2.3
+French flood probability today 1/50,FR,French practice,678.2,500.1
+French flood probability today 1/50,FR,adaptive rule,-3.6,4.0
+French flood probability today 1/200,NL,optimum,0.0,95.5
+French flood probability today 1/200,NL,Dutch practice,70.4,40.8
+French flood probability today 1/200,NL,French practice,50.2,564.5
+French flood probability today 1/200,NL,adaptive rule,0.4,34.2
+French flood probability today 1/200,FR,optimum,0.0,5.0
+French flood probability today 1/200,FR,Dutch practice,29.8,2.3
+French flood probability today 1/200,FR,French practice,172.9,125.1
+French flood probability today 1/200,FR,adaptive rule,-4.1,4.0
+French damages x0.5,NL,optimum,0.0,95.5
+French damages x0.5,NL,Dutch practice,70.4,40.8
+French damages x0.5,NL,French practice,50.2,564.5
+French damages x0.5,NL,adaptive rule,0.4,34.2
+French damages x0.5,FR,optimum,0.0,10.0
+French damages x0.5,FR,Dutch practice,36.5,2.3
+French damages x0.5,FR,French practice,172.9,250.2
+French damages x0.5,FR,adaptive rule,-4.1,7.9
+French damages x2,NL,optimum,0.0,95.5
+French damages x2,NL,Dutch practice,70.4,40.8
+French damages x2,NL,French practice,50.2,564.5
+French damages x2,NL,adaptive rule,0.4,34.2
+French damages x2,FR,optimum,0.0,2.5
+French damages x2,FR,Dutch practice,23.5,2.3
+French damages x2,FR,French practice,678.2,250.2
+French damages x2,FR,adaptive rule,-3.6,2.0
+French dike costs x3,NL,optimum,0.0,95.5
+French dike costs x3,NL,Dutch practice,70.4,40.8
+French dike costs x3,NL,French practice,50.2,564.5
+French dike costs x3,NL,adaptive rule,0.4,34.2
+French dike costs x3,FR,optimum,0.0,15.3
+French dike costs x3,FR,Dutch practice,44.5,2.3
+French dike costs x3,FR,French practice,114.0,250.2
+French dike costs x3,FR,adaptive rule,-3.2,11.9
+French dike costs x7,NL,optimum,0.0,95.5
+French dike costs x7,NL,Dutch practice,70.4,40.8
+French dike costs x7,NL,French practice,50.2,564.5
+French dike costs x7,NL,adaptive rule,0.4,34.2
+French dike costs x7,FR,optimum,0.0,39.0
+French dike costs x7,FR,Dutch practice,61.4,2.3
+French dike costs x7,FR,French practice,41.5,250.2
+French dike costs x7,FR,adaptive rule,-3.5,28.3
+sea-level rise spread narrow (x0.75-1.5),NL,optimum,0.0,86.8
+sea-level rise spread narrow (x0.75-1.5),NL,Dutch practice,74.4,37.0
+sea-level rise spread narrow (x0.75-1.5),NL,French practice,22.0,340.0
+sea-level rise spread narrow (x0.75-1.5),NL,adaptive rule,6.2,34.0
+sea-level rise spread narrow (x0.75-1.5),FR,optimum,0.0,4.7
+sea-level rise spread narrow (x0.75-1.5),FR,Dutch practice,33.5,2.1
+sea-level rise spread narrow (x0.75-1.5),FR,French practice,234.6,148.6
+sea-level rise spread narrow (x0.75-1.5),FR,adaptive rule,0.4,3.9
+sea-level rise spread wide (x0.33-3),NL,optimum,0.0,114.8
+sea-level rise spread wide (x0.33-3),NL,Dutch practice,44.2,42.0
+sea-level rise spread wide (x0.33-3),NL,French practice,393.2,4093.0
+sea-level rise spread wide (x0.33-3),NL,adaptive rule,-24.6,35.2
+sea-level rise spread wide (x0.33-3),FR,optimum,0.0,5.0
+sea-level rise spread wide (x0.33-3),FR,Dutch practice,20.8,2.4
+sea-level rise spread wide (x0.33-3),FR,French practice,1494.5,1330.6
+sea-level rise spread wide (x0.33-3),FR,adaptive rule,-10.8,3.8
+discount rate 4% in both countries,NL,optimum,0.0,184.6
+discount rate 4% in both countries,NL,Dutch practice,85.5,40.8
+discount rate 4% in both countries,NL,French practice,20.9,564.5
+discount rate 4% in both countries,NL,adaptive rule,-5.9,170.9
+discount rate 4% in both countries,FR,optimum,0.0,6.6
+discount rate 4% in both countries,FR,Dutch practice,29.8,2.3
+discount rate 4% in both countries,FR,French practice,232.2,250.2
+discount rate 4% in both countries,FR,adaptive rule,-3.3,6.6
+Dutch practice without safety margin,NL,optimum,0.0,95.5
+Dutch practice without safety margin,NL,Dutch practice,64.9,75.8
+Dutch practice without safety margin,NL,French practice,50.2,564.5
+Dutch practice without safety margin,NL,adaptive rule,0.4,34.2
+Dutch practice without safety margin,FR,optimum,0.0,5.1
+Dutch practice without safety margin,FR,Dutch practice,29.2,4.2
+Dutch practice without safety margin,FR,French practice,348.7,250.2
+Dutch practice without safety margin,FR,adaptive rule,-3.8,3.9
+Dutch practice 30 years ahead,NL,optimum,0.0,95.5
+Dutch practice 30 years ahead,NL,Dutch practice,48.2,101.3
+Dutch practice 30 years ahead,NL,French practice,50.2,564.5
+Dutch practice 30 years ahead,NL,adaptive rule,0.4,34.2
+Dutch practice 30 years ahead,FR,optimum,0.0,5.1
+Dutch practice 30 years ahead,FR,Dutch practice,24.0,5.5
+Dutch practice 30 years ahead,FR,French practice,348.7,250.2
+Dutch practice 30 years ahead,FR,adaptive rule,-3.8,3.9
+Dutch practice 100 years ahead,NL,optimum,0.0,95.5
+Dutch practice 100 years ahead,NL,Dutch practice,273.7,7.5
+Dutch practice 100 years ahead,NL,French practice,50.2,564.5
+Dutch practice 100 years ahead,NL,adaptive rule,0.4,34.2
+Dutch practice 100 years ahead,FR,optimum,0.0,5.1
+Dutch practice 100 years ahead,FR,Dutch practice,68.1,0.5
+Dutch practice 100 years ahead,FR,French practice,348.7,250.2
+Dutch practice 100 years ahead,FR,adaptive rule,-3.8,3.9

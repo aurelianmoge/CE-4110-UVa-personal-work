@@ -1,0 +1,625 @@
+variant,system,site,plan,investment_MEUR,total_cost_MEUR,cvar95_total_cost_MEUR,total_cost_100y_MEUR,return_period_next_100y,deaths_per_century,meets_1_2000_next_100y
+base,NL,Lopiker- en Krimpenerwaard,optimum,1180.07,1510.01,3856.08,866.21,7672,26.113,0.732
+base,NL,Lopiker- en Krimpenerwaard,Dutch practice,1730.92,2166.83,4342.83,1415.01,15886,12.61,0.94
+base,NL,Lopiker- en Krimpenerwaard,French practice,485.22,296561.46,2061798.23,1530.63,1105,181.221,0.184
+base,NL,Lopiker- en Krimpenerwaard,adaptive rule,1029.98,1305.59,2459.33,920.92,23119,8.665,1.0
+base,NL,Alblasserwaard en de Vijfheerenlanden,optimum,2451.06,3023.65,7456.71,1777.13,8559,25.427,0.68
+base,NL,Alblasserwaard en de Vijfheerenlanden,Dutch practice,3989.89,4510.03,9833.52,3125.0,17215,12.642,0.948
+base,NL,Alblasserwaard en de Vijfheerenlanden,French practice,1158.75,480904.59,3145234.62,2687.11,1330,163.621,0.312
+base,NL,Alblasserwaard en de Vijfheerenlanden,adaptive rule,1991.97,2449.29,4549.04,1762.28,18761,11.6,1.0
+base,NL,Eiland van Dordrecht,optimum,515.3,629.66,1199.06,510.44,11700,9.023,0.276
+base,NL,Eiland van Dordrecht,Dutch practice,890.5,1116.27,1651.48,795.25,17433,6.056,0.96
+base,NL,Eiland van Dordrecht,French practice,357.72,165151.78,1143347.63,675.64,2662,39.656,0.468
+base,NL,Eiland van Dordrecht,adaptive rule,511.22,590.41,866.17,485.65,53144,1.987,1.0
+base,NL,Biesbosch,optimum,60.92,81.96,171.83,64.54,334,0.371,0.0
+base,NL,Biesbosch,Dutch practice,205.62,207.11,329.12,183.55,16189,0.008,0.904
+base,NL,Biesbosch,French practice,91.69,1407.08,8726.51,92.15,1197,0.104,0.212
+base,NL,Biesbosch,adaptive rule,52.3,81.57,141.23,56.13,559,0.222,0.0
+base,NL,Land van Altena,optimum,661.02,823.05,1860.42,560.93,3762,14.304,0.408
+base,NL,Land van Altena,Dutch practice,1027.64,1128.59,2183.33,868.04,18800,2.862,0.952
+base,NL,Land van Altena,French practice,353.95,142822.49,831368.55,729.02,777,69.217,0.152
+base,NL,Land van Altena,adaptive rule,590.56,736.76,1302.28,537.57,12748,4.221,1.0
+base,NL,Donge,optimum,998.35,1299.69,3197.31,633.85,4807,20.243,0.488
+base,NL,Donge,Dutch practice,1456.72,1723.22,4150.9,1131.07,14660,6.637,0.936
+base,NL,Donge,French practice,328.7,195745.06,1206626.0,911.87,879,110.719,0.088
+base,NL,Donge,adaptive rule,794.54,1091.47,2288.41,670.16,12997,7.487,1.0
+base,FR,Île de Ré,optimum,16.7,19.54,27.89,18.63,5617,0.252,0.58
+base,FR,Île de Ré,Dutch practice,23.33,25.15,33.63,24.06,11726,0.121,0.9
+base,FR,Île de Ré,French practice,9.1,342.64,2203.26,67.15,169,8.411,0.0
+base,FR,Île de Ré,adaptive rule,16.66,19.47,24.46,18.4,6771,0.209,0.78
+base,FR,La Rochelle,optimum,17.93,21.13,30.39,20.11,4668,1.37,0.54
+base,FR,La Rochelle,Dutch practice,25.77,27.2,37.41,26.1,15110,0.423,0.948
+base,FR,La Rochelle,French practice,10.01,334.83,2102.15,66.63,163,39.23,0.0
+base,FR,La Rochelle,adaptive rule,18.03,21.0,26.57,19.84,6209,1.03,0.7
+base,FR,Île d'Oléron,optimum,13.12,14.77,20.41,14.5,16302,0.141,0.836
+base,FR,Île d'Oléron,Dutch practice,16.85,18.96,26.46,17.89,17232,0.134,0.936
+base,FR,Île d'Oléron,French practice,7.28,853.57,5437.78,109.89,155,14.88,0.0
+base,FR,Île d'Oléron,adaptive rule,12.81,14.43,17.74,13.74,20639,0.112,1.0
+base,FR,Rochefort-Marennes-Royan,optimum,48.32,54.71,79.83,53.65,5607,1.378,0.544
+base,FR,Rochefort-Marennes-Royan,Dutch practice,70.34,73.07,101.16,70.31,19100,0.404,0.944
+base,FR,Rochefort-Marennes-Royan,French practice,30.02,1285.97,8239.55,188.39,143,54.182,0.0
+base,FR,Rochefort-Marennes-Royan,adaptive rule,47.0,53.08,67.22,50.48,7323,1.055,0.64
+base,FR,Baie de l'Aiguillon,optimum,29.57,34.82,50.19,33.26,8568,0.69,0.752
+base,FR,Baie de l'Aiguillon,Dutch practice,38.73,43.54,58.47,41.16,11876,0.498,0.904
+base,FR,Baie de l'Aiguillon,French practice,14.56,844.73,5478.76,173.11,164,36.047,0.0
+base,FR,Baie de l'Aiguillon,adaptive rule,29.63,34.71,43.67,32.84,10477,0.564,0.996
+base,FR,Dunkerque,optimum,16.61,18.63,26.91,18.27,9993,1.269,0.712
+base,FR,Dunkerque,Dutch practice,22.8,24.38,32.51,23.31,17629,0.719,0.94
+base,FR,Dunkerque,French practice,10.01,816.29,4909.93,105.63,130,97.425,0.0
+base,FR,Dunkerque,adaptive rule,15.96,17.88,22.62,17.06,13090,0.969,0.996
+French flood probability today 1/50,NL,Lopiker- en Krimpenerwaard,optimum,1180.07,1510.01,3856.08,866.21,7672,26.113,0.732
+French flood probability today 1/50,NL,Lopiker- en Krimpenerwaard,Dutch practice,1730.92,2166.83,4342.83,1415.01,15886,12.61,0.94
+French flood probability today 1/50,NL,Lopiker- en Krimpenerwaard,French practice,485.22,296561.46,2061798.23,1530.63,1105,181.221,0.184
+French flood probability today 1/50,NL,Lopiker- en Krimpenerwaard,adaptive rule,1029.98,1305.59,2459.33,920.92,23119,8.665,1.0
+French flood probability today 1/50,NL,Alblasserwaard en de Vijfheerenlanden,optimum,2451.06,3023.65,7456.71,1777.13,8559,25.427,0.68
+French flood probability today 1/50,NL,Alblasserwaard en de Vijfheerenlanden,Dutch practice,3989.89,4510.03,9833.52,3125.0,17215,12.642,0.948
+French flood probability today 1/50,NL,Alblasserwaard en de Vijfheerenlanden,French practice,1158.75,480904.59,3145234.62,2687.11,1330,163.621,0.312
+French flood probability today 1/50,NL,Alblasserwaard en de Vijfheerenlanden,adaptive rule,1991.97,2449.29,4549.04,1762.28,18761,11.6,1.0
+French flood probability today 1/50,NL,Eiland van Dordrecht,optimum,515.3,629.66,1199.06,510.44,11700,9.023,0.276
+French flood probability today 1/50,NL,Eiland van Dordrecht,Dutch practice,890.5,1116.27,1651.48,795.25,17433,6.056,0.96
+French flood probability today 1/50,NL,Eiland van Dordrecht,French practice,357.72,165151.78,1143347.63,675.64,2662,39.656,0.468
+French flood probability today 1/50,NL,Eiland van Dordrecht,adaptive rule,511.22,590.41,866.17,485.65,53144,1.987,1.0
+French flood probability today 1/50,NL,Biesbosch,optimum,60.92,81.96,171.83,64.54,334,0.371,0.0
+French flood probability today 1/50,NL,Biesbosch,Dutch practice,205.62,207.11,329.12,183.55,16189,0.008,0.904
+French flood probability today 1/50,NL,Biesbosch,French practice,91.69,1407.08,8726.51,92.15,1197,0.104,0.212
+French flood probability today 1/50,NL,Biesbosch,adaptive rule,52.3,81.57,141.23,56.13,559,0.222,0.0
+French flood probability today 1/50,NL,Land van Altena,optimum,661.02,823.05,1860.42,560.93,3762,14.304,0.408
+French flood probability today 1/50,NL,Land van Altena,Dutch practice,1027.64,1128.59,2183.33,868.04,18800,2.862,0.952
+French flood probability today 1/50,NL,Land van Altena,French practice,353.95,142822.49,831368.55,729.02,777,69.217,0.152
+French flood probability today 1/50,NL,Land van Altena,adaptive rule,590.56,736.76,1302.28,537.57,12748,4.221,1.0
+French flood probability today 1/50,NL,Donge,optimum,998.35,1299.69,3197.31,633.85,4807,20.243,0.488
+French flood probability today 1/50,NL,Donge,Dutch practice,1456.72,1723.22,4150.9,1131.07,14660,6.637,0.936
+French flood probability today 1/50,NL,Donge,French practice,328.7,195745.06,1206626.0,911.87,879,110.719,0.088
+French flood probability today 1/50,NL,Donge,adaptive rule,794.54,1091.47,2288.41,670.16,12997,7.487,1.0
+French flood probability today 1/50,FR,Île de Ré,optimum,18.55,21.46,29.95,20.51,5776,0.246,0.588
+French flood probability today 1/50,FR,Île de Ré,Dutch practice,25.36,27.27,36.05,26.14,11726,0.121,0.9
+French flood probability today 1/50,FR,Île de Ré,French practice,9.1,532.51,3152.82,125.3,84,16.822,0.0
+French flood probability today 1/50,FR,Île de Ré,adaptive rule,18.39,21.41,26.78,20.3,6600,0.215,0.784
+French flood probability today 1/50,FR,La Rochelle,optimum,19.85,23.23,32.95,22.17,4634,1.379,0.532
+French flood probability today 1/50,FR,La Rochelle,Dutch practice,28.02,29.53,40.18,28.39,15110,0.423,0.948
+French flood probability today 1/50,FR,La Rochelle,French practice,10.01,517.64,2965.44,123.35,81,78.461,0.0
+French flood probability today 1/50,FR,La Rochelle,adaptive rule,19.98,23.11,28.91,21.89,6161,1.038,0.692
+French flood probability today 1/50,FR,Île d'Oléron,optimum,14.17,15.86,21.62,15.58,16591,0.139,0.844
+French flood probability today 1/50,FR,Île d'Oléron,Dutch practice,17.98,20.16,27.85,19.06,17232,0.134,0.936
+French flood probability today 1/50,FR,Île d'Oléron,French practice,7.28,1205.86,6892.9,212.57,77,29.76,0.0
+French flood probability today 1/50,FR,Île d'Oléron,adaptive rule,13.86,15.53,18.91,14.83,20726,0.111,1.0
+French flood probability today 1/50,FR,Rochefort-Marennes-Royan,optimum,52.44,59.02,84.63,57.88,5710,1.353,0.548
+French flood probability today 1/50,FR,Rochefort-Marennes-Royan,Dutch practice,75.01,77.85,106.71,75.01,19100,0.404,0.944
+French flood probability today 1/50,FR,Rochefort-Marennes-Royan,French practice,30.02,1803.31,10430.93,347.05,71,108.359,0.0
+French flood probability today 1/50,FR,Rochefort-Marennes-Royan,adaptive rule,50.98,57.41,71.38,54.64,7107,1.087,0.556
+French flood probability today 1/50,FR,Baie de l'Aiguillon,optimum,32.97,38.27,53.79,36.67,8943,0.661,0.772
+French flood probability today 1/50,FR,Baie de l'Aiguillon,Dutch practice,42.27,47.32,62.85,44.84,11876,0.498,0.904
+French flood probability today 1/50,FR,Baie de l'Aiguillon,French practice,14.56,1340.0,7864.2,331.8,82,72.093,0.0
+French flood probability today 1/50,FR,Baie de l'Aiguillon,adaptive rule,32.79,38.2,47.55,36.22,10302,0.574,0.996
+French flood probability today 1/50,FR,Dunkerque,optimum,17.82,19.96,28.55,19.56,9892,1.282,0.712
+French flood probability today 1/50,FR,Dunkerque,Dutch practice,24.2,25.83,34.15,24.73,17629,0.719,0.94
+French flood probability today 1/50,FR,Dunkerque,French practice,10.01,1117.78,6182.12,201.24,65,194.65,0.0
+French flood probability today 1/50,FR,Dunkerque,adaptive rule,17.21,19.2,24.13,18.35,13077,0.969,0.996
+French flood probability today 1/200,NL,Lopiker- en Krimpenerwaard,optimum,1180.07,1510.01,3856.08,866.21,7672,26.113,0.732
+French flood probability today 1/200,NL,Lopiker- en Krimpenerwaard,Dutch practice,1730.92,2166.83,4342.83,1415.01,15886,12.61,0.94
+French flood probability today 1/200,NL,Lopiker- en Krimpenerwaard,French practice,485.22,296561.46,2061798.23,1530.63,1105,181.221,0.184
+French flood probability today 1/200,NL,Lopiker- en Krimpenerwaard,adaptive rule,1029.98,1305.59,2459.33,920.92,23119,8.665,1.0
+French flood probability today 1/200,NL,Alblasserwaard en de Vijfheerenlanden,optimum,2451.06,3023.65,7456.71,1777.13,8559,25.427,0.68
+French flood probability today 1/200,NL,Alblasserwaard en de Vijfheerenlanden,Dutch practice,3989.89,4510.03,9833.52,3125.0,17215,12.642,0.948
+French flood probability today 1/200,NL,Alblasserwaard en de Vijfheerenlanden,French practice,1158.75,480904.59,3145234.62,2687.11,1330,163.621,0.312
+French flood probability today 1/200,NL,Alblasserwaard en de Vijfheerenlanden,adaptive rule,1991.97,2449.29,4549.04,1762.28,18761,11.6,1.0
+French flood probability today 1/200,NL,Eiland van Dordrecht,optimum,515.3,629.66,1199.06,510.44,11700,9.023,0.276
+French flood probability today 1/200,NL,Eiland van Dordrecht,Dutch practice,890.5,1116.27,1651.48,795.25,17433,6.056,0.96
+French flood probability today 1/200,NL,Eiland van Dordrecht,French practice,357.72,165151.78,1143347.63,675.64,2662,39.656,0.468
+French flood probability today 1/200,NL,Eiland van Dordrecht,adaptive rule,511.22,590.41,866.17,485.65,53144,1.987,1.0
+French flood probability today 1/200,NL,Biesbosch,optimum,60.92,81.96,171.83,64.54,334,0.371,0.0
+French flood probability today 1/200,NL,Biesbosch,Dutch practice,205.62,207.11,329.12,183.55,16189,0.008,0.904
+French flood probability today 1/200,NL,Biesbosch,French practice,91.69,1407.08,8726.51,92.15,1197,0.104,0.212
+French flood probability today 1/200,NL,Biesbosch,adaptive rule,52.3,81.57,141.23,56.13,559,0.222,0.0
+French flood probability today 1/200,NL,Land van Altena,optimum,661.02,823.05,1860.42,560.93,3762,14.304,0.408
+French flood probability today 1/200,NL,Land van Altena,Dutch practice,1027.64,1128.59,2183.33,868.04,18800,2.862,0.952
+French flood probability today 1/200,NL,Land van Altena,French practice,353.95,142822.49,831368.55,729.02,777,69.217,0.152
+French flood probability today 1/200,NL,Land van Altena,adaptive rule,590.56,736.76,1302.28,537.57,12748,4.221,1.0
+French flood probability today 1/200,NL,Donge,optimum,998.35,1299.69,3197.31,633.85,4807,20.243,0.488
+French flood probability today 1/200,NL,Donge,Dutch practice,1456.72,1723.22,4150.9,1131.07,14660,6.637,0.936
+French flood probability today 1/200,NL,Donge,French practice,328.7,195745.06,1206626.0,911.87,879,110.719,0.088
+French flood probability today 1/200,NL,Donge,adaptive rule,794.54,1091.47,2288.41,670.16,12997,7.487,1.0
+French flood probability today 1/200,FR,Île de Ré,optimum,15.01,17.71,25.72,16.83,5657,0.251,0.584
+French flood probability today 1/200,FR,Île de Ré,Dutch practice,21.39,23.13,31.32,22.08,11726,0.121,0.9
+French flood probability today 1/200,FR,Île de Ré,French practice,9.1,221.12,1519.9,38.08,337,4.205,0.0
+French flood probability today 1/200,FR,Île de Ré,adaptive rule,14.91,17.62,22.42,16.58,6678,0.212,0.764
+French flood probability today 1/200,FR,La Rochelle,optimum,16.16,19.14,27.96,18.16,4830,1.323,0.564
+French flood probability today 1/200,FR,La Rochelle,Dutch practice,23.61,24.98,34.77,23.92,15110,0.423,0.948
+French flood probability today 1/200,FR,La Rochelle,French practice,10.01,217.35,1468.53,38.27,326,19.615,0.0
+French flood probability today 1/200,FR,La Rochelle,adaptive rule,16.09,18.99,24.41,17.85,6061,1.055,0.68
+French flood probability today 1/200,FR,Île d'Oléron,optimum,12.14,13.7,19.13,13.44,16582,0.139,0.848
+French flood probability today 1/200,FR,Île d'Oléron,Dutch practice,15.77,17.8,25.11,16.76,17232,0.134,0.936
+French flood probability today 1/200,FR,Île d'Oléron,French practice,7.28,608.03,4266.88,58.55,310,7.44,0.0
+French flood probability today 1/200,FR,Île d'Oléron,adaptive rule,11.78,13.36,16.6,12.7,20420,0.113,1.0
+French flood probability today 1/200,FR,Rochefort-Marennes-Royan,optimum,44.48,50.55,74.69,49.48,5702,1.355,0.552
+French flood probability today 1/200,FR,Rochefort-Marennes-Royan,Dutch practice,65.82,68.46,95.8,65.77,19100,0.404,0.944
+French flood probability today 1/200,FR,Rochefort-Marennes-Royan,French practice,30.02,923.3,6499.92,109.06,285,27.091,0.004
+French flood probability today 1/200,FR,Rochefort-Marennes-Royan,adaptive rule,43.08,48.93,62.7,46.4,7343,1.052,0.636
+French flood probability today 1/200,FR,Baie de l'Aiguillon,optimum,26.59,31.53,46.17,30.03,8699,0.68,0.752
+French flood probability today 1/200,FR,Baie de l'Aiguillon,Dutch practice,35.36,39.93,54.3,37.66,11876,0.498,0.904
+French flood probability today 1/200,FR,Baie de l'Aiguillon,French practice,14.56,531.42,3780.62,93.76,328,18.023,0.0
+French flood probability today 1/200,FR,Baie de l'Aiguillon,adaptive rule,26.58,31.39,39.96,29.61,10492,0.563,0.996
+French flood probability today 1/200,FR,Dunkerque,optimum,15.39,17.34,25.35,16.97,10047,1.262,0.712
+French flood probability today 1/200,FR,Dunkerque,Dutch practice,21.45,22.98,30.92,21.93,17629,0.719,0.94
+French flood probability today 1/200,FR,Dunkerque,French practice,10.01,600.77,3910.41,57.77,260,48.713,0.016
+French flood probability today 1/200,FR,Dunkerque,adaptive rule,14.7,16.6,21.3,15.79,12761,0.993,0.992
+French damages x0.5,NL,Lopiker- en Krimpenerwaard,optimum,1180.07,1510.01,3856.08,866.21,7672,26.113,0.732
+French damages x0.5,NL,Lopiker- en Krimpenerwaard,Dutch practice,1730.92,2166.83,4342.83,1415.01,15886,12.61,0.94
+French damages x0.5,NL,Lopiker- en Krimpenerwaard,French practice,485.22,296561.46,2061798.23,1530.63,1105,181.221,0.184
+French damages x0.5,NL,Lopiker- en Krimpenerwaard,adaptive rule,1029.98,1305.59,2459.33,920.92,23119,8.665,1.0
+French damages x0.5,NL,Alblasserwaard en de Vijfheerenlanden,optimum,2451.06,3023.65,7456.71,1777.13,8559,25.427,0.68
+French damages x0.5,NL,Alblasserwaard en de Vijfheerenlanden,Dutch practice,3989.89,4510.03,9833.52,3125.0,17215,12.642,0.948
+French damages x0.5,NL,Alblasserwaard en de Vijfheerenlanden,French practice,1158.75,480904.59,3145234.62,2687.11,1330,163.621,0.312
+French damages x0.5,NL,Alblasserwaard en de Vijfheerenlanden,adaptive rule,1991.97,2449.29,4549.04,1762.28,18761,11.6,1.0
+French damages x0.5,NL,Eiland van Dordrecht,optimum,515.3,629.66,1199.06,510.44,11700,9.023,0.276
+French damages x0.5,NL,Eiland van Dordrecht,Dutch practice,890.5,1116.27,1651.48,795.25,17433,6.056,0.96
+French damages x0.5,NL,Eiland van Dordrecht,French practice,357.72,165151.78,1143347.63,675.64,2662,39.656,0.468
+French damages x0.5,NL,Eiland van Dordrecht,adaptive rule,511.22,590.41,866.17,485.65,53144,1.987,1.0
+French damages x0.5,NL,Biesbosch,optimum,60.92,81.96,171.83,64.54,334,0.371,0.0
+French damages x0.5,NL,Biesbosch,Dutch practice,205.62,207.11,329.12,183.55,16189,0.008,0.904
+French damages x0.5,NL,Biesbosch,French practice,91.69,1407.08,8726.51,92.15,1197,0.104,0.212
+French damages x0.5,NL,Biesbosch,adaptive rule,52.3,81.57,141.23,56.13,559,0.222,0.0
+French damages x0.5,NL,Land van Altena,optimum,661.02,823.05,1860.42,560.93,3762,14.304,0.408
+French damages x0.5,NL,Land van Altena,Dutch practice,1027.64,1128.59,2183.33,868.04,18800,2.862,0.952
+French damages x0.5,NL,Land van Altena,French practice,353.95,142822.49,831368.55,729.02,777,69.217,0.152
+French damages x0.5,NL,Land van Altena,adaptive rule,590.56,736.76,1302.28,537.57,12748,4.221,1.0
+French damages x0.5,NL,Donge,optimum,998.35,1299.69,3197.31,633.85,4807,20.243,0.488
+French damages x0.5,NL,Donge,Dutch practice,1456.72,1723.22,4150.9,1131.07,14660,6.637,0.936
+French damages x0.5,NL,Donge,French practice,328.7,195745.06,1206626.0,911.87,879,110.719,0.088
+French damages x0.5,NL,Donge,adaptive rule,794.54,1091.47,2288.41,670.16,12997,7.487,1.0
+French damages x0.5,FR,Île de Ré,optimum,15.01,17.71,25.72,16.83,2828,0.501,0.28
+French damages x0.5,FR,Île de Ré,Dutch practice,23.33,24.24,33.29,23.41,11726,0.121,0.9
+French damages x0.5,FR,Île de Ré,French practice,9.1,175.87,1106.18,38.08,169,8.411,0.0
+French damages x0.5,FR,Île de Ré,adaptive rule,14.94,17.62,22.44,16.59,3379,0.42,0.096
+French damages x0.5,FR,La Rochelle,optimum,16.16,19.14,27.96,18.16,2415,2.647,0.22
+French damages x0.5,FR,La Rochelle,Dutch practice,25.77,26.48,37.18,25.63,15110,0.423,0.948
+French damages x0.5,FR,La Rochelle,French practice,10.01,172.42,1056.08,38.27,163,39.23,0.0
+French damages x0.5,FR,La Rochelle,adaptive rule,16.1,18.99,24.38,17.85,3035,2.106,0.072
+French damages x0.5,FR,Île d'Oléron,optimum,12.14,13.7,19.13,13.44,8291,0.278,0.656
+French damages x0.5,FR,Île d'Oléron,Dutch practice,16.85,17.91,24.74,17.14,17232,0.134,0.936
+French damages x0.5,FR,Île d'Oléron,French practice,7.28,430.43,2722.53,58.55,155,14.88,0.0
+French damages x0.5,FR,Île d'Oléron,adaptive rule,11.77,13.37,16.61,12.7,10098,0.228,0.928
+French damages x0.5,FR,Rochefort-Marennes-Royan,optimum,44.48,50.55,74.69,49.48,2851,2.709,0.36
+French damages x0.5,FR,Rochefort-Marennes-Royan,Dutch practice,70.34,71.7,100.84,69.36,19100,0.404,0.944
+French damages x0.5,FR,Rochefort-Marennes-Royan,French practice,30.02,658.0,4134.79,109.06,143,54.182,0.0
+French damages x0.5,FR,Rochefort-Marennes-Royan,adaptive rule,43.05,48.92,62.77,46.41,3663,2.109,0.052
+French damages x0.5,FR,Baie de l'Aiguillon,optimum,26.59,31.53,46.17,30.03,4349,1.359,0.48
+French damages x0.5,FR,Baie de l'Aiguillon,Dutch practice,38.73,41.13,57.18,39.5,11876,0.498,0.904
+French damages x0.5,FR,Baie de l'Aiguillon,French practice,14.56,429.64,2746.66,93.76,164,36.047,0.0
+French damages x0.5,FR,Baie de l'Aiguillon,adaptive rule,26.5,31.38,40.0,29.58,5158,1.146,0.484
+French damages x0.5,FR,Dunkerque,optimum,15.39,17.34,25.35,16.97,5024,2.524,0.552
+French damages x0.5,FR,Dunkerque,Dutch practice,22.8,23.59,32.33,22.73,17629,0.719,0.94
+French damages x0.5,FR,Dunkerque,French practice,10.01,413.15,2459.97,57.77,130,97.425,0.0
+French damages x0.5,FR,Dunkerque,adaptive rule,14.74,16.6,21.27,15.8,6543,1.938,0.384
+French damages x2,NL,Lopiker- en Krimpenerwaard,optimum,1180.07,1510.01,3856.08,866.21,7672,26.113,0.732
+French damages x2,NL,Lopiker- en Krimpenerwaard,Dutch practice,1730.92,2166.83,4342.83,1415.01,15886,12.61,0.94
+French damages x2,NL,Lopiker- en Krimpenerwaard,French practice,485.22,296561.46,2061798.23,1530.63,1105,181.221,0.184
+French damages x2,NL,Lopiker- en Krimpenerwaard,adaptive rule,1029.98,1305.59,2459.33,920.92,23119,8.665,1.0
+French damages x2,NL,Alblasserwaard en de Vijfheerenlanden,optimum,2451.06,3023.65,7456.71,1777.13,8559,25.427,0.68
+French damages x2,NL,Alblasserwaard en de Vijfheerenlanden,Dutch practice,3989.89,4510.03,9833.52,3125.0,17215,12.642,0.948
+French damages x2,NL,Alblasserwaard en de Vijfheerenlanden,French practice,1158.75,480904.59,3145234.62,2687.11,1330,163.621,0.312
+French damages x2,NL,Alblasserwaard en de Vijfheerenlanden,adaptive rule,1991.97,2449.29,4549.04,1762.28,18761,11.6,1.0
+French damages x2,NL,Eiland van Dordrecht,optimum,515.3,629.66,1199.06,510.44,11700,9.023,0.276
+French damages x2,NL,Eiland van Dordrecht,Dutch practice,890.5,1116.27,1651.48,795.25,17433,6.056,0.96
+French damages x2,NL,Eiland van Dordrecht,French practice,357.72,165151.78,1143347.63,675.64,2662,39.656,0.468
+French damages x2,NL,Eiland van Dordrecht,adaptive rule,511.22,590.41,866.17,485.65,53144,1.987,1.0
+French damages x2,NL,Biesbosch,optimum,60.92,81.96,171.83,64.54,334,0.371,0.0
+French damages x2,NL,Biesbosch,Dutch practice,205.62,207.11,329.12,183.55,16189,0.008,0.904
+French damages x2,NL,Biesbosch,French practice,91.69,1407.08,8726.51,92.15,1197,0.104,0.212
+French damages x2,NL,Biesbosch,adaptive rule,52.3,81.57,141.23,56.13,559,0.222,0.0
+French damages x2,NL,Land van Altena,optimum,661.02,823.05,1860.42,560.93,3762,14.304,0.408
+French damages x2,NL,Land van Altena,Dutch practice,1027.64,1128.59,2183.33,868.04,18800,2.862,0.952
+French damages x2,NL,Land van Altena,French practice,353.95,142822.49,831368.55,729.02,777,69.217,0.152
+French damages x2,NL,Land van Altena,adaptive rule,590.56,736.76,1302.28,537.57,12748,4.221,1.0
+French damages x2,NL,Donge,optimum,998.35,1299.69,3197.31,633.85,4807,20.243,0.488
+French damages x2,NL,Donge,Dutch practice,1456.72,1723.22,4150.9,1131.07,14660,6.637,0.936
+French damages x2,NL,Donge,French practice,328.7,195745.06,1206626.0,911.87,879,110.719,0.088
+French damages x2,NL,Donge,adaptive rule,794.54,1091.47,2288.41,670.16,12997,7.487,1.0
+French damages x2,FR,Île de Ré,optimum,18.55,21.46,29.95,20.51,11552,0.123,0.812
+French damages x2,FR,Île de Ré,Dutch practice,23.33,26.98,36.17,25.37,11726,0.121,0.9
+French damages x2,FR,Île de Ré,French practice,9.1,676.19,4397.41,125.3,169,8.411,0.0
+French damages x2,FR,Île de Ré,adaptive rule,18.52,21.41,26.7,20.33,13870,0.102,1.0
+French damages x2,FR,La Rochelle,optimum,19.85,23.23,32.95,22.17,9269,0.69,0.772
+French damages x2,FR,La Rochelle,Dutch practice,25.77,28.63,38.39,27.05,15110,0.423,0.948
+French damages x2,FR,La Rochelle,French practice,10.01,659.64,4194.29,123.35,163,39.23,0.0
+French damages x2,FR,La Rochelle,adaptive rule,19.88,23.12,29.01,21.86,11897,0.537,0.996
+French damages x2,FR,Île d'Oléron,optimum,14.17,15.86,21.62,15.58,33183,0.069,0.964
+French damages x2,FR,Île d'Oléron,Dutch practice,16.85,21.07,33.27,19.38,17232,0.134,0.936
+French damages x2,FR,Île d'Oléron,French practice,7.28,1699.87,10868.28,212.57,155,14.88,0.0
+French damages x2,FR,Île d'Oléron,adaptive rule,13.86,15.53,18.92,14.83,41433,0.056,1.0
+French damages x2,FR,Rochefort-Marennes-Royan,optimum,52.44,59.02,84.63,57.88,11419,0.676,0.752
+French damages x2,FR,Rochefort-Marennes-Royan,Dutch practice,70.34,75.81,101.99,72.2,19100,0.404,0.944
+French damages x2,FR,Rochefort-Marennes-Royan,French practice,30.02,2541.92,16449.08,347.05,143,54.182,0.0
+French damages x2,FR,Rochefort-Marennes-Royan,adaptive rule,50.87,57.39,71.92,54.62,14105,0.548,1.0
+French damages x2,FR,Baie de l'Aiguillon,optimum,32.97,38.27,53.79,36.67,17886,0.331,0.932
+French damages x2,FR,Baie de l'Aiguillon,Dutch practice,38.73,48.34,69.55,44.48,11876,0.498,0.904
+French damages x2,FR,Baie de l'Aiguillon,French practice,14.56,1674.9,10942.96,331.8,164,36.047,0.0
+French damages x2,FR,Baie de l'Aiguillon,adaptive rule,32.89,38.2,47.51,36.25,21020,0.281,1.0
+French damages x2,FR,Dunkerque,optimum,17.82,19.96,28.55,19.56,19784,0.641,0.856
+French damages x2,FR,Dunkerque,Dutch practice,22.8,25.95,36.65,24.47,17629,0.719,0.94
+French damages x2,FR,Dunkerque,French practice,10.01,1622.58,9809.85,201.35,130,97.425,0.0
+French damages x2,FR,Dunkerque,adaptive rule,17.19,19.21,24.15,18.35,25890,0.49,1.0
+French dike costs x3,NL,Lopiker- en Krimpenerwaard,optimum,1180.07,1510.01,3856.08,866.21,7672,26.113,0.732
+French dike costs x3,NL,Lopiker- en Krimpenerwaard,Dutch practice,1730.92,2166.83,4342.83,1415.01,15886,12.61,0.94
+French dike costs x3,NL,Lopiker- en Krimpenerwaard,French practice,485.22,296561.46,2061798.23,1530.63,1105,181.221,0.184
+French dike costs x3,NL,Lopiker- en Krimpenerwaard,adaptive rule,1029.98,1305.59,2459.33,920.92,23119,8.665,1.0
+French dike costs x3,NL,Alblasserwaard en de Vijfheerenlanden,optimum,2451.06,3023.65,7456.71,1777.13,8559,25.427,0.68
+French dike costs x3,NL,Alblasserwaard en de Vijfheerenlanden,Dutch practice,3989.89,4510.03,9833.52,3125.0,17215,12.642,0.948
+French dike costs x3,NL,Alblasserwaard en de Vijfheerenlanden,French practice,1158.75,480904.59,3145234.62,2687.11,1330,163.621,0.312
+French dike costs x3,NL,Alblasserwaard en de Vijfheerenlanden,adaptive rule,1991.97,2449.29,4549.04,1762.28,18761,11.6,1.0
+French dike costs x3,NL,Eiland van Dordrecht,optimum,515.3,629.66,1199.06,510.44,11700,9.023,0.276
+French dike costs x3,NL,Eiland van Dordrecht,Dutch practice,890.5,1116.27,1651.48,795.25,17433,6.056,0.96
+French dike costs x3,NL,Eiland van Dordrecht,French practice,357.72,165151.78,1143347.63,675.64,2662,39.656,0.468
+French dike costs x3,NL,Eiland van Dordrecht,adaptive rule,511.22,590.41,866.17,485.65,53144,1.987,1.0
+French dike costs x3,NL,Biesbosch,optimum,60.92,81.96,171.83,64.54,334,0.371,0.0
+French dike costs x3,NL,Biesbosch,Dutch practice,205.62,207.11,329.12,183.55,16189,0.008,0.904
+French dike costs x3,NL,Biesbosch,French practice,91.69,1407.08,8726.51,92.15,1197,0.104,0.212
+French dike costs x3,NL,Biesbosch,adaptive rule,52.3,81.57,141.23,56.13,559,0.222,0.0
+French dike costs x3,NL,Land van Altena,optimum,661.02,823.05,1860.42,560.93,3762,14.304,0.408
+French dike costs x3,NL,Land van Altena,Dutch practice,1027.64,1128.59,2183.33,868.04,18800,2.862,0.952
+French dike costs x3,NL,Land van Altena,French practice,353.95,142822.49,831368.55,729.02,777,69.217,0.152
+French dike costs x3,NL,Land van Altena,adaptive rule,590.56,736.76,1302.28,537.57,12748,4.221,1.0
+French dike costs x3,NL,Donge,optimum,998.35,1299.69,3197.31,633.85,4807,20.243,0.488
+French dike costs x3,NL,Donge,Dutch practice,1456.72,1723.22,4150.9,1131.07,14660,6.637,0.936
+French dike costs x3,NL,Donge,French practice,328.7,195745.06,1206626.0,911.87,879,110.719,0.088
+French dike costs x3,NL,Donge,adaptive rule,794.54,1091.47,2288.41,670.16,12997,7.487,1.0
+French dike costs x3,FR,Île de Ré,optimum,42.06,50.05,73.82,47.48,1886,0.752,0.092
+French dike costs x3,FR,Île de Ré,Dutch practice,69.98,71.8,99.56,69.59,11726,0.121,0.9
+French dike costs x3,FR,Île de Ré,French practice,27.3,360.84,2221.45,85.17,169,8.411,0.0
+French dike costs x3,FR,Île de Ré,adaptive rule,41.82,49.75,63.94,46.71,2225,0.637,0.024
+French dike costs x3,FR,La Rochelle,optimum,45.29,54.04,79.99,51.21,1609,3.974,0.108
+French dike costs x3,FR,La Rochelle,Dutch practice,77.3,78.73,111.31,76.43,15110,0.423,0.948
+French dike costs x3,FR,La Rochelle,French practice,30.02,354.84,2122.16,86.45,163,39.23,0.0
+French dike costs x3,FR,La Rochelle,adaptive rule,45.22,53.56,69.34,50.27,2049,3.12,0.02
+French dike costs x3,FR,Île d'Oléron,optimum,34.75,39.3,55.1,38.52,5580,0.413,0.544
+French dike costs x3,FR,Île d'Oléron,Dutch practice,50.55,52.66,73.63,50.66,17232,0.134,0.936
+French dike costs x3,FR,Île d'Oléron,French practice,21.84,868.13,5452.34,124.3,155,14.88,0.0
+French dike costs x3,FR,Île d'Oléron,adaptive rule,33.7,38.28,47.85,36.34,6911,0.334,0.568
+French dike costs x3,FR,Rochefort-Marennes-Royan,optimum,126.26,144.57,217.67,136.43,1823,4.238,0.18
+French dike costs x3,FR,Rochefort-Marennes-Royan,Dutch practice,211.01,213.74,302.18,207.15,19100,0.404,0.944
+French dike costs x3,FR,Rochefort-Marennes-Royan,French practice,90.07,1346.02,8299.6,247.84,143,54.182,0.0
+French dike costs x3,FR,Rochefort-Marennes-Royan,adaptive rule,122.23,139.7,180.47,132.1,2405,3.212,0.024
+French dike costs x3,FR,Baie de l'Aiguillon,optimum,74.7,89.07,132.22,84.68,2909,2.032,0.296
+French dike costs x3,FR,Baie de l'Aiguillon,Dutch practice,116.2,121.0,170.79,116.85,11876,0.498,0.904
+French dike costs x3,FR,Baie de l'Aiguillon,French practice,43.67,873.84,5507.88,201.93,164,36.047,0.0
+French dike costs x3,FR,Baie de l'Aiguillon,adaptive rule,74.49,88.57,113.51,83.32,3460,1.709,0.148
+French dike costs x3,FR,Dunkerque,optimum,43.96,49.85,73.97,48.73,3261,3.887,0.4
+French dike costs x3,FR,Dunkerque,Dutch practice,68.41,69.99,96.86,67.61,17629,0.719,0.94
+French dike costs x3,FR,Dunkerque,French practice,30.02,836.31,4929.94,125.45,130,97.425,0.0
+French dike costs x3,FR,Dunkerque,adaptive rule,42.2,47.61,61.27,45.27,4406,2.878,0.084
+French dike costs x7,NL,Lopiker- en Krimpenerwaard,optimum,1180.07,1510.01,3856.08,866.21,7672,26.113,0.732
+French dike costs x7,NL,Lopiker- en Krimpenerwaard,Dutch practice,1730.92,2166.83,4342.83,1415.01,15886,12.61,0.94
+French dike costs x7,NL,Lopiker- en Krimpenerwaard,French practice,485.22,296561.46,2061798.23,1530.63,1105,181.221,0.184
+French dike costs x7,NL,Lopiker- en Krimpenerwaard,adaptive rule,1029.98,1305.59,2459.33,920.92,23119,8.665,1.0
+French dike costs x7,NL,Alblasserwaard en de Vijfheerenlanden,optimum,2451.06,3023.65,7456.71,1777.13,8559,25.427,0.68
+French dike costs x7,NL,Alblasserwaard en de Vijfheerenlanden,Dutch practice,3989.89,4510.03,9833.52,3125.0,17215,12.642,0.948
+French dike costs x7,NL,Alblasserwaard en de Vijfheerenlanden,French practice,1158.75,480904.59,3145234.62,2687.11,1330,163.621,0.312
+French dike costs x7,NL,Alblasserwaard en de Vijfheerenlanden,adaptive rule,1991.97,2449.29,4549.04,1762.28,18761,11.6,1.0
+French dike costs x7,NL,Eiland van Dordrecht,optimum,515.3,629.66,1199.06,510.44,11700,9.023,0.276
+French dike costs x7,NL,Eiland van Dordrecht,Dutch practice,890.5,1116.27,1651.48,795.25,17433,6.056,0.96
+French dike costs x7,NL,Eiland van Dordrecht,French practice,357.72,165151.78,1143347.63,675.64,2662,39.656,0.468
+French dike costs x7,NL,Eiland van Dordrecht,adaptive rule,511.22,590.41,866.17,485.65,53144,1.987,1.0
+French dike costs x7,NL,Biesbosch,optimum,60.92,81.96,171.83,64.54,334,0.371,0.0
+French dike costs x7,NL,Biesbosch,Dutch practice,205.62,207.11,329.12,183.55,16189,0.008,0.904
+French dike costs x7,NL,Biesbosch,French practice,91.69,1407.08,8726.51,92.15,1197,0.104,0.212
+French dike costs x7,NL,Biesbosch,adaptive rule,52.3,81.57,141.23,56.13,559,0.222,0.0
+French dike costs x7,NL,Land van Altena,optimum,661.02,823.05,1860.42,560.93,3762,14.304,0.408
+French dike costs x7,NL,Land van Altena,Dutch practice,1027.64,1128.59,2183.33,868.04,18800,2.862,0.952
+French dike costs x7,NL,Land van Altena,French practice,353.95,142822.49,831368.55,729.02,777,69.217,0.152
+French dike costs x7,NL,Land van Altena,adaptive rule,590.56,736.76,1302.28,537.57,12748,4.221,1.0
+French dike costs x7,NL,Donge,optimum,998.35,1299.69,3197.31,633.85,4807,20.243,0.488
+French dike costs x7,NL,Donge,Dutch practice,1456.72,1723.22,4150.9,1131.07,14660,6.637,0.936
+French dike costs x7,NL,Donge,French practice,328.7,195745.06,1206626.0,911.87,879,110.719,0.088
+French dike costs x7,NL,Donge,adaptive rule,794.54,1091.47,2288.41,670.16,12997,7.487,1.0
+French dike costs x7,FR,Île de Ré,optimum,85.06,102.35,154.68,96.55,813,1.745,0.0
+French dike costs x7,FR,Île de Ré,Dutch practice,163.29,165.11,231.48,160.63,11726,0.121,0.9
+French dike costs x7,FR,Île de Ré,French practice,63.69,397.23,2257.85,121.2,169,8.411,0.0
+French dike costs x7,FR,Île de Ré,adaptive rule,84.26,101.41,132.42,94.79,974,1.456,0.0
+French dike costs x7,FR,La Rochelle,optimum,83.85,109.94,171.68,103.78,562,11.373,0.0
+French dike costs x7,FR,La Rochelle,Dutch practice,180.37,181.8,259.12,177.08,15110,0.423,0.948
+French dike costs x7,FR,La Rochelle,French practice,70.06,394.88,2162.2,126.08,163,39.23,0.0
+French dike costs x7,FR,La Rochelle,adaptive rule,89.59,109.12,144.2,101.47,817,7.825,0.0
+French dike costs x7,FR,Île d'Oléron,optimum,72.99,83.15,119.21,81.42,2364,0.976,0.276
+French dike costs x7,FR,Île d'Oléron,Dutch practice,117.96,120.07,171.22,116.22,17232,0.134,0.936
+French dike costs x7,FR,Île d'Oléron,French practice,50.95,897.25,5481.45,153.13,155,14.88,0.0
+French dike costs x7,FR,Île d'Oléron,adaptive rule,70.63,80.77,102.44,76.44,2995,0.77,0.028
+French dike costs x7,FR,Rochefort-Marennes-Royan,optimum,252.82,302.96,467.49,284.56,695,11.121,0.0
+French dike costs x7,FR,Rochefort-Marennes-Royan,Dutch practice,492.35,495.08,704.21,480.83,19100,0.404,0.944
+French dike costs x7,FR,Rochefort-Marennes-Royan,French practice,210.17,1466.12,8419.7,366.75,143,54.182,0.0
+French dike costs x7,FR,Rochefort-Marennes-Royan,adaptive rule,252.74,292.44,381.17,275.1,1012,7.634,0.004
+French dike costs x7,FR,Baie de l'Aiguillon,optimum,150.96,181.94,275.03,172.18,1271,4.652,0.048
+French dike costs x7,FR,Baie de l'Aiguillon,Dutch practice,271.13,275.93,396.46,268.23,11876,0.498,0.904
+French dike costs x7,FR,Baie de l'Aiguillon,French practice,101.9,932.07,5566.11,259.58,164,36.047,0.0
+French dike costs x7,FR,Baie de l'Aiguillon,adaptive rule,150.04,180.55,236.35,169.17,1514,3.905,0.008
+French dike costs x7,FR,Dunkerque,optimum,92.97,105.93,160.61,103.58,1392,9.109,0.148
+French dike costs x7,FR,Dunkerque,Dutch practice,159.63,161.2,225.65,156.22,17629,0.719,0.94
+French dike costs x7,FR,Dunkerque,French practice,70.06,876.34,4969.98,165.08,130,97.425,0.0
+French dike costs x7,FR,Dunkerque,adaptive rule,88.65,100.87,132.62,95.59,1897,6.683,0.008
+sea-level rise spread narrow (x0.75-1.5),NL,Lopiker- en Krimpenerwaard,optimum,921.43,1167.91,1918.14,806.32,9536,21.008,0.772
+sea-level rise spread narrow (x0.75-1.5),NL,Lopiker- en Krimpenerwaard,Dutch practice,1582.82,2002.44,2930.48,1338.39,16954,11.816,0.956
+sea-level rise spread narrow (x0.75-1.5),NL,Lopiker- en Krimpenerwaard,French practice,485.22,40675.95,348732.72,1136.89,1760,113.841,0.048
+sea-level rise spread narrow (x0.75-1.5),NL,Lopiker- en Krimpenerwaard,adaptive rule,968.27,1237.19,1720.41,906.86,22823,8.778,1.0
+sea-level rise spread narrow (x0.75-1.5),NL,Alblasserwaard en de Vijfheerenlanden,optimum,1875.97,2308.12,3728.93,1633.25,9541,22.809,0.672
+sea-level rise spread narrow (x0.75-1.5),NL,Alblasserwaard en de Vijfheerenlanden,Dutch practice,3640.9,4108.07,6473.83,2945.79,19727,11.032,0.956
+sea-level rise spread narrow (x0.75-1.5),NL,Alblasserwaard en de Vijfheerenlanden,French practice,1158.75,77677.06,706631.71,1970.87,2395,90.86,0.12
+sea-level rise spread narrow (x0.75-1.5),NL,Alblasserwaard en de Vijfheerenlanden,adaptive rule,1874.88,2307.64,3234.54,1727.33,19234,11.315,1.0
+sea-level rise spread narrow (x0.75-1.5),NL,Eiland van Dordrecht,optimum,449.53,551.16,775.19,481.02,12128,8.705,0.284
+sea-level rise spread narrow (x0.75-1.5),NL,Eiland van Dordrecht,Dutch practice,879.09,1083.85,1449.96,785.13,19430,5.433,0.96
+sea-level rise spread narrow (x0.75-1.5),NL,Eiland van Dordrecht,French practice,357.72,16195.8,151272.36,535.24,4676,22.579,0.344
+sea-level rise spread narrow (x0.75-1.5),NL,Eiland van Dordrecht,adaptive rule,501.68,577.36,723.17,480.05,50557,2.088,1.0
+sea-level rise spread narrow (x0.75-1.5),NL,Biesbosch,optimum,48.48,68.27,112.76,58.11,334,0.372,0.0
+sea-level rise spread narrow (x0.75-1.5),NL,Biesbosch,Dutch practice,203.56,204.9,273.12,181.74,18158,0.007,0.932
+sea-level rise spread narrow (x0.75-1.5),NL,Biesbosch,French practice,91.69,298.27,1914.99,90.18,1995,0.062,0.056
+sea-level rise spread narrow (x0.75-1.5),NL,Biesbosch,adaptive rule,53.49,80.71,119.2,55.31,625,0.198,0.0
+sea-level rise spread narrow (x0.75-1.5),NL,Land van Altena,optimum,519.93,648.6,1016.95,516.46,3941,13.655,0.264
+sea-level rise spread narrow (x0.75-1.5),NL,Land van Altena,Dutch practice,968.13,1064.14,1613.32,831.56,21035,2.558,0.952
+sea-level rise spread narrow (x0.75-1.5),NL,Land van Altena,French practice,353.95,35125.31,274353.32,544.43,1432,37.589,0.016
+sea-level rise spread narrow (x0.75-1.5),NL,Land van Altena,adaptive rule,559.77,702.39,988.23,522.01,12404,4.339,1.0
+sea-level rise spread narrow (x0.75-1.5),NL,Donge,optimum,679.3,911.55,1537.71,594.11,4805,20.249,0.384
+sea-level rise spread narrow (x0.75-1.5),NL,Donge,Dutch practice,1267.15,1530.52,2834.12,1050.18,15734,6.184,0.944
+sea-level rise spread narrow (x0.75-1.5),NL,Donge,French practice,328.7,28149.26,199650.99,712.99,1296,75.104,0.0
+sea-level rise spread narrow (x0.75-1.5),NL,Donge,adaptive rule,725.09,991.77,1470.48,649.72,13308,7.311,1.0
+sea-level rise spread narrow (x0.75-1.5),FR,Île de Ré,optimum,16.18,18.92,23.72,18.23,6075,0.233,0.5
+sea-level rise spread narrow (x0.75-1.5),FR,Île de Ré,Dutch practice,23.28,25.04,31.11,23.94,12314,0.115,0.912
+sea-level rise spread narrow (x0.75-1.5),FR,Île de Ré,French practice,9.1,123.61,570.86,54.23,228,6.215,0.0
+sea-level rise spread narrow (x0.75-1.5),FR,Île de Ré,adaptive rule,16.54,19.37,22.66,18.33,6742,0.21,0.824
+sea-level rise spread narrow (x0.75-1.5),FR,La Rochelle,optimum,17.28,20.42,25.72,19.64,4964,1.288,0.368
+sea-level rise spread narrow (x0.75-1.5),FR,La Rochelle,Dutch practice,25.68,27.08,33.81,25.96,15512,0.412,0.952
+sea-level rise spread narrow (x0.75-1.5),FR,La Rochelle,French practice,10.01,121.55,542.01,53.34,226,28.303,0.0
+sea-level rise spread narrow (x0.75-1.5),FR,La Rochelle,adaptive rule,17.91,20.89,24.61,19.76,6112,1.046,0.68
+sea-level rise spread narrow (x0.75-1.5),FR,Île d'Oléron,optimum,12.62,14.15,16.69,13.62,18447,0.125,0.928
+sea-level rise spread narrow (x0.75-1.5),FR,Île d'Oléron,Dutch practice,16.87,18.78,24.56,17.76,19236,0.12,0.956
+sea-level rise spread narrow (x0.75-1.5),FR,Île d'Oléron,French practice,7.28,264.19,1358.21,70.89,272,8.482,0.0
+sea-level rise spread narrow (x0.75-1.5),FR,Île d'Oléron,adaptive rule,12.78,14.34,16.15,13.7,21543,0.107,1.0
+sea-level rise spread narrow (x0.75-1.5),FR,Rochefort-Marennes-Royan,optimum,46.16,52.15,63.37,50.03,6316,1.223,0.44
+sea-level rise spread narrow (x0.75-1.5),FR,Rochefort-Marennes-Royan,Dutch practice,70.35,72.77,91.46,70.03,21839,0.354,0.968
+sea-level rise spread narrow (x0.75-1.5),FR,Rochefort-Marennes-Royan,French practice,30.02,418.03,2169.35,125.64,256,30.227,0.0
+sea-level rise spread narrow (x0.75-1.5),FR,Rochefort-Marennes-Royan,adaptive rule,46.68,52.78,60.83,50.22,7492,1.031,0.632
+sea-level rise spread narrow (x0.75-1.5),FR,Baie de l'Aiguillon,optimum,28.85,33.77,42.22,32.55,9337,0.633,0.8
+sea-level rise spread narrow (x0.75-1.5),FR,Baie de l'Aiguillon,Dutch practice,38.59,43.3,55.73,40.89,12327,0.48,0.924
+sea-level rise spread narrow (x0.75-1.5),FR,Baie de l'Aiguillon,French practice,14.56,311.41,1400.39,139.93,217,27.188,0.0
+sea-level rise spread narrow (x0.75-1.5),FR,Baie de l'Aiguillon,adaptive rule,29.54,34.56,40.66,32.73,10555,0.56,1.0
+sea-level rise spread narrow (x0.75-1.5),FR,Dunkerque,optimum,15.75,17.7,21.83,16.97,10960,1.157,0.716
+sea-level rise spread narrow (x0.75-1.5),FR,Dunkerque,Dutch practice,22.8,24.16,29.71,23.13,20835,0.609,0.948
+sea-level rise spread narrow (x0.75-1.5),FR,Dunkerque,French practice,10.01,257.96,1362.98,61.35,263,48.144,0.0
+sea-level rise spread narrow (x0.75-1.5),FR,Dunkerque,adaptive rule,15.87,17.78,20.5,16.97,13423,0.945,0.988
+sea-level rise spread wide (x0.33-3),NL,Lopiker- en Krimpenerwaard,optimum,2715.87,3665.0,17592.21,1278.76,7063,28.365,0.732
+sea-level rise spread wide (x0.33-3),NL,Lopiker- en Krimpenerwaard,Dutch practice,2729.03,3153.8,12652.12,1819.88,15883,12.612,0.94
+sea-level rise spread wide (x0.33-3),NL,Lopiker- en Krimpenerwaard,French practice,485.22,729910.34,3690444.3,6826.9,185,1084.369,0.308
+sea-level rise spread wide (x0.33-3),NL,Lopiker- en Krimpenerwaard,adaptive rule,1399.16,1748.92,5977.28,1050.89,22623,8.855,1.0
+sea-level rise spread wide (x0.33-3),NL,Alblasserwaard en de Vijfheerenlanden,optimum,5811.19,7314.07,29612.24,2882.11,6235,34.907,0.712
+sea-level rise spread wide (x0.33-3),NL,Alblasserwaard en de Vijfheerenlanden,Dutch practice,6382.06,6922.48,29579.45,4054.33,16062,13.549,0.92
+sea-level rise spread wide (x0.33-3),NL,Alblasserwaard en de Vijfheerenlanden,French practice,1158.75,1138274.38,5480020.83,15218.64,149,1463.07,0.376
+sea-level rise spread wide (x0.33-3),NL,Alblasserwaard en de Vijfheerenlanden,adaptive rule,2725.71,3308.12,11437.1,1990.21,17187,12.662,0.992
+sea-level rise spread wide (x0.33-3),NL,Eiland van Dordrecht,optimum,769.35,936.09,2667.19,598.09,9958,10.601,0.264
+sea-level rise spread wide (x0.33-3),NL,Eiland van Dordrecht,Dutch practice,1048.89,1279.52,2595.59,906.8,17018,6.204,0.952
+sea-level rise spread wide (x0.33-3),NL,Eiland van Dordrecht,French practice,357.72,443897.67,2169180.47,3137.83,309,341.89,0.464
+sea-level rise spread wide (x0.33-3),NL,Eiland van Dordrecht,adaptive rule,579.78,663.94,1345.35,529.15,56867,1.856,1.0
+sea-level rise spread wide (x0.33-3),NL,Biesbosch,optimum,104.0,129.26,338.5,84.2,324,0.383,0.0
+sea-level rise spread wide (x0.33-3),NL,Biesbosch,Dutch practice,229.64,231.16,485.24,203.38,15638,0.008,0.896
+sea-level rise spread wide (x0.33-3),NL,Biesbosch,French practice,91.69,3198.02,14823.67,123.75,158,0.784,0.3
+sea-level rise spread wide (x0.33-3),NL,Biesbosch,adaptive rule,62.3,93.16,213.52,63.85,526,0.236,0.0
+sea-level rise spread wide (x0.33-3),NL,Land van Altena,optimum,1274.1,19707.52,351425.6,850.09,3139,17.146,0.536
+sea-level rise spread wide (x0.33-3),NL,Land van Altena,Dutch practice,1409.5,1508.89,4908.01,1076.37,18077,2.977,0.94
+sea-level rise spread wide (x0.33-3),NL,Land van Altena,French practice,353.95,280040.96,1241269.99,4267.99,82,654.39,0.26
+sea-level rise spread wide (x0.33-3),NL,Land van Altena,adaptive rule,761.86,936.11,2680.14,614.56,13745,3.915,1.0
+sea-level rise spread wide (x0.33-3),NL,Donge,optimum,2860.46,16409.37,254327.82,996.18,4165,23.364,0.58
+sea-level rise spread wide (x0.33-3),NL,Donge,Dutch practice,3035.77,3292.89,18660.42,1583.11,14590,6.669,0.936
+sea-level rise spread wide (x0.33-3),NL,Donge,French practice,328.7,452785.02,2063389.34,3414.01,177,548.456,0.204
+sea-level rise spread wide (x0.33-3),NL,Donge,adaptive rule,1375.6,1806.39,8464.5,795.26,12702,7.66,0.992
+sea-level rise spread wide (x0.33-3),FR,Île de Ré,optimum,18.81,21.73,35.88,20.89,5968,0.238,0.668
+sea-level rise spread wide (x0.33-3),FR,Île de Ré,Dutch practice,24.61,26.38,41.54,25.29,12046,0.118,0.908
+sea-level rise spread wide (x0.33-3),FR,Île de Ré,French practice,9.1,1000.32,5777.79,185.77,47,30.005,0.0
+sea-level rise spread wide (x0.33-3),FR,Île de Ré,adaptive rule,17.37,20.27,28.94,19.08,6958,0.204,0.82
+sea-level rise spread wide (x0.33-3),FR,La Rochelle,optimum,20.17,23.59,40.42,22.68,4718,1.355,0.608
+sea-level rise spread wide (x0.33-3),FR,La Rochelle,Dutch practice,27.26,28.63,45.33,27.55,15601,0.41,0.956
+sea-level rise spread wide (x0.33-3),FR,La Rochelle,French practice,10.01,964.7,5515.45,188.1,44,145.196,0.0
+sea-level rise spread wide (x0.33-3),FR,La Rochelle,adaptive rule,18.79,21.87,31.25,20.56,6317,1.012,0.612
+sea-level rise spread wide (x0.33-3),FR,Île d'Oléron,optimum,15.03,16.81,29.46,16.02,17408,0.132,0.816
+sea-level rise spread wide (x0.33-3),FR,Île d'Oléron,Dutch practice,17.83,19.97,30.55,18.86,16776,0.137,0.92
+sea-level rise spread wide (x0.33-3),FR,Île d'Oléron,French practice,7.28,2311.3,12731.84,555.15,26,89.6,0.0
+sea-level rise spread wide (x0.33-3),FR,Île d'Oléron,adaptive rule,13.42,15.05,21.4,14.29,21809,0.106,1.0
+sea-level rise spread wide (x0.33-3),FR,Rochefort-Marennes-Royan,optimum,55.79,63.24,123.17,60.02,5636,1.37,0.644
+sea-level rise spread wide (x0.33-3),FR,Rochefort-Marennes-Royan,Dutch practice,74.49,77.36,124.81,74.49,18004,0.429,0.94
+sea-level rise spread wide (x0.33-3),FR,Rochefort-Marennes-Royan,French practice,30.02,3398.41,18847.69,858.7,24,316.015,0.0
+sea-level rise spread wide (x0.33-3),FR,Rochefort-Marennes-Royan,adaptive rule,49.28,55.56,81.7,52.52,7610,1.015,0.584
+sea-level rise spread wide (x0.33-3),FR,Baie de l'Aiguillon,optimum,32.75,38.55,68.99,37.09,8241,0.717,0.744
+sea-level rise spread wide (x0.33-3),FR,Baie de l'Aiguillon,Dutch practice,40.93,45.54,69.48,43.23,12170,0.486,0.912
+sea-level rise spread wide (x0.33-3),FR,Baie de l'Aiguillon,French practice,14.56,2514.15,14874.63,460.65,51,116.955,0.0
+sea-level rise spread wide (x0.33-3),FR,Baie de l'Aiguillon,adaptive rule,30.92,35.99,50.6,33.93,11042,0.535,0.996
+sea-level rise spread wide (x0.33-3),FR,Dunkerque,optimum,19.3,21.51,38.13,20.47,10510,1.206,0.74
+sea-level rise spread wide (x0.33-3),FR,Dunkerque,Dutch practice,23.99,25.67,40.49,24.55,16202,0.783,0.932
+sea-level rise spread wide (x0.33-3),FR,Dunkerque,French practice,10.01,2096.25,11073.05,576.61,20,632.821,0.004
+sea-level rise spread wide (x0.33-3),FR,Dunkerque,adaptive rule,16.73,18.69,27.04,17.74,13565,0.935,0.984
+discount rate 4% in both countries,NL,Lopiker- en Krimpenerwaard,optimum,482.94,633.1,1130.62,598.66,4617,43.386,0.54
+discount rate 4% in both countries,NL,Lopiker- en Krimpenerwaard,Dutch practice,994.35,1048.43,2121.61,1005.96,15886,12.61,0.94
+discount rate 4% in both countries,NL,Lopiker- en Krimpenerwaard,French practice,363.56,3953.26,31536.84,742.85,1105,181.221,0.184
+discount rate 4% in both countries,NL,Lopiker- en Krimpenerwaard,adaptive rule,463.12,607.65,911.82,566.34,4974,40.276,0.376
+discount rate 4% in both countries,NL,Alblasserwaard en de Vijfheerenlanden,optimum,989.48,1289.98,2246.22,1228.51,4100,53.082,0.0
+discount rate 4% in both countries,NL,Alblasserwaard en de Vijfheerenlanden,Dutch practice,2152.41,2234.34,4388.51,2145.46,17215,12.642,0.948
+discount rate 4% in both countries,NL,Alblasserwaard en de Vijfheerenlanden,French practice,864.85,7296.26,55852.4,1414.83,1330,163.621,0.312
+discount rate 4% in both countries,NL,Alblasserwaard en de Vijfheerenlanden,adaptive rule,923.41,1201.39,1755.66,1125.92,4318,50.398,0.116
+discount rate 4% in both countries,NL,Eiland van Dordrecht,optimum,228.62,351.02,586.06,336.6,5214,20.247,0.076
+discount rate 4% in both countries,NL,Eiland van Dordrecht,Dutch practice,541.3,574.42,886.96,555.0,17433,6.056,0.96
+discount rate 4% in both countries,NL,Eiland van Dordrecht,French practice,288.36,2030.61,16386.74,402.83,2662,39.656,0.468
+discount rate 4% in both countries,NL,Eiland van Dordrecht,adaptive rule,247.91,350.17,474.69,327.52,5379,19.628,0.176
+discount rate 4% in both countries,NL,Biesbosch,optimum,14.95,27.33,66.33,25.52,228,0.543,0.0
+discount rate 4% in both countries,NL,Biesbosch,Dutch practice,144.94,145.18,233.64,143.16,16189,0.008,0.904
+discount rate 4% in both countries,NL,Biesbosch,French practice,75.7,93.27,223.01,77.12,1197,0.104,0.212
+discount rate 4% in both countries,NL,Biesbosch,adaptive rule,11.63,24.39,50.26,21.5,227,0.547,0.0
+discount rate 4% in both countries,NL,Land van Altena,optimum,240.53,355.23,635.4,332.33,1654,32.535,0.0
+discount rate 4% in both countries,NL,Land van Altena,Dutch practice,660.77,672.5,1305.81,655.74,18800,2.862,0.952
+discount rate 4% in both countries,NL,Land van Altena,French practice,272.92,2234.31,15123.23,405.14,777,69.217,0.152
+discount rate 4% in both countries,NL,Land van Altena,adaptive rule,253.74,342.64,508.31,316.4,2020,26.642,0.0
+discount rate 4% in both countries,NL,Donge,optimum,295.5,412.71,715.73,369.18,2792,34.848,0.284
+discount rate 4% in both countries,NL,Donge,Dutch practice,859.33,888.02,2458.25,856.09,14660,6.637,0.936
+discount rate 4% in both countries,NL,Donge,French practice,233.75,2451.26,16782.67,450.85,879,110.719,0.088
+discount rate 4% in both countries,NL,Donge,adaptive rule,281.84,399.94,610.06,362.15,2911,33.427,0.016
+discount rate 4% in both countries,FR,Île de Ré,optimum,14.71,17.42,24.25,17.28,4171,0.34,0.476
+discount rate 4% in both countries,FR,Île de Ré,Dutch practice,21.56,22.71,30.51,22.37,11726,0.121,0.9
+discount rate 4% in both countries,FR,Île de Ré,French practice,8.66,102.59,594.22,46.85,169,8.411,0.0
+discount rate 4% in both countries,FR,Île de Ré,adaptive rule,14.58,17.32,21.5,16.85,3930,0.361,0.208
+discount rate 4% in both countries,FR,La Rochelle,optimum,15.75,18.8,26.28,18.64,3517,1.818,0.396
+discount rate 4% in both countries,FR,La Rochelle,Dutch practice,24.01,24.86,34.87,24.51,15110,0.423,0.948
+discount rate 4% in both countries,FR,La Rochelle,French practice,9.53,101.55,570.57,46.69,163,39.23,0.0
+discount rate 4% in both countries,FR,La Rochelle,adaptive rule,15.85,18.66,23.25,18.14,3671,1.742,0.16
+discount rate 4% in both countries,FR,Île d'Oléron,optimum,11.7,13.22,17.45,13.1,13009,0.177,0.792
+discount rate 4% in both countries,FR,Île d'Oléron,Dutch practice,15.32,16.65,23.27,16.31,17232,0.134,0.936
+discount rate 4% in both countries,FR,Île d'Oléron,French practice,6.93,233.58,1554.67,71.23,155,14.88,0.0
+discount rate 4% in both countries,FR,Île d'Oléron,adaptive rule,11.41,12.98,15.65,12.67,12047,0.191,0.992
+discount rate 4% in both countries,FR,Rochefort-Marennes-Royan,optimum,42.73,48.54,67.27,48.07,4487,1.722,0.472
+discount rate 4% in both countries,FR,Rochefort-Marennes-Royan,Dutch practice,63.99,65.66,90.91,64.76,19100,0.404,0.944
+discount rate 4% in both countries,FR,Rochefort-Marennes-Royan,French practice,28.59,369.66,2430.49,127.66,143,54.182,0.0
+discount rate 4% in both countries,FR,Rochefort-Marennes-Royan,adaptive rule,41.47,47.36,58.71,46.22,4267,1.81,0.092
+discount rate 4% in both countries,FR,Baie de l'Aiguillon,optimum,26.34,31.17,43.1,30.92,6532,0.905,0.668
+discount rate 4% in both countries,FR,Baie de l'Aiguillon,Dutch practice,36.02,38.98,53.38,38.25,11876,0.498,0.904
+discount rate 4% in both countries,FR,Baie de l'Aiguillon,French practice,13.86,254.36,1482.25,118.83,164,36.047,0.0
+discount rate 4% in both countries,FR,Baie de l'Aiguillon,adaptive rule,26.22,30.98,38.47,30.16,6445,0.917,0.808
+discount rate 4% in both countries,FR,Dunkerque,optimum,14.64,16.59,23.12,16.41,7694,1.648,0.664
+discount rate 4% in both countries,FR,Dunkerque,Dutch practice,20.52,21.54,28.65,21.19,17629,0.719,0.94
+discount rate 4% in both countries,FR,Dunkerque,French practice,9.53,229.51,1462.03,68.44,130,97.425,0.0
+discount rate 4% in both countries,FR,Dunkerque,adaptive rule,14.19,16.04,19.91,15.68,7815,1.622,0.724
+Dutch practice without safety margin,NL,Lopiker- en Krimpenerwaard,optimum,1180.07,1510.01,3856.08,866.21,7672,26.113,0.732
+Dutch practice without safety margin,NL,Lopiker- en Krimpenerwaard,Dutch practice,1628.45,2166.73,4161.94,1385.12,8278,24.199,0.816
+Dutch practice without safety margin,NL,Lopiker- en Krimpenerwaard,French practice,485.22,296561.46,2061798.23,1530.63,1105,181.221,0.184
+Dutch practice without safety margin,NL,Lopiker- en Krimpenerwaard,adaptive rule,1029.98,1305.59,2459.33,920.92,23119,8.665,1.0
+Dutch practice without safety margin,NL,Alblasserwaard en de Vijfheerenlanden,optimum,2451.06,3023.65,7456.71,1777.13,8559,25.427,0.68
+Dutch practice without safety margin,NL,Alblasserwaard en de Vijfheerenlanden,Dutch practice,3834.06,4496.83,9236.35,3080.01,9401,23.149,0.796
+Dutch practice without safety margin,NL,Alblasserwaard en de Vijfheerenlanden,French practice,1158.75,480904.59,3145234.62,2687.11,1330,163.621,0.312
+Dutch practice without safety margin,NL,Alblasserwaard en de Vijfheerenlanden,adaptive rule,1991.97,2449.29,4549.04,1762.28,18761,11.6,1.0
+Dutch practice without safety margin,NL,Eiland van Dordrecht,optimum,515.3,629.66,1199.06,510.44,11700,9.023,0.276
+Dutch practice without safety margin,NL,Eiland van Dordrecht,Dutch practice,901.6,1184.16,1644.62,847.03,9675,10.912,0.808
+Dutch practice without safety margin,NL,Eiland van Dordrecht,French practice,357.72,165151.78,1143347.63,675.64,2662,39.656,0.468
+Dutch practice without safety margin,NL,Eiland van Dordrecht,adaptive rule,511.22,590.41,866.17,485.65,53144,1.987,1.0
+Dutch practice without safety margin,NL,Biesbosch,optimum,60.92,81.96,171.83,64.54,334,0.371,0.0
+Dutch practice without safety margin,NL,Biesbosch,Dutch practice,199.4,201.32,320.88,177.32,8451,0.015,0.76
+Dutch practice without safety margin,NL,Biesbosch,French practice,91.69,1407.08,8726.51,92.15,1197,0.104,0.212
+Dutch practice without safety margin,NL,Biesbosch,adaptive rule,52.3,81.57,141.23,56.13,559,0.222,0.0
+Dutch practice without safety margin,NL,Land van Altena,optimum,661.02,823.05,1860.42,560.93,3762,14.304,0.408
+Dutch practice without safety margin,NL,Land van Altena,Dutch practice,958.06,1078.34,2058.38,811.25,10380,5.185,0.836
+Dutch practice without safety margin,NL,Land van Altena,French practice,353.95,142822.49,831368.55,729.02,777,69.217,0.152
+Dutch practice without safety margin,NL,Land van Altena,adaptive rule,590.56,736.76,1302.28,537.57,12748,4.221,1.0
+Dutch practice without safety margin,NL,Donge,optimum,998.35,1299.69,3197.31,633.85,4807,20.243,0.488
+Dutch practice without safety margin,NL,Donge,Dutch practice,1266.96,1583.77,3716.9,975.9,7856,12.386,0.784
+Dutch practice without safety margin,NL,Donge,French practice,328.7,195745.06,1206626.0,911.87,879,110.719,0.088
+Dutch practice without safety margin,NL,Donge,adaptive rule,794.54,1091.47,2288.41,670.16,12997,7.487,1.0
+Dutch practice without safety margin,FR,Île de Ré,optimum,16.7,19.54,27.89,18.63,5617,0.252,0.58
+Dutch practice without safety margin,FR,Île de Ré,Dutch practice,22.18,25.23,32.15,24.03,6440,0.22,0.72
+Dutch practice without safety margin,FR,Île de Ré,French practice,9.1,342.64,2203.26,67.15,169,8.411,0.0
+Dutch practice without safety margin,FR,Île de Ré,adaptive rule,16.66,19.47,24.46,18.4,6771,0.209,0.78
+Dutch practice without safety margin,FR,La Rochelle,optimum,17.93,21.13,30.39,20.11,4668,1.37,0.54
+Dutch practice without safety margin,FR,La Rochelle,Dutch practice,24.4,26.88,35.46,25.64,7794,0.82,0.792
+Dutch practice without safety margin,FR,La Rochelle,French practice,10.01,334.83,2102.15,66.63,163,39.23,0.0
+Dutch practice without safety margin,FR,La Rochelle,adaptive rule,18.03,21.0,26.57,19.84,6209,1.03,0.7
+Dutch practice without safety margin,FR,Île d'Oléron,optimum,13.12,14.77,20.41,14.5,16302,0.141,0.836
+Dutch practice without safety margin,FR,Île d'Oléron,Dutch practice,16.43,20.03,28.1,18.86,9418,0.245,0.784
+Dutch practice without safety margin,FR,Île d'Oléron,French practice,7.28,853.57,5437.78,109.89,155,14.88,0.0
+Dutch practice without safety margin,FR,Île d'Oléron,adaptive rule,12.81,14.43,17.74,13.74,20639,0.112,1.0
+Dutch practice without safety margin,FR,Rochefort-Marennes-Royan,optimum,48.32,54.71,79.83,53.65,5607,1.378,0.544
+Dutch practice without safety margin,FR,Rochefort-Marennes-Royan,Dutch practice,68.75,73.39,96.27,70.43,10451,0.739,0.848
+Dutch practice without safety margin,FR,Rochefort-Marennes-Royan,French practice,30.02,1285.97,8239.55,188.39,143,54.182,0.0
+Dutch practice without safety margin,FR,Rochefort-Marennes-Royan,adaptive rule,47.0,53.08,67.22,50.48,7323,1.055,0.64
+Dutch practice without safety margin,FR,Baie de l'Aiguillon,optimum,29.57,34.82,50.19,33.26,8568,0.69,0.752
+Dutch practice without safety margin,FR,Baie de l'Aiguillon,Dutch practice,36.46,44.58,58.16,41.9,6390,0.925,0.708
+Dutch practice without safety margin,FR,Baie de l'Aiguillon,French practice,14.56,844.73,5478.76,173.11,164,36.047,0.0
+Dutch practice without safety margin,FR,Baie de l'Aiguillon,adaptive rule,29.63,34.71,43.67,32.84,10477,0.564,0.996
+Dutch practice without safety margin,FR,Dunkerque,optimum,16.61,18.63,26.91,18.27,9993,1.269,0.712
+Dutch practice without safety margin,FR,Dunkerque,Dutch practice,22.32,24.97,32.08,23.83,10001,1.268,0.804
+Dutch practice without safety margin,FR,Dunkerque,French practice,10.01,816.29,4909.93,105.63,130,97.425,0.0
+Dutch practice without safety margin,FR,Dunkerque,adaptive rule,15.96,17.88,22.62,17.06,13090,0.969,0.996
+Dutch practice 30 years ahead,NL,Lopiker- en Krimpenerwaard,optimum,1180.07,1510.01,3856.08,866.21,7672,26.113,0.732
+Dutch practice 30 years ahead,NL,Lopiker- en Krimpenerwaard,Dutch practice,1375.49,2313.57,3830.19,1254.32,6408,31.26,0.856
+Dutch practice 30 years ahead,NL,Lopiker- en Krimpenerwaard,French practice,485.22,296561.46,2061798.23,1530.63,1105,181.221,0.184
+Dutch practice 30 years ahead,NL,Lopiker- en Krimpenerwaard,adaptive rule,1029.98,1305.59,2459.33,920.92,23119,8.665,1.0
+Dutch practice 30 years ahead,NL,Alblasserwaard en de Vijfheerenlanden,optimum,2451.06,3023.65,7456.71,1777.13,8559,25.427,0.68
+Dutch practice 30 years ahead,NL,Alblasserwaard en de Vijfheerenlanden,Dutch practice,3238.16,4442.56,7682.16,2752.12,6886,31.604,0.836
+Dutch practice 30 years ahead,NL,Alblasserwaard en de Vijfheerenlanden,French practice,1158.75,480904.59,3145234.62,2687.11,1330,163.621,0.312
+Dutch practice 30 years ahead,NL,Alblasserwaard en de Vijfheerenlanden,adaptive rule,1991.97,2449.29,4549.04,1762.28,18761,11.6,1.0
+Dutch practice 30 years ahead,NL,Eiland van Dordrecht,optimum,515.3,629.66,1199.06,510.44,11700,9.023,0.276
+Dutch practice 30 years ahead,NL,Eiland van Dordrecht,Dutch practice,835.22,1355.87,1763.41,834.34,6866,15.377,0.844
+Dutch practice 30 years ahead,NL,Eiland van Dordrecht,French practice,357.72,165151.78,1143347.63,675.64,2662,39.656,0.468
+Dutch practice 30 years ahead,NL,Eiland van Dordrecht,adaptive rule,511.22,590.41,866.17,485.65,53144,1.987,1.0
+Dutch practice 30 years ahead,NL,Biesbosch,optimum,60.92,81.96,171.83,64.54,334,0.371,0.0
+Dutch practice 30 years ahead,NL,Biesbosch,Dutch practice,182.39,185.76,278.58,161.73,6598,0.019,0.788
+Dutch practice 30 years ahead,NL,Biesbosch,French practice,91.69,1407.08,8726.51,92.15,1197,0.104,0.212
+Dutch practice 30 years ahead,NL,Biesbosch,adaptive rule,52.3,81.57,141.23,56.13,559,0.222,0.0
+Dutch practice 30 years ahead,NL,Land van Altena,optimum,661.02,823.05,1860.42,560.93,3762,14.304,0.408
+Dutch practice 30 years ahead,NL,Land van Altena,Dutch practice,817.5,1063.97,1795.01,713.06,7178,7.498,0.872
+Dutch practice 30 years ahead,NL,Land van Altena,French practice,353.95,142822.49,831368.55,729.02,777,69.217,0.152
+Dutch practice 30 years ahead,NL,Land van Altena,adaptive rule,590.56,736.76,1302.28,537.57,12748,4.221,1.0
+Dutch practice 30 years ahead,NL,Donge,optimum,998.35,1299.69,3197.31,633.85,4807,20.243,0.488
+Dutch practice 30 years ahead,NL,Donge,Dutch practice,1006.15,1577.03,3102.94,824.25,6248,15.573,0.836
+Dutch practice 30 years ahead,NL,Donge,French practice,328.7,195745.06,1206626.0,911.87,879,110.719,0.088
+Dutch practice 30 years ahead,NL,Donge,adaptive rule,794.54,1091.47,2288.41,670.16,12997,7.487,1.0
+Dutch practice 30 years ahead,FR,Île de Ré,optimum,16.7,19.54,27.89,18.63,5617,0.252,0.58
+Dutch practice 30 years ahead,FR,Île de Ré,Dutch practice,20.96,24.59,31.34,22.97,5474,0.259,0.788
+Dutch practice 30 years ahead,FR,Île de Ré,French practice,9.1,342.64,2203.26,67.15,169,8.411,0.0
+Dutch practice 30 years ahead,FR,Île de Ré,adaptive rule,16.66,19.47,24.46,18.4,6771,0.209,0.78
+Dutch practice 30 years ahead,FR,La Rochelle,optimum,17.93,21.13,30.39,20.11,4668,1.37,0.54
+Dutch practice 30 years ahead,FR,La Rochelle,Dutch practice,22.94,26.06,33.97,24.42,6287,1.017,0.856
+Dutch practice 30 years ahead,FR,La Rochelle,French practice,10.01,334.83,2102.15,66.63,163,39.23,0.0
+Dutch practice 30 years ahead,FR,La Rochelle,adaptive rule,18.03,21.0,26.57,19.84,6209,1.03,0.7
+Dutch practice 30 years ahead,FR,Île d'Oléron,optimum,13.12,14.77,20.41,14.5,16302,0.141,0.836
+Dutch practice 30 years ahead,FR,Île d'Oléron,Dutch practice,15.51,20.42,27.65,18.53,6917,0.333,0.844
+Dutch practice 30 years ahead,FR,Île d'Oléron,French practice,7.28,853.57,5437.78,109.89,155,14.88,0.0
+Dutch practice 30 years ahead,FR,Île d'Oléron,adaptive rule,12.81,14.43,17.74,13.74,20639,0.112,1.0
+Dutch practice 30 years ahead,FR,Rochefort-Marennes-Royan,optimum,48.32,54.71,79.83,53.65,5607,1.378,0.544
+Dutch practice 30 years ahead,FR,Rochefort-Marennes-Royan,Dutch practice,64.47,71.04,90.01,67.13,7352,1.051,0.888
+Dutch practice 30 years ahead,FR,Rochefort-Marennes-Royan,French practice,30.02,1285.97,8239.55,188.39,143,54.182,0.0
+Dutch practice 30 years ahead,FR,Rochefort-Marennes-Royan,adaptive rule,47.0,53.08,67.22,50.48,7323,1.055,0.64
+Dutch practice 30 years ahead,FR,Baie de l'Aiguillon,optimum,29.57,34.82,50.19,33.26,8568,0.69,0.752
+Dutch practice 30 years ahead,FR,Baie de l'Aiguillon,Dutch practice,34.56,44.2,57.03,40.39,5513,1.072,0.816
+Dutch practice 30 years ahead,FR,Baie de l'Aiguillon,French practice,14.56,844.73,5478.76,173.11,164,36.047,0.0
+Dutch practice 30 years ahead,FR,Baie de l'Aiguillon,adaptive rule,29.63,34.71,43.67,32.84,10477,0.564,0.996
+Dutch practice 30 years ahead,FR,Dunkerque,optimum,16.61,18.63,26.91,18.27,9993,1.269,0.712
+Dutch practice 30 years ahead,FR,Dunkerque,Dutch practice,20.94,24.66,31.02,23.0,7063,1.795,0.856
+Dutch practice 30 years ahead,FR,Dunkerque,French practice,10.01,816.29,4909.93,105.63,130,97.425,0.0
+Dutch practice 30 years ahead,FR,Dunkerque,adaptive rule,15.96,17.88,22.62,17.06,13090,0.969,0.996
+Dutch practice 100 years ahead,NL,Lopiker- en Krimpenerwaard,optimum,1180.07,1510.01,3856.08,866.21,7672,26.113,0.732
+Dutch practice 100 years ahead,NL,Lopiker- en Krimpenerwaard,Dutch practice,3680.35,3760.48,11113.84,3043.08,100072,2.002,0.992
+Dutch practice 100 years ahead,NL,Lopiker- en Krimpenerwaard,French practice,485.22,296561.46,2061798.23,1530.63,1105,181.221,0.184
+Dutch practice 100 years ahead,NL,Lopiker- en Krimpenerwaard,adaptive rule,1029.98,1305.59,2459.33,920.92,23119,8.665,1.0
+Dutch practice 100 years ahead,NL,Alblasserwaard en de Vijfheerenlanden,optimum,2451.06,3023.65,7456.71,1777.13,8559,25.427,0.68
+Dutch practice 100 years ahead,NL,Alblasserwaard en de Vijfheerenlanden,Dutch practice,7955.54,8043.97,23497.49,6328.55,94431,2.305,0.98
+Dutch practice 100 years ahead,NL,Alblasserwaard en de Vijfheerenlanden,French practice,1158.75,480904.59,3145234.62,2687.11,1330,163.621,0.312
+Dutch practice 100 years ahead,NL,Alblasserwaard en de Vijfheerenlanden,adaptive rule,1991.97,2449.29,4549.04,1762.28,18761,11.6,1.0
+Dutch practice 100 years ahead,NL,Eiland van Dordrecht,optimum,515.3,629.66,1199.06,510.44,11700,9.023,0.276
+Dutch practice 100 years ahead,NL,Eiland van Dordrecht,Dutch practice,1203.33,1241.6,2480.88,1039.1,95720,1.103,0.976
+Dutch practice 100 years ahead,NL,Eiland van Dordrecht,French practice,357.72,165151.78,1143347.63,675.64,2662,39.656,0.468
+Dutch practice 100 years ahead,NL,Eiland van Dordrecht,adaptive rule,511.22,590.41,866.17,485.65,53144,1.987,1.0
+Dutch practice 100 years ahead,NL,Biesbosch,optimum,60.92,81.96,171.83,64.54,334,0.371,0.0
+Dutch practice 100 years ahead,NL,Biesbosch,Dutch practice,300.22,300.48,567.65,277.03,91133,0.001,0.976
+Dutch practice 100 years ahead,NL,Biesbosch,French practice,91.69,1407.08,8726.51,92.15,1197,0.104,0.212
+Dutch practice 100 years ahead,NL,Biesbosch,adaptive rule,52.3,81.57,141.23,56.13,559,0.222,0.0
+Dutch practice 100 years ahead,NL,Land van Altena,optimum,661.02,823.05,1860.42,560.93,3762,14.304,0.408
+Dutch practice 100 years ahead,NL,Land van Altena,Dutch practice,2052.16,2068.02,5303.1,1793.69,93053,0.578,0.964
+Dutch practice 100 years ahead,NL,Land van Altena,French practice,353.95,142822.49,831368.55,729.02,777,69.217,0.152
+Dutch practice 100 years ahead,NL,Land van Altena,adaptive rule,590.56,736.76,1302.28,537.57,12748,4.221,1.0
+Dutch practice 100 years ahead,NL,Donge,optimum,998.35,1299.69,3197.31,633.85,4807,20.243,0.488
+Dutch practice 100 years ahead,NL,Donge,Dutch practice,4733.95,4784.31,22136.15,4011.89,64778,1.502,0.956
+Dutch practice 100 years ahead,NL,Donge,French practice,328.7,195745.06,1206626.0,911.87,879,110.719,0.088
+Dutch practice 100 years ahead,NL,Donge,adaptive rule,794.54,1091.47,2288.41,670.16,12997,7.487,1.0
+Dutch practice 100 years ahead,FR,Île de Ré,optimum,16.7,19.54,27.89,18.63,5617,0.252,0.58
+Dutch practice 100 years ahead,FR,Île de Ré,Dutch practice,32.12,32.63,53.1,32.06,45966,0.031,0.944
+Dutch practice 100 years ahead,FR,Île de Ré,French practice,9.1,342.64,2203.26,67.15,169,8.411,0.0
+Dutch practice 100 years ahead,FR,Île de Ré,adaptive rule,16.66,19.47,24.46,18.4,6771,0.209,0.78
+Dutch practice 100 years ahead,FR,La Rochelle,optimum,17.93,21.13,30.39,20.11,4668,1.37,0.54
+Dutch practice 100 years ahead,FR,La Rochelle,Dutch practice,36.65,36.95,62.93,36.39,82211,0.078,0.976
+Dutch practice 100 years ahead,FR,La Rochelle,French practice,10.01,334.83,2102.15,66.63,163,39.23,0.0
+Dutch practice 100 years ahead,FR,La Rochelle,adaptive rule,18.03,21.0,26.57,19.84,6209,1.03,0.7
+Dutch practice 100 years ahead,FR,Île d'Oléron,optimum,13.12,14.77,20.41,14.5,16302,0.141,0.836
+Dutch practice 100 years ahead,FR,Île d'Oléron,Dutch practice,22.17,22.67,34.85,22.16,81679,0.028,0.972
+Dutch practice 100 years ahead,FR,Île d'Oléron,French practice,7.28,853.57,5437.78,109.89,155,14.88,0.0
+Dutch practice 100 years ahead,FR,Île d'Oléron,adaptive rule,12.81,14.43,17.74,13.74,20639,0.112,1.0
+Dutch practice 100 years ahead,FR,Rochefort-Marennes-Royan,optimum,48.32,54.71,79.83,53.65,5607,1.378,0.544
+Dutch practice 100 years ahead,FR,Rochefort-Marennes-Royan,Dutch practice,93.34,93.9,151.66,92.04,106630,0.072,0.98
+Dutch practice 100 years ahead,FR,Rochefort-Marennes-Royan,French practice,30.02,1285.97,8239.55,188.39,143,54.182,0.0
+Dutch practice 100 years ahead,FR,Rochefort-Marennes-Royan,adaptive rule,47.0,53.08,67.22,50.48,7323,1.055,0.64
+Dutch practice 100 years ahead,FR,Baie de l'Aiguillon,optimum,29.57,34.82,50.19,33.26,8568,0.69,0.752
+Dutch practice 100 years ahead,FR,Baie de l'Aiguillon,Dutch practice,54.31,55.59,99.03,54.59,47020,0.126,0.964
+Dutch practice 100 years ahead,FR,Baie de l'Aiguillon,French practice,14.56,844.73,5478.76,173.11,164,36.047,0.0
+Dutch practice 100 years ahead,FR,Baie de l'Aiguillon,adaptive rule,29.63,34.71,43.67,32.84,10477,0.564,0.996
+Dutch practice 100 years ahead,FR,Dunkerque,optimum,16.61,18.63,26.91,18.27,9993,1.269,0.712
+Dutch practice 100 years ahead,FR,Dunkerque,Dutch practice,29.34,29.75,46.89,29.07,72669,0.174,0.952
+Dutch practice 100 years ahead,FR,Dunkerque,French practice,10.01,816.29,4909.93,105.63,130,97.425,0.0
+Dutch practice 100 years ahead,FR,Dunkerque,adaptive rule,15.96,17.88,22.62,17.06,13090,0.969,0.996

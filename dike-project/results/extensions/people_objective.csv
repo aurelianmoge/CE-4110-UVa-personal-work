@@ -1,9 +1,0 @@
-regime,label,epsilon,gap,floor,total_cost_MEUR,extra_cost_pct,investment_MEUR,return_period_low_income,return_period_high_income,risk_ratio_low_to_high,worst_ring,worst_return_period,people_flooded_per_century,lambda_MEUR_per_person
-people,lambda=0.0 M EUR per person flooded,0.0,1,none,6700,0.0,4459,3816,21831,5.72,Biesbosch,238,67365,0.0
-people,lambda=0.003 M EUR per person flooded,0.0,1,none,6705,0.07,4628,4124,22776,5.52,Biesbosch,238,62450,0.003
-people,lambda=0.01 M EUR per person flooded,0.0,1,none,6742,0.62,4935,4787,25606,5.35,Biesbosch,238,53901,0.01
-people,lambda=0.03 M EUR per person flooded,0.0,1,none,6904,3.04,5512,6463,33444,5.17,Biesbosch,241,39992,0.03
-people,lambda=0.067 M EUR per person flooded,0.0,1,none,7281,8.66,6281,9444,48645,5.15,Biesbosch,257,27377,0.067
-people,lambda=0.1 M EUR per person flooded,0.0,1,none,7558,12.8,6732,11741,61848,5.27,Biesbosch,269,21994,0.1
-people,lambda=0.3 M EUR per person flooded,0.0,1,none,8874,32.44,8446,24967,129139,5.17,Biesbosch,337,10353,0.3
-people,lambda=1.0 M EUR per person flooded,0.0,1,none,11271,68.21,11087,65316,346606,5.31,Biesbosch,534,3952,1.0
