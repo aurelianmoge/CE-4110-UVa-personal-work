@@ -223,8 +223,9 @@ def incomeWeights(names, epsilon=1.2):
   w = a["income_ratio"]**(-epsilon)
   return dict((1 - a["second_home_share"])*w + a["second_home_share"])
 
-def peopleWeights(names):
-  """Every resident counts the same, whatever the value of what they own (close to the 'residence-equivalent losses'
-  of Johnson and Geldner 2023): weight = average loss per resident / loss per resident of the area."""
+def equalWeights(names, count="homes"):
+  """Every home counts the same, whatever its value: the 'residence-equivalent losses' of Johnson and Geldner (2023).
+  weight = average loss per home / loss per home of the area.
+  count: "homes" (second homes included) or "residents" (only the people who live there all year)."""
   a = AREAS.loc[names]
-  return dict(a["residents"]/a["V0"]*a["V0"].sum()/a["residents"].sum())
+  return dict(a[count]/a["V0"]*a["V0"].sum()/a[count].sum())
