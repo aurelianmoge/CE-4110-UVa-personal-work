@@ -1,5 +1,7 @@
 """Builds areas.csv: one row per protected area, with everything the model needs.
 
+homes = residents / 2.1 people per home [A] in both countries, plus second homes in France (no data for Dutch ones).
+
 NETHERLANDS (21 dike rings)
   cost, flood probability, water-level rise, losses   Eijgenraam et al. (2014) data, via original/eijgenraam_reference.py
   residents, income                                   ring_data.csv (CBS 2022, built by build_ring_data.py)
@@ -8,6 +10,8 @@ FRANCE (6 coastal areas)
   residents, income, seasonal population   coast_sites.csv (INSEE 2019, official flood maps; build_coast_data.py)
   homes in the flood zone   main homes = residents / 2.1 people per home [A]
                             second homes = seasonal population / 5 (INSEE counts 5 beds per second home)
+  payers                    population that sets the legal limit of the flood tax: inhabitants of the coastal communes
+                            + 1 per second home (French tax code, art. 1530 bis and local-government code, L2334-2)
   damage per flooded home   mean insurance payout after storm Xynthia (2010), by town: Andre et al. (2013), NHESS 13,
                             Fig. 3 (values read on the figure). An area's mean = sum of payouts / number of claims.
                             Dunkirk was not hit: mean of all claims (26.6 kEUR, Table 1)
@@ -38,8 +42,9 @@ for r, p in rings.items():
   i = info.loc[r]
   rows.append(dict(country="NL", id=r, name=i["name"], c=p["c"], b=p["b"], lam=p["lam"], alpha=p["alpha"],
                    eta=p["eta"], zeta=p["zeta"], V0=p["V0"], P0=p["P0"], legal_standard=p["max_Pf"],
-                   residents=i["population"], payers=i["population"], income_ratio=i["income_keur"]/30.8,
-                   second_home_share=0.0))
+                   residents=i["population"], homes=i["population"]/2.1, payers=i["population"],
+                   income_ratio=i["income_keur"]/30.8, second_home_share=0.0, density=i["density_per_km2"],
+                   house_value=i["woz_keur"]))
 
 ######################## France ########################
 # Xynthia insurance payouts per town: (total payouts in MEUR, mean payout per claim in kEUR)
@@ -73,7 +78,8 @@ for k, i in coast.iterrows():
   rows.append(dict(country="FR", id=911 + k, name=i["site"], c=scale*fixed*length/1e6, b=scale*per_cm*length/1e6,
                    lam=lam, alpha=alpha[i["site"]], eta=0.67, zeta=np.median([p["zeta"] for p in rings.values()]),
                    V0=(main + second)*damage_per_home*1.20/1000, P0=1/100, legal_standard=np.nan,
-                   residents=i["population"], payers=i["communes_population"], income_ratio=i["income_ratio"],
+                   residents=i["population"], homes=main + second,
+                   payers=i["communes_population"]*(1 + i["seasonal_per_permanent"]/5), income_ratio=i["income_ratio"],
                    second_home_share=second/(main + second)))
   print(f"{i['site']:26s} {main:6.0f} main homes, {second:5.0f} second homes, {damage_per_home:4.0f} kEUR per home")
 
