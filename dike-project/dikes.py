@@ -1,64 +1,59 @@
-"""The dike model: one protected area first, then several areas that share one budget.
+"""The dike model, in five steps.
 
-The equations are those of Eijgenraam et al. (2014), as in original/eijgenraam_mordm_annotated.py.
-In year t, if the dike has been raised by h cm since today:
-  flood probability    P = P0 exp(alpha (eta t - h))        rises with the water, falls with the dike
-  loss if flooded      V = V0 exp(growth t + zeta h)        grows with the economy
-  cost of a raise u    (c + b u) exp(lam (h + u))
-Costs are discounted to today (delta) over 300 years, plus the losses after year 300.
-Units: million euros, cm, years.
+  1. The equations of Eijgenraam et al. (2014)            same as in original/
+  2. One area: its data, and 500 possible futures         added
+  3. The best plan of one dike: dynamic programming       same method as homework 5
+  4. A risk-averse planner (CVaR)                         added
+  5. Several areas: one shared budget, fairness weights   added
 
-The best plan is found with dynamic programming (DP), as in homework 5:
-  stage = year,  state = height of the dike,  decision = how much to raise it this year.
-The future is uncertain: the DP minimizes the average cost over 500 possible futures."""
+Part a of the notebook writes the simplest version of the DP line by line and compares it with the original model.
+Here is the version used for all the areas: same equations, written with tables so that it runs fast.
+Units: million euros, cm, years. t = 0 is today, and h = 0 is the dike of today."""
 import functools
-import hashlib
 import math
 import os
-import pickle
-from concurrent.futures import ProcessPoolExecutor
 for variable in ("OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "OPENBLAS_NUM_THREADS"):
   os.environ.setdefault(variable, "1")          # one thread per process: the areas are solved in parallel
 import numpy as np
 import pandas as pd
+from parallel import Solver
 
 # one row per area; the sources of every number are in data/build/build_areas.py
 HERE = os.path.dirname(os.path.abspath(__file__))
 AREAS = pd.read_csv(os.path.join(HERE, "data", "areas.csv")).set_index("name")
-# group: "NL" and "FR" are the two coasts, built with the same method; "paper" = the 21 rings of Eijgenraam et al. (2014)
+# "NL" and "FR" are the two coasts, built with the same method; "paper" = the 21 rings of Eijgenraam et al. (2014)
 GROUPS = {g: list(AREAS.index[AREAS["group"] == g]) for g in ("NL", "FR", "paper")}
 
-# parameters of the DP
-T = 300                                         # number of years (stages)
+T = 300                                         # number of years (stages of the DP)
 CM = 2                                          # step between two heights (cm)
-HEIGHTS = np.arange(0, 901, CM, dtype=float)    # possible heights since today (states)
+HEIGHTS = np.arange(0, 901, CM, dtype=float)    # possible heights of the dike (states of the DP)
 N = 500                                         # number of futures
-
-# official discount rate of each country, and growth of the losses
-DELTA = {"NL": 0.0225, "FR": 0.032}
-GROWTH = {"NL": 0.02, "FR": 0.016}
+DELTA = {"NL": 0.0225, "FR": 0.032}             # official discount rate of each country
+GROWTH = {"NL": 0.02, "FR": 0.016}              # growth of the losses (gamma)
 LOAN = 30                                       # a raise is paid back over 30 years
 
 
-######################## One area ########################
-
-def priceRatio(scale):
-  """House price of each area / mean of the areas of the same group or region (mean of the homes flooded).
-  scale: "group" or "region" (the Dutch areas are all in one region)."""
-  keys = [AREAS["group"], AREAS[scale]]
-  value = (AREAS["price"]*AREAS["homes_flooded"]).groupby(keys).transform("sum")
-  homes = AREAS["homes_flooded"].groupby(keys).transform("sum")
-  return AREAS["price"]/(value/homes)
+######################## 1. The equations of Eijgenraam et al. (2014) ########################
 
 def investmentCost(u, h0, c, b, lam):
-  """Cost (M€) of raising by u cm a dike already raised by h0 cm."""
+  """I(h0, u): cost (M€) of raising by u cm a dike already raised by h0 cm."""
   return (c + b*u)*np.exp(lam*(h0 + u))
+
+def floodProbability(t, h, P0, alpha, eta):
+  """P(t, h): rises with the water (eta cm per year), falls with the height of the dike."""
+  return P0*np.exp(alpha*(eta*t - h))
+
+def expectedLoss(t, h, P0, V0, alpha, eta, zeta, rate):
+  """Loss x flood probability, discounted, summed over year t. rate: growth of the losses - discount rate."""
+  return P0*V0*np.exp((zeta - alpha)*h)*integral(alpha*eta + rate, t)
 
 def integral(rate, t):
   """Integral of exp(rate s) between years t and t+1."""
   rate = np.where(np.abs(rate) < 1e-12, 1e-12, rate)
   return np.exp(rate*t)*np.expm1(rate)/rate
 
+
+######################## 2. One area ########################
 
 class Area():
   """One protected area: its parameters, its 500 futures, and the tables that the DP needs.
@@ -73,8 +68,7 @@ class Area():
     cost, flood_today: multiply the dike costs, and the flood probability today
     material: column of areas.csv with the material losses (material_french: French official damage curves)
     people: multiplies the value of deaths and distress (0: not counted)
-    prices: if "group", material losses follow the market: multiplied by the house price of the area / mean of its
-            country. If "region": / mean of its region
+    prices: "group" or "region": material losses follow the house prices, see priceRatio
     rates: use the discount rate and the growth of this country instead
     start: flood probability today, the same for all areas
     rise: rise of the water (cm per year)
@@ -86,7 +80,7 @@ class Area():
                flood_today=1.0, material="material", people=1.0, prices=None, rates=None, start=None, decimation=None,
                rise=None, errors=None):
     self.name = name
-    self.__dict__.update(AREAS.loc[name].to_dict())
+    self.__dict__.update(AREAS.loc[name].to_dict())                # c, b, lam, alpha, eta, zeta, P0, flooded...
     self.delta = DELTA[rates or self.country] if delta is None else delta
     self.growth = GROWTH[rates or self.country]
     self.c = cost*self.c
@@ -125,15 +119,15 @@ class Area():
     h: heights (columns). futures: indices of the futures (rows)."""
     P0, V0, eta = (x[futures][:, None] for x in (self.P0s, self.V0s, self.etas))
     rate = self.growth - self.delta
-    loss = P0*V0*np.exp((self.zeta - self.alpha)*h)*integral(self.alpha*eta + rate, t)
-    certain_loss = V0*np.exp(self.zeta*h)*integral(np.full_like(eta, rate), t)
-    P = P0*np.exp(self.alpha*(eta*(t + 1) - h))
+    loss = expectedLoss(t, h, P0, V0, self.alpha, eta, self.zeta, rate)
+    certain_loss = V0*np.exp(self.zeta*h)*integral(np.full_like(eta, rate), t)      # if the probability reaches 1
+    P = floodProbability(t + 1, h, P0, self.alpha, eta)
     return np.minimum(loss, certain_loss), np.minimum(P, 1.0)
 
   def lossAfterHorizon(self, h, futures):
     """Discounted losses after year T, if nothing changes any more."""
     P0, V0, eta = (x[futures][:, None] for x in (self.P0s, self.V0s, self.etas))
-    P = np.minimum(P0*np.exp(self.alpha*(eta*T - h)), 1.0)
+    P = np.minimum(floodProbability(T, h, P0, self.alpha, eta), 1.0)
     return P*V0*np.exp((self.growth - self.delta)*T + self.zeta*h)/self.delta
 
   def makeTables(self):
@@ -154,6 +148,8 @@ class Area():
     np.fill_diagonal(self.cost, 0)
 
 
+######################## 3. The best plan of one dike ########################
+
 def findBestPlan(area, weight=1.0, price=1.0, minimum=None, loan=None):
   """Backward-moving DP: the cheapest way to raise one dike.
 
@@ -173,13 +169,15 @@ def findBestPlan(area, weight=1.0, price=1.0, minimum=None, loan=None):
     StayCost = weight*area.loss[t] + FutureCost
     if minimum is not None:
       StayCost = np.where(area.flood[t] > minimum, np.inf, StayCost)
-    # best height to raise the dike to, from each current height
-    cost = area.cost
+    # cost of going from each height (row) to each height (column)
+    RaiseCost = area.cost
     if loan is not None:
       most, first = loan
-      allowed = t >= first and (t - first) % LOAN == 0
-      cost = np.where(cost*loanRate(area) <= (most*math.exp(area.growth*t) if allowed else 0), cost, np.inf)
-    TotalCost = price*math.exp(-area.delta*t)*cost + StayCost[None, :]
+      can_borrow = t >= first and (t - first) % LOAN == 0
+      limit = most*math.exp(area.growth*t) if can_borrow else 0
+      RaiseCost = np.where(RaiseCost*loanRate(area) <= limit, RaiseCost, np.inf)
+    # best height to go to, from each height
+    TotalCost = price*math.exp(-area.delta*t)*RaiseCost + StayCost[None, :]
     policy[t] = np.argmin(TotalCost, axis=1)
     FutureCost = TotalCost[np.arange(len(HEIGHTS)), policy[t]]
   assert np.isfinite(FutureCost[0]), f"{area.name}: a minimum of {minimum} needs a higher dike than {HEIGHTS[-1]} cm"
@@ -192,11 +190,14 @@ def findBestPlan(area, weight=1.0, price=1.0, minimum=None, loan=None):
     plan[t] = HEIGHTS[state]
   return plan
 
-
 def raises(plan):
   """List of (year, raise in cm) of a plan."""
   u = np.diff(np.concatenate([[0], plan]))
   return [(int(t), float(u[t])) for t in np.nonzero(u)[0]]
+
+def yearlyFlood(area, plan):
+  """Flood probability of each year, average over the futures."""
+  return area.flood[np.arange(T), (plan/CM).astype(int)]
 
 def investment(area, plan):
   """Discounted cost of all the raises of a plan."""
@@ -217,6 +218,9 @@ def yearlyPayment(area, plan, years=100):
     payment[t:t+LOAN] += loanRate(area)*investmentCost(u, plan[t] - u, area.c, area.b, area.lam)
   return (payment[:years]*np.exp(-area.growth*np.arange(years))).max()
 
+
+######################## 4. A risk-averse planner ########################
+
 def lossesByFuture(area, plan, years=None):
   """Discounted losses in each future. years: count only the first years (None: everything)."""
   futures = np.arange(len(area.P0s))
@@ -231,14 +235,14 @@ def meanOfWorst(losses, share=0.05):
   """CVaR: mean of the worst 5% of the futures."""
   return np.sort(losses)[-round(share*len(losses)):].mean()
 
-def riskAversePlan(name, share=0.05):
+def riskAversePlan(name, share=0.05, **options):
   """Plan that minimizes investment + CVaR. The DP is solved for the worst futures only; these futures change
   with the plan, so we repeat until they are the same as in an earlier round, and keep the best plan."""
   worst = np.arange(N)
   best_objective, best_plan, seen = np.inf, None, set()
   while tuple(worst) not in seen:
     seen.add(tuple(worst))
-    area = Area(name, worst=worst)
+    area = Area(name, worst=worst, **options)
     plan = findBestPlan(area)
     losses = lossesByFuture(area, plan)
     objective = investment(area, plan) + meanOfWorst(losses, share)
@@ -248,7 +252,7 @@ def riskAversePlan(name, share=0.05):
   return best_plan
 
 
-######################## Several areas, one budget ########################
+######################## 5. Several areas, one budget ########################
 
 STEP = 1.02                                     # prices of a euro of dike that are tried: 1, 1.02, 1.02^2 ...
 
@@ -273,39 +277,12 @@ def solveArea(job):
           "return_period": 1/P[:100].mean(),            # one flood every ... years, over the next 100 years
           "people_flooded": area.flooded*P[:100].sum()}      # residents, over the next 100 years
 
+solver = Solver(solveArea, [os.path.join(HERE, f) for f in ("dikes.py", "data/areas.csv")], os.path.join(HERE, ".solved.pkl"))
 
-class Solver():
-  """Solves many areas in parallel and never solves the same problem twice: the results are kept in the file
-  .solved.pkl, which is ignored as soon as the model or the data change."""
-  file = os.path.join(HERE, ".solved.pkl")
-
-  def __init__(self):
-    code = hashlib.md5()
-    for file in ("dikes.py", "data/areas.csv"):
-      with open(os.path.join(HERE, file), "rb") as f: code.update(f.read())
-    self.version = code.hexdigest()
-    self.solved, self.workers = {}, None
-    if os.path.exists(self.file):
-      with open(self.file, "rb") as f: saved = pickle.load(f)
-      if saved["version"] == self.version: self.solved = saved["solved"]
-
-  def solve(self, jobs):
-    new = [job for job in dict.fromkeys(jobs) if job not in self.solved]
-    if new:
-      if self.workers is None: self.workers = ProcessPoolExecutor(min(4, os.cpu_count() or 1))
-      self.solved.update(zip(new, self.workers.map(solveArea, new)))
-      with open(self.file + ".new", "wb") as f: pickle.dump({"version": self.version, "solved": self.solved}, f)
-      os.replace(self.file + ".new", self.file)
-    return pd.DataFrame([self.solved[job] for job in jobs]).set_index("area")
-
-solver = None
 def solveAreas(names, weights, ks, minimum, options):
   """Table with one row per area: the results of its best plan when the price of a euro of dike is STEP^k."""
-  global solver
-  if solver is None: solver = Solver()
   options = tuple(sorted(options.items()))
   return solver.solve([(n, round(float(w), 6), int(k), minimum, None, options) for n, w, k in zip(names, weights, ks)])
-
 
 def shareBudget(names, budget=np.inf, weights=None, minimum=None, spend_all=False, **options):
   """Best plans of several areas that share one budget.
@@ -334,6 +311,9 @@ def shareBudget(names, budget=np.inf, weights=None, minimum=None, spend_all=Fals
     else: low = middle
   return table(high)
 
+def neverRaise(names):
+  """What happens if nobody raises a dike any more: the same table, with a price so high that nothing is built."""
+  return solveAreas(names, [1.0]*len(names), [2000]*len(names), None, {})
 
 def eachForItself(limit, **options):
   """Every area pays for its own dike, with 30-year loans, and its yearly payment cannot exceed a limit.
@@ -351,15 +331,17 @@ def eachForItself(limit, **options):
   return best
 
 
-######################## Fairness weights ########################
+# fairness weights, and house prices
 
-def incomeWeights(names, epsilon=1.2):
+def incomeWeights(names, epsilon=1.2, gaps=1):
   """A euro lost counts more for a poorer household: (national income / local income)^epsilon (Kind et al. 2017).
   Owners of second homes live elsewhere and their income is unknown: weight 1. Only the material losses are weighted:
-  the value of a life is already the same everywhere, for the rich and for the poor."""
+  the value of a life is already the same everywhere, for the rich and for the poor.
+  gaps: multiplies the income gaps between the areas (1: real incomes)."""
   a = AREAS.loc[names]
   second = a["second_home_share"]
-  euro = (1 - second)*a["income_ratio"]**(-epsilon) + second
+  income = a["income_ratio"] if gaps == 1 else 1 + gaps*(a["income_ratio"] - 1)
+  euro = (1 - second)*income**(-epsilon) + second
   return (euro*a["material"] + a["people"])/a["V0"]
 
 def equalWeights(names, count="homes_flooded"):
@@ -368,3 +350,11 @@ def equalWeights(names, count="homes_flooded"):
   count: "homes_flooded" (second homes included) or "flooded" (only the people who live there all year)."""
   a = AREAS.loc[names]
   return (a["V0"].sum()/a[count].sum())/(a["V0"]/a[count])
+
+def priceRatio(scale):
+  """House price of each area / mean of the areas of the same group or region (mean of the homes flooded).
+  scale: "group" or "region" (the Dutch areas are all in one region)."""
+  keys = [AREAS["group"], AREAS[scale]]
+  value = (AREAS["price"]*AREAS["homes_flooded"]).groupby(keys).transform("sum")
+  homes = AREAS["homes_flooded"].groupby(keys).transform("sum")
+  return AREAS["price"]/(value/homes)

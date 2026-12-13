@@ -26,23 +26,25 @@ NUMBERS = {"minimum": "Cost of a 1/1000 minimum\n(% of total cost)",
 HEADERS_ON = True
 KIND = {"DATA": GREY, "ASSUMPTION": "#8e44ad", "CHOICE": "#00866b", "RESULT": "#222222", "CHECK": "#b7791f"}
 HEADERS = {
-  "a1_areas": ("DATA", "Which places do we compare?"),
-  "a2_inputs": ("ASSUMPTION", "What differs between the two coasts?"),
-  "a3_value_of_a_flood": ("CHOICE", "What do we count as a loss?"),
-  "a4_official_optimum": ("CHECK", "Does our model agree with the official Dutch study?"),
-  "b1_one_dike": ("RESULT", "One dike: when to raise it, and does uncertainty matter?"),
-  "c1_futures": ("ASSUMPTION", "How fast could the sea rise?"),
-  "d1_fairness_rules": ("CHOICE", "Which areas does each fairness rule favour?"),
-  "d2_why_protected": ("RESULT", "What explains the protection of an area?"),
-  "d3_poorer_and_richer": ("RESULT", "Are poorer residents less protected?"),
-  "d4_who_is_protected": ("RESULT", "What does each rule change, area by area?"),
-  "d5_rules_and_budget": ("RESULT", "What does each rule cost, with the same budget?"),
-  "d6_house_prices": ("CHOICE", "What if losses followed house prices?"),
+  "a1_tradeoff": ("RESULT", "How high should the first raise be?"),
+  "a2_reproduction": ("CHECK", "Do we find the same result as the original model?"),
+  "b1_futures": ("ASSUMPTION", "How fast could the water rise?"),
+  "b2_three_planners": ("RESULT", "Does uncertainty change the plan?"),
+  "c1_areas": ("DATA", "Which places do we compare?"),
+  "c2_inputs": ("ASSUMPTION", "What differs between the two coasts?"),
+  "c3_value_of_a_flood": ("CHOICE", "What do we count as a loss?"),
+  "c4_official_optimum": ("CHECK", "Does our model agree with the official Dutch study?"),
+  "d1_what_plans_achieve": ("RESULT", "What do the best plans change?"),
+  "d2_four_areas": ("RESULT", "What does a best plan look like?"),
+  "d3_why_protected": ("RESULT", "What explains the protection of an area?"),
+  "d4_income_weights": ("RESULT", "Do income weights move money towards poorer areas?"),
+  "d5_who_is_protected": ("RESULT", "What does each rule change, area by area?"),
+  "d6_rules_and_budget": ("RESULT", "What does each rule cost, with the same budget?"),
   "d7_efficiency_and_fairness": ("RESULT", "How much does it cost to protect the worst-off better?"),
   "d8_safer_than_today": ("RESULT", "Do the cheapest plans leave some areas less safe than today?"),
   "d9_two_communities": ("RESULT", "One objective per community: what one gains, what the other loses"),
-  "d10_second_homes": ("CHOICE", "Should second homes count?"),
-  "d11_equity_weights": ("RESULT", "Do income weights move money towards poorer areas?"),
+  "d10_house_prices": ("CHOICE", "What if losses followed house prices?"),
+  "d11_second_homes": ("CHOICE", "Should second homes count?"),
   "e1_who_can_pay": ("RESULT", "What if every area pays for its own dike?"),
   "e2_real_systems": ("RESULT", "Would the French and the Dutch payment rules work on both coasts?"),
   "f1_exposure_map": ("DATA", "Who would be flooded without dikes?"),
@@ -86,7 +88,7 @@ def drawCoast(ax):
     ax.plot(line["lon"], line["lat"], color=GREY, linewidth=0.6)
 
 def areasMap(places):
-  """Figure a1: where the areas are, and the income of the people who live there."""
+  """Figure c1: where the areas are, and the income of the people who live there."""
   colors = LinearSegmentedColormap.from_list("income", [ORANGE, "#e3e3e3", BLUE])       # orange: poorer, blue: richer
   scale = Normalize(0.8, 1.2)
   fig, axes = plt.subplots(1, 2, figsize=[12, 6.4])
@@ -110,7 +112,7 @@ def areasMap(places):
   axes[1].set_title(NAME["FR"] + "\ncircle = number of exposed homes")
   fig.colorbar(dots, ax=axes, orientation="horizontal", shrink=0.5, pad=0.03,
                label="Income of residents / national mean")
-  save(fig, "a1_areas")
+  save(fig, "c1_areas")
 
 def exposureMap(places):
   """Figure f1: every neighbourhood that would be flooded without dikes, at the same scale in both countries."""
@@ -150,7 +152,7 @@ def strip(ax, values, label, ticks, names=None):
   ax.set_xlabel(label)
 
 def inputs(a):
-  """Figure a2: the inputs that differ between the two coasts. a: rows of areas.csv. Black line: median."""
+  """Figure c2: the inputs that differ between the two coasts. a: rows of areas.csv. Black line: median."""
   fig, axes = plt.subplots(2, 2, figsize=[13, 5.6], sharey=True)
   strip(axes[0, 0], 1/a["P0"], "Flood probability today", [100, 1000, 10000], ["1/100", "1/1,000", "1/10,000"])
   strip(axes[0, 1], math.log(10)/a["alpha"], "Raise that divides the flood probability by 10 (cm)", [30, 50, 100, 200])
@@ -158,10 +160,10 @@ def inputs(a):
         [1, 3, 10, 30, 100, 300])
   strip(axes[1, 1], 1000*a["V0"]/a["flooded"], "Loss in a flood (thousand € per flooded resident)", [50, 100, 200, 500, 1000])
   fig.tight_layout()
-  save(fig, "a2_inputs")
+  save(fig, "c2_inputs")
 
 def valueOfAFlood(parts):
-  """Figure a3. Left: loss per flooded resident. parts: {component: {country: thousand €}}. Middle and right: how the damage
+  """Figure c3. Left: loss per flooded resident. parts: {component: {country: thousand €}}. Middle and right: how the damage
   of a home and the number of deaths grow with the depth of the water (official Dutch method, used in both countries)."""
   fig, axes = plt.subplots(1, 3, figsize=[15, 4.8], gridspec_kw={"width_ratios": [1.15, 1, 1]})
   left = {"NL": 0, "FR": 0}
@@ -194,10 +196,10 @@ def valueOfAFlood(parts):
   axes[2].set_ylabel("Deaths (% of the residents still there)")
   fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=4, fontsize=11)
   fig.tight_layout(rect=(0, 0.07, 1, 1))
-  save(fig, "a3_value_of_a_flood")
+  save(fig, "c3_value_of_a_flood")
 
 def officialOptimum(ours, official):
-  """Figure a4: best protection of each Dutch area, our model against the official study."""
+  """Figure c4: best protection of each Dutch area, our model against the official study."""
   fig, ax = plt.subplots(figsize=[6.5, 5.6])
   ax.scatter(official, ours, color=BLUE, s=50, alpha=0.8)
   ticks = [300, 1000, 3000, 10000]
@@ -208,103 +210,132 @@ def officialOptimum(ours, official):
     axis.set_label_text(label + ": best flood probability")
   ax.set_xlim(180, 20000)
   ax.set_ylim(180, 20000)
-  save(fig, "a4_official_optimum")
+  save(fig, "c4_official_optimum")
 
-def futures(rise):
-  """Figure c1: the 500 futures of the sea level. rise: cm per year in each future."""
+def futures(rise, central):
+  """Figure b1: the 500 futures of the water level. rise: cm per year in each future, and in the central one."""
   fig, axes = plt.subplots(1, 2, figsize=[13, 4.6], gridspec_kw={"width_ratios": [1.5, 1]})
   years = np.arange(2025, 2126)
   axes[0].plot(years, np.outer(years - 2025, rise[:150]), color=BLUE, linewidth=0.5, alpha=0.25)
-  axes[0].plot(years, (years - 2025)*0.67, color="black", linewidth=2.5, label="central future: 0.67 cm per year")
+  axes[0].plot(years, (years - 2025)*central, color="black", linewidth=2.5, label="central future: %.2f cm per year" % central)
   axes[0].plot([], [], color=BLUE, linewidth=1, label="other possible futures (150 of the 500)")
   axes[0].set_xlabel("Year")
-  axes[0].set_ylabel("Rise of the sea since today (cm)")
+  axes[0].set_ylabel("Rise of the water since today (cm)")
   axes[0].legend(loc="upper left")
   axes[1].hist(75*rise, bins=20, color=BLUE, edgecolor="white")
-  axes[1].axvline(75*0.67, color="black", linewidth=2.5)
+  axes[1].axvline(75*central, color="black", linewidth=2.5)
   axes[1].set_xlabel("Rise between today and 2100 (cm)")
   axes[1].set_ylabel("Number of futures")
   fig.tight_layout()
-  save(fig, "c1_futures")
+  save(fig, "b1_futures")
 
 
 ######################## One dike ########################
 
-def oneDike(area, plan, costs):
-  """Figure b1. Left: flood probability with and without the plan, in the central future.
-  Right: distribution of the cost of three planners. costs: {planner: cost in each future}."""
-  fig, axes = plt.subplots(1, 2, figsize=[13, 4.5])
-  years = np.arange(150)
-  P = lambda h: area.P0*np.exp(area.alpha*(area.eta*years - h))
-  axes[0].semilogy(2025 + years, np.minimum(P(0), 1), color=GREY, linewidth=2, label="dike never raised")
-  axes[0].step(2025 + years, P(plan[:150]), color=BLUE, linewidth=2, where="post", label="best plan")
-  axes[0].axhline(area.legal_standard, color=ORANGE, linestyle="--", linewidth=2,
-                  label="old legal standard (1/%d)" % round(1/area.legal_standard))
+def tradeoff(raise_now, cost_now, cost_later):
+  """Figure a1: the choice of the first raise. cost_later: floods and later raises, if the first raise is raise_now."""
+  fig, ax = plt.subplots(figsize=[9, 4.8])
+  total = cost_now + cost_later
+  ax.plot(raise_now[1:], cost_later[1:], color=BLUE, linewidth=2, label="later: floods and next raises")
+  ax.plot(raise_now[1:], cost_now[1:], color=ORANGE, linewidth=2, label="now: cost of the raise")
+  ax.plot(raise_now[1:], total[1:], color="black", linewidth=2.5, label="total")
+  ax.scatter(0, total[0], facecolor="white", edgecolor="black", s=90, zorder=3, clip_on=False)
+  ax.annotate("wait: %.0f M€" % total[0], (0, total[0]), xytext=(6, 12), textcoords="offset points")
+  best = np.argmin(total)
+  ax.scatter(raise_now[best], total[best], color="black", s=90, zorder=3)
+  ax.annotate("best: %d cm, %.0f M€" % (raise_now[best], total[best]), (raise_now[best], total[best]), xytext=(0, 14),
+              textcoords="offset points", ha="center", fontweight="bold")
+  ax.set_xlabel("Raise of the dike this year (cm)")
+  ax.set_ylabel("Discounted cost (M€)")
+  ax.set_ylim(0, 1000)
+  ax.legend(loc="upper right")
+  fig.tight_layout()
+  save(fig, "a1_tradeoff")
+
+def reproduction(probabilities, standard, policies, front):
+  """Figure a2. Left: flood probability of each year. probabilities: {plan: array}.
+  Right: cost and highest flood probability of the policies of the original solver, and of the DP with stricter and stricter limits.
+  policies, front: columns cost, probability."""
+  fig, axes = plt.subplots(1, 2, figsize=[13, 4.8])
+  for (label, P), color, style in zip(probabilities.items(), (GREY, ORANGE, BLUE), ("-", "-", "--")):
+    axes[0].semilogy(2025 + np.arange(len(P)), P, color=color, linestyle=style, linewidth=2, label=label)
+  axes[0].axhline(standard, color="black", linestyle=":", linewidth=2, label="old legal standard (1/%d)" % round(1/standard))
   axes[0].set_xlabel("Year")
   axes[0].set_ylabel("Flood probability per year")
-  axes[0].set_title("Known future")
-  axes[0].legend(loc="upper left")
+  axes[0].set_ylim(1e-6, 1)
+  axes[0].legend(loc="upper left", fontsize=11)
+  axes[1].scatter(policies["cost"], policies["probability"], color=ORANGE, s=30, alpha=0.7, label="original solver (NSGA-II), 100 policies")
+  axes[1].plot(front["cost"], front["probability"], color=BLUE, marker="o", linewidth=2, label="our DP, with a stricter and stricter limit")
+  logAxis(axes[1].yaxis, [1/1000, 1/2000, 1/5000, 1/10000, 1/20000, 1/50000], ["1/1,000", "1/2,000", "1/5,000", "1/10,000", "1/20,000", "1/50,000"])
+  axes[1].set_xlabel("Total cost (M€)")
+  axes[1].set_ylabel("Highest flood probability in 300 years")
+  axes[1].set_xlim(500, 1100)
+  axes[1].legend(loc="upper right", fontsize=11)
+  fig.tight_layout()
+  save(fig, "a2_reproduction")
 
-  for (planner, cost), color in zip(costs.items(), (GREY, BLUE, ORANGE)):
-    p = np.arange(1, len(cost) + 1)/(len(cost) + 1)
-    axes[1].step(np.sort(cost), p, color=color, linewidth=2, label=planner)
+def threePlanners(plans, costs):
+  """Figure b2. Left: height of the dike. Right: distribution of the cost in the 500 futures.
+  plans: {planner: height in each year}. costs: {planner: cost in each future}."""
+  fig, axes = plt.subplots(1, 2, figsize=[13, 4.6])
+  for (planner, plan), color in zip(plans.items(), (GREY, BLUE, ORANGE)):
+    axes[0].step(2025 + np.arange(101), plan[:101], color=color, linewidth=2, where="post", label=planner)
+    p = np.arange(1, len(costs[planner]) + 1)/(len(costs[planner]) + 1)
+    axes[1].step(np.sort(costs[planner]), p, color=color, linewidth=2, label=planner)
+  axes[0].set_xlabel("Year")
+  axes[0].set_ylabel("Height built since today (cm)")
+  axes[0].set_ylim(bottom=0)
+  axes[0].legend(loc="upper left")
   axes[1].set_xlabel("Cost of the next 100 years, dikes and floods (M€)")
   axes[1].set_ylabel("Cumulative probability")
-  axes[1].set_title("500 possible futures")
-  axes[1].legend(loc="lower right")
   fig.tight_layout()
-  save(fig, "b1_one_dike")
+  save(fig, "b2_three_planners")
 
 
 ######################## Sharing a budget ########################
 
-def fairnessRules(weights):
-  """Figure d1: weight that each rule gives to the losses of an area (1: no change).
-  weights: {rule: (characteristic of the areas, label, weights)}."""
-  fig, axes = plt.subplots(1, 2, figsize=[13, 4.8], sharey=True)
-  for ax, (rule, (x, label, w)) in zip(axes, weights.items()):
-    for c in ("NL", "FR"):
-      mine = AREAS.loc[x.index, "group"] == c
-      ax.scatter(x[mine], w[mine], color=COLOR[c], marker=MARKER[c], s=45, alpha=0.75, label=NAME[c])
-    ax.axhline(1, color=GREY, linewidth=1.5)
-    ax.set_title(rule)
-    ax.set_xlabel(label)
-  logAxis(axes[1].xaxis, [50, 100, 200, 500, 1000, 2000])
-  logAxis(axes[0].yaxis, [0.2, 0.5, 1, 2], ["x0.2", "x0.5", "x1", "x2"])
-  axes[0].set_ylabel("Weight of the losses of the area")
-  axes[1].legend(loc="upper right")
-  fig.tight_layout()
-  save(fig, "d1_fairness_rules")
+def whatPlansAchieve(never, best):
+  """Figure d1: the next 100 years if no dike is raised any more, and with the cheapest plans.
+  never, best: {country: table with one row per area}."""
+  fig, axes = plt.subplots(1, 3, figsize=[13, 4.2])
+  x, countries = np.arange(len(best)), list(best)
+  for ax, column, scale, label in ((axes[0], "people_flooded", 1e6, "Residents flooded in 100 years (millions,\neach flood counted)"),
+                                   (axes[1], "losses_100y", 1e3, "Flood losses in 100 years\n(billion €)")):
+    for tables, shift, color, name in ((never, -0.2, LIGHT, "dikes never raised"), (best, 0.2, BLUE, "cheapest plans")):
+      bars = ax.bar(x + shift, [tables[c][column].sum()/scale for c in countries], 0.38, color=color, label=name)
+      ax.bar_label(bars, fmt="{:,.2f}".format if column == "people_flooded" else "{:,.1f}".format, padding=3)
+    ax.set_title(label, fontsize=12)
+    ax.margins(y=0.15)
+  bars = axes[2].bar(x, [best[c]["investment"].sum()/1e3 for c in countries], 0.45, color=BLUE)
+  axes[2].bar_label(bars, fmt="%.1f", padding=3)
+  axes[2].set_title("Price of the cheapest plans\n(billion €)", fontsize=12)
+  axes[2].margins(0.3, 0.15)
+  for ax in axes:
+    ax.set_xticks(x)
+    ax.set_xticklabels([NAME[c].split(" (")[0] for c in countries])
+  fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=2)
+  fig.tight_layout(rect=(0, 0.08, 1, 1))
+  save(fig, "d1_what_plans_achieve")
 
-def poorerAndRicher(risk):
-  """Figure d3: how often an average resident is flooded. risk: columns country, areas, poorer, richer (years)."""
-  fig, axes = plt.subplots(1, 2, figsize=[13, 4], sharex=True, sharey=True)
-  for ax, (c, x) in zip(axes, risk.groupby("country", sort=False)):
-    for y, (k, row) in enumerate(x.iterrows()):
-      if np.isnan(row["richer"]):
-        ax.annotate("richer half: only one area,\nZuid-Holland-Kust", (row["poorer"], y), xytext=(12, 0), textcoords="offset points",
-                    va="center", fontsize=9)
-        row = row.drop("richer")
-      else:
-        ax.plot([row["poorer"], row["richer"]], [y, y], color="#bbbbbb", linewidth=3, zorder=1)
-      for half, marker, color in (("poorer", "o", COLOR[c]), ("richer", "D", "white")):
-        if half not in row: continue
-        ax.scatter(row[half], y, marker=marker, s=130, facecolor=color, edgecolor=COLOR[c], linewidth=2, zorder=3,
-                   label=half + " half of the residents" if y == 0 else None)
-        ax.annotate("{:,.0f}".format(row[half]), (row[half], y), xytext=(0, 12), textcoords="offset points", ha="center", fontsize=11)
-    ax.set_title(NAME[c])
-    ax.set_xlabel("An average resident is flooded once every ... years")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2)
-  logAxis(axes[0].xaxis, [300, 1000, 3000, 10000, 30000])
-  axes[0].set_xlim(200, 60000)
-  axes[0].set_yticks(range(len(x)))
-  axes[0].set_yticklabels(x["areas"])
-  axes[0].set_ylim(len(x) - 0.6, -0.6)
+def fewAreas(plans):
+  """Figure d2: height of the dike and flood probability in a few areas. plans: {area: (country, height, probability)}."""
+  fig, axes = plt.subplots(1, 2, figsize=[13, 4.8])
+  years = 2025 + np.arange(100)
+  styles = {}
+  for name, (c, height, P) in plans.items():
+    style = styles[c] = "--" if c in styles else "-"
+    axes[0].step(years, height[:100], where="post", color=COLOR[c], linestyle=style, linewidth=2, label=name)
+    axes[1].plot(years, 1/P[:100], color=COLOR[c], linestyle=style, linewidth=2, label=name)
+  axes[0].set_ylabel("Height built since today (cm)")
+  axes[1].set_ylabel("One flood every ... years")
+  logAxis(axes[1].yaxis, [100, 1000, 10000, 100000, 1000000])
+  for ax in axes: ax.set_xlabel("Year")
+  axes[0].legend(loc="upper left")
   fig.tight_layout()
-  save(fig, "d3_poorer_and_richer")
+  save(fig, "d2_four_areas")
 
 def rulesAndBudget(results):
-  """Figure d5: losses and residents flooded under each rule, compared with the cheapest plans with the same budget.
+  """Figure d6: losses and residents flooded under each rule, compared with the cheapest plans with the same budget.
   results: columns country, budget (%), rule, losses, flooded (%; nan: the budget is too small)."""
   fig, axes = plt.subplots(2, 2, figsize=[13, 6.6], sharey="row", sharex=True)
   colors = {"Income weights": BLUE, "Every home the same": ORANGE, "Minimum 1/1000": GREEN}
@@ -325,7 +356,7 @@ def rulesAndBudget(results):
   for ax, c in zip(axes[0], ("NL", "FR")): ax.set_title(NAME[c])
   fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="lower center", ncol=3)
   fig.tight_layout(rect=(0, 0.05, 1, 1))
-  save(fig, "d5_rules_and_budget")
+  save(fig, "d6_rules_and_budget")
 
 def saferThanToday(x):
   """Figure d8: flood probability today and with the cheapest plans. x: columns country, today, plan (one flood every ... years)."""
@@ -348,7 +379,7 @@ def saferThanToday(x):
   save(fig, "d8_safer_than_today")
 
 def whoIsProtected(rules, shown=21):
-  """Figure d4: protection of each area under each rule, for areas spread from the least to the most protected.
+  """Figure d5: protection of each area under each rule, for areas spread from the least to the most protected.
   rules: {country: {rule: table of shareBudget}}."""
   fig, axes = plt.subplots(1, 2, figsize=[14, 7.5])
   style = ((GREY, "o"), (BLUE, "D"), (ORANGE, "s"), (GREEN, "^"))
@@ -367,10 +398,10 @@ def whoIsProtected(rules, shown=21):
     ax.set_title(NAME[c] + ": %d areas,\nfrom the least to the most protected" % shown)
   fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=4, fontsize=11)
   fig.tight_layout(rect=(0, 0.04, 1, 1))
-  save(fig, "d4_who_is_protected")
+  save(fig, "d5_who_is_protected")
 
 def whyProtected(panels, correlations):
-  """Figure d2: protection against three characteristics of the areas.
+  """Figure d3: protection against three characteristics of the areas.
   panels: {country: (protection, {label: characteristic})}. correlations: {(country, label): (rho, p-value)}."""
   fig, axes = plt.subplots(2, 3, figsize=[14, 8.5], sharey=True, sharex="col")
   for row, (c, (protection, characteristics)) in zip(axes, panels.items()):
@@ -383,10 +414,10 @@ def whyProtected(panels, correlations):
     row[0].set_xscale("log")
     row[0].set_ylabel(NAME[c] + "\none flood every ... years")
   fig.tight_layout()
-  save(fig, "d2_why_protected")
+  save(fig, "d3_why_protected")
 
 def housePrices(change, correlations):
-  """Figure d6. Left: how protection changes when losses follow house prices.
+  """Figure d10. Left: how protection changes when losses follow house prices.
   change: columns country, price (house price / mean), protection (with prices / without).
   Right: rank correlation of protection with income. correlations: {case: {country: value}}."""
   fig, axes = plt.subplots(1, 2, figsize=[13, 5], gridspec_kw={"width_ratios": [1.3, 1]})
@@ -412,7 +443,7 @@ def housePrices(change, correlations):
   axes[1].set_xlim(-0.7, 0.5)
   axes[1].set_xlabel("Rank correlation of protection with income\n(negative: poorer areas are better protected,\npositive: richer areas are)")
   fig.tight_layout()
-  save(fig, "d6_house_prices")
+  save(fig, "d10_house_prices")
 
 def efficiencyAndFairness(front, rules):
   """Figure d7: what it costs to protect the least protected area better.
@@ -466,7 +497,7 @@ def communities(front):
   save(fig, "d9_two_communities")
 
 def secondHomes(every_home, only_residents, largest=25):
-  """Figure d10: protection of the French areas if second homes count or not."""
+  """Figure d11: protection of the French areas if second homes count or not."""
   a = AREAS.loc[every_home.index].nlargest(largest, "homes").sort_values("second_home_share")
   y = range(len(a))
   fig, ax = plt.subplots(figsize=[9, 7.5])
@@ -479,13 +510,13 @@ def secondHomes(every_home, only_residents, largest=25):
   ax.set_xlabel("One flood every ... years")
   ax.set_title("The %d largest French areas (share of second homes)" % largest)
   ax.legend(loc="upper center", bbox_to_anchor=(0.4, -0.1), ncol=2)
-  save(fig, "d10_second_homes")
+  save(fig, "d11_second_homes")
 
 
 ######################## Who pays ########################
 
 def equityWeights(change):
-  """Figure d11: change in investment when losses are weighted by income.
+  """Figure d4: change in investment when losses are weighted by income.
   change: {case: {country: (poorer areas, richer areas)}}, in %."""
   fig, axes = plt.subplots(1, len(change), figsize=[13, 4.2], sharey=True)
   for ax, (case, countries) in zip(axes, change.items()):
@@ -500,7 +531,7 @@ def equityWeights(change):
   axes[0].set_ylabel("Change in investment (%)")
   fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=2)
   fig.tight_layout(rect=(0, 0.08, 1, 1))
-  save(fig, "d11_equity_weights")
+  save(fig, "d4_income_weights")
 
 def whoPays(who):
   """Figure e1: every area pays for its own dike, up to a limit per home.
