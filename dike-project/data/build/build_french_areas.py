@@ -19,7 +19,9 @@
               building + 70 000 EUR of contents, times a share that grows with depth. The same value everywhere, as in the Netherlands
      French   CEPRI (2014), tables p. 60 and 65: building (sea water) + contents, in EUR/m2, flood shorter than 48 hours
    Only flats on the ground floor are damaged: one flat in three [A]. Second homes are like the main homes of the same cell [A].
-6. HOUSE PRICE. Median EUR/m2 of the sales of 2022-2025 within 300 m of exposed homes (DVF, the tax register of sales;
+6. DEATHS. Dutch official method too (SSM2017, eq. 4): share of the flooded residents who die = lognormal function of the depth
+   (7.60; 2.75), when 15% of them have been evacuated (value of the Dutch cost-benefit study for the coast).
+7. HOUSE PRICE. Median EUR/m2 of the sales of 2022-2025 within 300 m of exposed homes (DVF, the tax register of sales;
    sales of a single home, with or without a garage).
 
 Files needed in the cache folder:
@@ -38,6 +40,7 @@ import pandas as pd
 import shapely
 from pyproj import Transformer
 from scipy.spatial import cKDTree
+from scipy.stats import norm
 
 here, cache = os.path.dirname(os.path.abspath(__file__)), sys.argv[1]
 path = lambda name: os.path.join(cache, name)
@@ -152,29 +155,27 @@ x["second"] = x["main"]*x["town"].map(second).fillna(0)
 x["km2"] = 0.04*x["share"]
 
 ######################## Loss per home ########################
-DEPTH = [0, 0.5, 1, 1.5, 2, 2.5, 3, 4, 5]                             # m
-# Dutch method: share of the value that is lost
-BUILDING = [0, 0.025, 0.05, 0.08, 0.11, 0.23, 0.35, 0.68, 1]           # houses, 1000 EUR/m2
-CONTENTS = [0, 0.35, 0.47, 0.485, 0.50, 0.58, 0.66, 0.83, 1]           # houses, 70 000 EUR
-FLAT = [0, 0.30, 0.52, 0.68, 0.80, 0.88, 0.93, 0.99, 1]                # flats on the ground floor, building and contents
-# French method: EUR/m2, building + contents (houses: mean of with and without upper floor)
-FRENCH_HOUSE = [0, 257, 340.5, 405, 430, 456.5, 525.5, 525.5, 525.5]
-FRENCH_FLAT = [0, 244, 334, 371, 385, 393, 395, 395, 395]
+# data/depth_curves.csv, by depth of the water (m). Dutch method, share of the value that is lost: building (houses, 1000 EUR/m2),
+# contents (houses, 70 000 EUR), flat (flats on the ground floor, building and contents). French method, EUR/m2 of building and
+# contents: french_house (mean of with and without upper floor), french_flat
+curves = pd.read_csv(os.path.join(here, "..", "depth_curves.csv"))
 GROUND_FLOOR = 1/3
 
 homes = x["main"] + x["second"]
 floor = x["men_surf"]/x["men"]                                        # m2 per home
 flats = (x["men_coll"]/x["men"]).clip(0, 1)
-dutch, french, depth = 0, 0, 0
+dutch, french, depth, mortality = 0, 0, 0, 0
 for v in z:                                                          # the 4 points of each cell
   water = np.nan_to_num(level[x.index] - v[x.index], nan=0).clip(0, 5)
-  curve = lambda values: np.interp(water, DEPTH, values)
-  dutch += ((1 - flats)*(curve(BUILDING)*floor + 70*curve(CONTENTS)) + flats*GROUND_FLOOR*curve(FLAT)*(floor + 70))/4
-  french += floor*((1 - flats)*curve(FRENCH_HOUSE) + flats*GROUND_FLOOR*curve(FRENCH_FLAT))/1000/4
+  curve = lambda name: np.interp(water, curves["depth"], curves[name])
+  dutch += ((1 - flats)*(curve("building")*floor + 70*curve("contents")) + flats*GROUND_FLOOR*curve("flat")*(floor + 70))/4
+  french += floor*((1 - flats)*curve("french_house") + flats*GROUND_FLOOR*curve("french_flat"))/1000/4
   depth += water/4
+  mortality += 0.85*norm.cdf((np.log(np.maximum(water, 0.01)) - 7.60)/2.75)*(water > 0)/4
 both = (x["men"]*(1 + x["second"]/x["main"])).values                  # homes of the whole cell: the 4 points already count its dry part
 x["loss_dutch"], x["loss_french"], x["depth"] = dutch*both, french*both, depth*both
 x["floor"], x["flats"] = floor*homes, flats*homes
+x["deaths"] = mortality*x["ind"]                                      # if all the exposed residents are flooded
 
 ######################## House prices ########################
 COAST = "06 11 13 14 17 22 29 30 33 34 35 40 44 50 56 59 62 64 66 76 80 83 85".split()
@@ -204,7 +205,7 @@ REGION = {"Hauts-de-France": "59 62 80", "Normandie": "76 14 50", "Bretagne": "3
 region = {department: r for r, departments in REGION.items() for department in departments.split()}
 x["homes_e"], x["homes_n"] = x["main"]*(x["e"] + 100), x["main"]*(x["n"] + 100)
 a = x.groupby("area")[["residents", "income", "main", "second", "km2", "homes_e", "homes_n",
-                       "loss_dutch", "loss_french", "depth", "floor", "flats"]].sum()
+                       "loss_dutch", "loss_french", "depth", "floor", "flats", "deaths"]].sum()
 a["homes"] = a["main"] + a["second"]
 a["lon"], a["lat"] = to_lonlat.transform((a["homes_e"]/a["main"]).values, (a["homes_n"]/a["main"]).values)   # centre of the homes
 for c in ("loss_dutch", "loss_french", "depth", "floor", "flats"): a[c] = a[c]/a["homes"]      # mean of the exposed homes (k EUR, m, m2)
@@ -228,7 +229,7 @@ NICER = {"Métropole Nice Côte d'Azur": "Nice", "Région Nazairienne et de l'Es
 a["name"] = a["name"].replace(NICER)
 a = a[a["homes"] >= 500].sort_values("homes", ascending=False)
 out = a[["name", "residents", "homes", "second", "income_ratio", "km_of_coast", "payers", "km2", "lon", "lat",
-         "region", "depth", "floor", "flats", "loss_dutch", "loss_french", "price_m2"]].round(3)
+         "region", "depth", "floor", "flats", "loss_dutch", "loss_french", "deaths", "price_m2"]].round(3)
 out.to_csv(os.path.join(here, "french_areas.csv"), index_label="code")
 print(len(out), "areas,", round(out["residents"].sum()), "residents,", round(out["homes"].sum()), "homes,", round(out["km_of_coast"].sum()), "km")
 print(out.head(30).to_string())

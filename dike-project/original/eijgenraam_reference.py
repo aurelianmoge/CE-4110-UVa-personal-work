@@ -1,5 +1,5 @@
-"""The data of the 21 dike rings and the cost function of eijgenraam_mordm.py, copied without changing the calculations,
-in a file that can be imported (eijgenraam_mordm.py starts an optimization as soon as it is read).
+"""The data of the 21 dike rings and the cost function of eijgenraam_mordm_annotated.py, copied without changing the calculations,
+in a file that can be imported (eijgenraam_mordm_annotated.py starts an optimization as soon as it is read).
 Used for the Dutch data (data/build/build_areas.py) and to check dikes.py (tests/test_dikes.py)."""
 import math
 import bisect

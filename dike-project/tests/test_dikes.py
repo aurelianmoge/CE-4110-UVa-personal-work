@@ -8,7 +8,7 @@ sys.path[:0] = [os.path.join(here, ".."), os.path.join(here, "..", "original")]
 import dikes as d
 from eijgenraam_reference import evaluate_ring
 
-DUTCH = list(d.AREAS.index[d.AREAS["country"] == "NL"])
+PAPER = d.GROUPS["paper"]                       # the rings of Eijgenraam et al. (2014)
 
 def floodProbability(area, plan):
   """Yearly flood probability of a plan, average over the futures."""
@@ -18,7 +18,7 @@ def floodProbability(area, plan):
 class TestOneDike(unittest.TestCase):
 
   def test_same_costs_as_the_original_model(self):
-    for name in DUTCH:
+    for name in PAPER:
       area = d.Area(name, delta=0.04, known_future=True)
       plan = d.findBestPlan(area)
       if floodProbability(area, plan).max() > 0.5: continue        # the original lets P exceed 1
@@ -72,6 +72,22 @@ class TestOneDike(unittest.TestCase):
     self.assertLessEqual(floodProbability(area, plan).max(), 1/500)
 
 
+  def test_never_worse_than_today(self):
+    area = d.Area("Vannes")
+    P = floodProbability(area, d.findBestPlan(area, minimum="today"))
+    self.assertLessEqual(P.max(), area.flood[0, 0])
+    self.assertGreater(floodProbability(area, d.findBestPlan(area)).max(), area.flood[0, 0])
+
+  def test_loans(self):
+    """Paying back a raise of this year costs its price, in present value."""
+    area = d.Area("Île de Ré")
+    plan = np.full(d.T, 60.0)
+    payment = d.yearlyPayment(area, plan)
+    years = np.arange(d.LOAN)
+    self.assertAlmostEqual((payment*np.exp(-area.delta*years)).sum()*(1 - np.exp(-area.delta))/area.delta,
+                           d.investment(area, plan), places=8)
+
+
 class TestSharedBudget(unittest.TestCase):
   names = ["Île de Ré", "La Rochelle", "Dunkerque"]
 
@@ -83,15 +99,24 @@ class TestSharedBudget(unittest.TestCase):
     more = d.shareBudget(self.names, budget=1.2*free, spend_all=True)["investment"].sum()
     self.assertGreater(more, 1.15*free)
 
-  def test_each_area_spends_only_its_own_money(self):
-    money = 0.5*d.shareBudget(self.names)["investment"]
-    own = d.eachForItself(money)["investment"]
-    self.assertTrue((own <= money*(1 + 1e-9)).all())
+  def test_nobody_pays_more_than_the_limit(self):
+    best = d.shareBudget(self.names)
+    limit = best["yearly_payment"]*[0.5, 2, 0.9]
+    own = d.eachForItself(limit)
+    self.assertTrue((own["yearly_payment"] <= limit*(1 + 1e-9)).all())
+    self.assertEqual(own.loc["La Rochelle", "investment"], best.loc["La Rochelle", "investment"])    # it can pay: best plan
+    self.assertGreater(own.loc["Île de Ré", "losses"], best.loc["Île de Ré", "losses"])
 
   def test_equal_weights_give_the_same_loss_per_home(self):
-    a = d.AREAS.loc[DUTCH]
-    loss_per_home = d.equalWeights(DUTCH)*a["V0"]/a["homes"]
+    a = d.AREAS.loc[d.GROUPS["FR"]]
+    loss_per_home = d.equalWeights(d.GROUPS["FR"])*a["V0"]/a["homes_flooded"]
     np.testing.assert_allclose(loss_per_home, loss_per_home.iloc[0])
+
+  def test_income_weights_do_not_change_the_value_of_a_life(self):
+    a, w = d.AREAS.loc[self.names], d.incomeWeights(self.names)
+    euro = (w*a["V0"] - a["people"])/a["material"]                # weight of the material losses alone
+    second = a["second_home_share"]
+    np.testing.assert_allclose(euro, (1 - second)*a["income_ratio"]**-1.2 + second)
 
 
 if __name__ == "__main__":
