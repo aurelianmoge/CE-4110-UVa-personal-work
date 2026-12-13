@@ -39,6 +39,12 @@ GROWTH = {"NL": 0.02, "FR": 0.016}
 
 ######################## One area ########################
 
+def priceRatio(scale):
+  """House price of each area / mean of the areas of the same country or region. scale: "country" or "region"."""
+  value = (AREAS["price"]*AREAS["homes"]).groupby(AREAS[scale]).transform("sum")
+  homes = AREAS["homes"].groupby(AREAS[scale]).transform("sum")
+  return AREAS["price"]/(value/homes)
+
 def investmentCost(u, h0, c, b, lam):
   """Cost (M€) of raising by u cm a dike already raised by h0 cm."""
   return (c + b*u)*np.exp(lam*(h0 + u))
@@ -60,11 +66,14 @@ class Area():
     delta: discount rate (None: official rate of the country)
     slr: the speed of sea-level rise is multiplied by a factor between 1/slr and slr
     cost, flood_today: multiply the dike costs, and the flood probability today
+    loss: column of areas.csv with the loss in a flood (V0_french: homes valued with the French official method)
+    prices: if "country", losses follow the market: multiplied by the house price of the area / mean of its country.
+            If "region": / mean of its region (the Dutch areas are all in one region)
     errors: seed of random errors in the inputs of this area. Dike costs, losses and flood probability
             are multiplied by 1/2 to 2, alpha by 3/4 to 4/3"""
 
   def __init__(self, name, known_future=False, worst=None, delta=None, slr=2.0, cost=1.0,
-               flood_today=1.0, errors=None):
+               flood_today=1.0, loss="V0", prices=None, errors=None):
     self.name = name
     self.__dict__.update(AREAS.loc[name].to_dict())
     self.delta = DELTA[self.country] if delta is None else delta
@@ -72,6 +81,8 @@ class Area():
     self.c = cost*self.c
     self.b = cost*self.b
     self.P0 = flood_today*self.P0
+    self.V0 = AREAS.loc[name, loss]
+    if prices is not None: self.V0 = self.V0*priceRatio(prices)[name]
     if errors is not None: self.addErrors(errors)
     self.drawFutures(known_future, slr)
     self.used = np.arange(len(self.P0s)) if worst is None else np.asarray(worst)

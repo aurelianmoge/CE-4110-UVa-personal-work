@@ -12,7 +12,7 @@ Two cases: 21 Dutch dike rings, and the 71 low-lying areas of the French coast w
 | `RESULTS.pdf` | the same notes as a PDF |
 | `dikes.py` | the model: one dike (dynamic programming), then several dikes sharing a budget |
 | `plots.py` | the figures, one function per figure |
-| `figures/` | the 11 figures, numbered in the order of the notebook, which writes them |
+| `figures/` | the 12 figures, numbered in the order of the notebook, which writes them |
 | `tests/test_dikes.py` | checks: same costs as the original model, optimality condition of the paper, no cheaper plan nearby, budget and minimum respected |
 | `data/areas.csv` | one row per area, everything the model needs |
 | `data/neighbourhoods.csv.gz` | every neighbourhood of the Netherlands and mainland France: income and exposure to floods (part f) |
@@ -54,7 +54,8 @@ To rebuild the data, in this order (each script lists the files it needs; about 
 | Sea-level rise, France | +60 cm by 2100 | rule of the coastal risk plans (2011) | solid |
 | Uncertainty of the sea-level rise | x0.5 to x2, same for all areas | our range | fair; x1.5 and x2.5 tested |
 | French dike costs | 1.2 M€ per km for a raise | 290 M€ for 240 km, ministry review of Xynthia (2019). Check: La Couarde (Île de Ré) 5.8 M€ for 4 km | fair: we assume the raises were about 50 cm; costs x0.5 and x2 tested |
-| French damage per flooded home | 26.6 k€, x1.20 for other insured losses | insurance payouts after Xynthia, André et al. (2013), Table 1 | fair: the same everywhere; insured losses only (no roads, networks) |
+| French damage per flooded home | 31 k€ on average, from 9 to 56 k€ depending on the area; x1.20 for other losses | Dutch official method (SSM2017): 1,000 €/m² + 70 k€ of contents, times a share that grows with depth. Depth: IGN ground heights; floor area, houses and flats: INSEE grid. The x1.20: insured losses after Xynthia, André et al. (2013) | fair: same method in both countries. Check: 26.6 k€, mean payout after Xynthia. French official curves (CEPRI 2014) tested. Curves read on a graph; one flat in three on the ground floor is our assumption |
+| House prices (only for the test where losses follow them) | value / mean of the country or region | CBS 2022 (average value of a home); DVF 2022-2025 (164,000 French sales near exposed homes, median €/m²) | fair: not the same definition in the two countries |
 | French homes exposed | homes whose ground is below the 100-year sea level | INSEE 200 m grid, IGN ground heights, Cerema-Shom sea levels (read on their maps, +/- 0.25 m); 2 m in the Mediterranean, the level of the official flood plans | fair. Check: 0.77 M residents, 0.85 M in the official estimate (Cerema 2019) |
 | French homes flooded in one event | half of the exposed homes | official flood maps of the Xynthia coast: 25% to 97%, 54% together | weak; losses x1/2 to x2 tested |
 | Second homes in France | second homes / main homes of the municipality | INSEE 2021 | fair: they are probably more numerous near the sea |
@@ -62,7 +63,7 @@ To rebuild the data, in this order (each script lists the files it needs; about 
 | French flood probability today | 1/100 | dikes rebuilt since 2010 are designed for a Xynthia-like event | weak: the same for all areas; x0.5 and x2 tested |
 | Length to protect in France | coast within 500 m of exposed homes, 2,700 km in all | OpenStreetMap coastline | fair to weak. Check: 374 km in Charente-Maritime and Vendée, where 240 km were reinforced; all the sea dikes of France are about 1,350 km. Dunes and natural coast protect part of it, so French dike costs are probably too high. x1/2 to x2 tested |
 | Homes in the Dutch areas | residents / 2.1 | same convention as in France | fair: no second homes (no data) |
-| Who pays, both countries | same amount for every home behind the dikes, second homes included | our rule, so that the two countries are compared in the same way | a choice |
+| Payment in the shared fund / each-for-itself test | same amount for every home behind the dikes, second homes included | our rule, so that the two countries are compared in the same way; not the design of a real country | a thought experiment |
 | Legal limit of the French flood tax | 40 € per inhabitant of the intercommunality; a second home counts as one inhabitant | tax code art. 1530 bis, local-government code art. L2334-2 | solid for the rule; fair for the number of second homes |
 | Income weights | exponent 1.2, on all losses | Kind et al. (2017) | the largest effect these weights can have |
 | Minimum protection | average flood probability over the futures, every year | our definition | simple; replaces the 80% rule of Garner & Keller |
@@ -70,7 +71,7 @@ To rebuild the data, in this order (each script lists the files it needs; about 
 | Neighbourhoods exposed to a river | 100-year flood | European flood service (Copernicus / JRC) | fair: 90 m map |
 | Income of neighbourhoods | CBS 2022; INSEE 2019 | per resident (NL), standard of living (FR) | solid inside a country; not comparable between countries. INSEE estimates the income of very small cells |
 
-The losses of the two countries are not measured the same way (the Dutch ones include more than insured damage), so
+Homes are valued with the same method in both countries, but the Dutch losses also include businesses and infrastructure in detail, so
 compare **shares and patterns** between countries, not million euros.
 
 **What the areas represent.** The 71 French areas are all the low-lying areas of the mainland coast with at least 500 exposed homes
@@ -78,14 +79,15 @@ compare **shares and patterns** between countries, not million euros.
 Nantes) and about 10,000 because their area is too small. Corsica is not included (about 3,000 residents below 2 m). The 21 Dutch rings are the river and
 delta rings of the paper's data, 3.2 M of the 11.2 M exposed residents: the coast and the largest cities are missing.
 A French minimum of 1/100 mostly means "raise everything now", because we assume that the probability today is already 1/100.
-In the French data every home has the same damage and every kilometre the same cost, so the protection of an area depends only on
-its number of homes per km of coast.
+In the French data every kilometre of dike has the same cost, so the protection of an area depends mostly on its number of homes per km of coast.
 
 Units: Dutch costs in 2009-2011 euros, French damage in 2010 euros, French dike costs in 2010-2019 euros (not corrected).
 
 ## References
 
 - André et al. (2013), *Nat. Hazards Earth Syst. Sci.* 13, 2003-2012, doi:10.5194/nhess-13-2003-2013
+- CEPRI (2014), *Évaluation des dommages liés aux inondations sur les logements*,
+  https://economie.eaufrance.fr/sites/default/files/2020-10/doc186-cepri-rapport-logement-mars-2014.pdf
 - Ciullo et al. (2020), *Risk Analysis* 40(9), doi:10.1111/risa.13527
 - Eijgenraam et al. (2014), *Interfaces* 44(1), doi:10.1287/inte.2013.0721
 - Garner & Keller (2018), *Environmental Modelling & Software* 107, doi:10.1016/j.envsoft.2018.05.006
@@ -94,6 +96,10 @@ Units: Dutch costs in 2009-2011 euros, French damage in 2010 euros, French dike 
 - Kind et al. (2017), *WIREs Climate Change* 8, e446, doi:10.1002/wcc.446
 - Lockwood et al. (2024), *Environmental Research Letters* 19, 074024, doi:10.1088/1748-9326/ad4ef8
 - Pronk et al. (2024), DeltaDTM, *Scientific Data* 11, 273, doi:10.1038/s41597-024-03091-9
+- Slager and Wagenaar (2017), *Standaardmethode 2017 Schade en slachtoffers als gevolg van overstromingen* (SSM2017), Deltares,
+  https://iplo.nl/publish/pages/132789/standaardmethode-2017-schade-en-slachtoffers-als-gevolg-van-overstromingen-definitief.pdf
+- DVF, French property sales with their location, https://files.data.gouv.fr/geo-dvf/latest/csv/
+- Funding of the Dutch dikes, https://iplo.nl/thema/water/nieuws-water/2025/rijk-investeert-extra-dijkversterkingen/
 - Cerema and Shom (2022), *Estimation des valeurs extrêmes de niveaux d'eau, littoral métropolitain*; maps in
   https://dscr.sciencesconf.org/data/NivExt.pdf
 - Baugh et al. (2024), river flood hazard maps for Europe v3, JRC, doi:10.2905/1D128B6C-A4EE-4858-9E34-6210707F3C81
