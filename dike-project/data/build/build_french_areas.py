@@ -14,6 +14,13 @@
    2,700 km in all, against about 1,350 km of sea dikes in France: dunes and natural coast protect part of it, so this is
    probably too long. [A]
 4. SECOND HOMES. Homes of the cells x (second homes / main homes) of the municipality (INSEE 2021).
+5. LOSS PER HOME. Depth = 100-year sea level - ground, at 4 points per cell. Floor area, houses and flats: INSEE grid. Two methods:
+     Dutch    SSM2017 (Slager and Wagenaar, Deltares 2017), Table 4.1 and Figures 4.3-4.4 (read on the graphs): 1000 EUR/m2 of
+              building + 70 000 EUR of contents, times a share that grows with depth. The same value everywhere, as in the Netherlands
+     French   CEPRI (2014), tables p. 60 and 65: building (sea water) + contents, in EUR/m2, flood shorter than 48 hours
+   Only flats on the ground floor are damaged: one flat in three [A]. Second homes are like the main homes of the same cell [A].
+6. HOUSE PRICE. Median EUR/m2 of the sales of 2022-2025 within 300 m of exposed homes (DVF, the tax register of sales;
+   sales of a single home, with or without a garage).
 
 Files needed in the cache folder:
   insee.zip     see build_neighbourhoods.py
@@ -21,9 +28,10 @@ Files needed in the cache folder:
   communes.json https://geo.api.gouv.fr/communes?fields=code,nom,codeEpci,codeDepartement,population&format=json
   epci.json     https://geo.api.gouv.fr/epcis?fields=code,nom,population
   osm_coast.json  {id: [[lon, lat], ...]}, the ways natural=coastline of mainland France (Overpass API)
+The sales are downloaded by the script (sales.csv.gz, about 150 MB of downloads).
 Also writes french_cells.npz in the cache: the exposed share of each cell, used by build_neighbourhoods.py (run this first).
   python data/build/build_french_areas.py CACHE_FOLDER"""
-import json, os, sys, time, urllib.request, zipfile
+import io, json, os, sys, time, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import pandas as pd
@@ -43,7 +51,7 @@ if not os.path.exists(table):
   z = zipfile.ZipFile(path("insee.zip")); seven = z.namelist()[0]; z.extract(seven, cache)
   with py7zr.SevenZipFile(path(seven)) as s: s.extract(cache, targets=["carreaux_200m_met.csv"])
   os.remove(path(seven))
-cells = pd.read_csv(table, usecols=["idcar_200m", "lcog_geo", "ind", "ind_snv", "men"], dtype={"lcog_geo": str})
+cells = pd.read_csv(table, usecols=["idcar_200m", "lcog_geo", "ind", "ind_snv", "men", "men_surf", "men_coll"], dtype={"lcog_geo": str})
 corner = cells["idcar_200m"].str.extract(r"N(\d+)E(\d+)").astype(float)
 cells["n"], cells["e"], cells["town"] = corner[0], corner[1], cells["lcog_geo"].str[:5]
 national_income = cells["ind_snv"].sum()/cells["ind"].sum()
@@ -142,10 +150,66 @@ x["residents"], x["income"] = x["share"]*x["ind"], x["share"]*x["ind_snv"]
 x["main"] = x["share"]*x["men"]
 x["second"] = x["main"]*x["town"].map(second).fillna(0)
 x["km2"] = 0.04*x["share"]
+
+######################## Loss per home ########################
+DEPTH = [0, 0.5, 1, 1.5, 2, 2.5, 3, 4, 5]                             # m
+# Dutch method: share of the value that is lost
+BUILDING = [0, 0.025, 0.05, 0.08, 0.11, 0.23, 0.35, 0.68, 1]           # houses, 1000 EUR/m2
+CONTENTS = [0, 0.35, 0.47, 0.485, 0.50, 0.58, 0.66, 0.83, 1]           # houses, 70 000 EUR
+FLAT = [0, 0.30, 0.52, 0.68, 0.80, 0.88, 0.93, 0.99, 1]                # flats on the ground floor, building and contents
+# French method: EUR/m2, building + contents (houses: mean of with and without upper floor)
+FRENCH_HOUSE = [0, 257, 340.5, 405, 430, 456.5, 525.5, 525.5, 525.5]
+FRENCH_FLAT = [0, 244, 334, 371, 385, 393, 395, 395, 395]
+GROUND_FLOOR = 1/3
+
+homes = x["main"] + x["second"]
+floor = x["men_surf"]/x["men"]                                        # m2 per home
+flats = (x["men_coll"]/x["men"]).clip(0, 1)
+dutch, french, depth = 0, 0, 0
+for v in z:                                                          # the 4 points of each cell
+  water = np.nan_to_num(level[x.index] - v[x.index], nan=0).clip(0, 5)
+  curve = lambda values: np.interp(water, DEPTH, values)
+  dutch += ((1 - flats)*(curve(BUILDING)*floor + 70*curve(CONTENTS)) + flats*GROUND_FLOOR*curve(FLAT)*(floor + 70))/4
+  french += floor*((1 - flats)*curve(FRENCH_HOUSE) + flats*GROUND_FLOOR*curve(FRENCH_FLAT))/1000/4
+  depth += water/4
+both = (x["men"]*(1 + x["second"]/x["main"])).values                  # homes of the whole cell: the 4 points already count its dry part
+x["loss_dutch"], x["loss_french"], x["depth"] = dutch*both, french*both, depth*both
+x["floor"], x["flats"] = floor*homes, flats*homes
+
+######################## House prices ########################
+COAST = "06 11 13 14 17 22 29 30 33 34 35 40 44 50 56 59 62 64 66 76 80 83 85".split()
+if not os.path.exists(path("sales.csv.gz")):
+  sales = []
+  for year in range(2022, 2026):
+    for department in COAST:
+      page = urllib.request.urlopen(f"https://files.data.gouv.fr/geo-dvf/latest/csv/{year}/departements/{department}.csv.gz", timeout=300)
+      s = pd.read_csv(io.BytesIO(page.read()), compression="gzip", usecols=["id_mutation", "nature_mutation", "valeur_fonciere",
+                      "type_local", "surface_reelle_bati", "longitude", "latitude"], low_memory=False)
+      s = s[(s["nature_mutation"] == "Vente") & s["type_local"].isin(["Maison", "Appartement"])]
+      s = s[~s["id_mutation"].duplicated(keep=False)]               # one home, with or without a garage
+      sales.append(s.drop(columns=["id_mutation", "nature_mutation", "type_local"]))
+  pd.concat(sales).dropna().to_csv(path("sales.csv.gz"), index=False)
+sales = pd.read_csv(path("sales.csv.gz"))
+sales["price"] = sales["valeur_fonciere"]/sales["surface_reelle_bati"]
+sales = sales[(sales["surface_reelle_bati"] >= 15) & sales["price"].between(300, 20000)]   # outside: errors or sales between relatives
+low = x[x["share"] >= 0.25]
+distance, nearest = cKDTree(low[["e", "n"]].values + 100).query(
+  np.column_stack(to_grid.transform(sales["longitude"].values, sales["latitude"].values)))
+price = sales["price"][distance < 300].groupby(low["area"].values[nearest[distance < 300]]).median()
+print("Sales near exposed homes:", (distance < 300).sum())
+
+######################## One row per area ########################
+REGION = {"Hauts-de-France": "59 62 80", "Normandie": "76 14 50", "Bretagne": "35 22 29 56", "Pays de la Loire": "44 85",
+          "Nouvelle-Aquitaine": "17 33 40 64", "Occitanie": "30 34 11 66", "Provence": "13 83 06"}
+region = {department: r for r, departments in REGION.items() for department in departments.split()}
 x["homes_e"], x["homes_n"] = x["main"]*(x["e"] + 100), x["main"]*(x["n"] + 100)
-a = x.groupby("area")[["residents", "income", "main", "second", "km2", "homes_e", "homes_n"]].sum()
+a = x.groupby("area")[["residents", "income", "main", "second", "km2", "homes_e", "homes_n",
+                       "loss_dutch", "loss_french", "depth", "floor", "flats"]].sum()
 a["homes"] = a["main"] + a["second"]
 a["lon"], a["lat"] = to_lonlat.transform((a["homes_e"]/a["main"]).values, (a["homes_n"]/a["main"]).values)   # centre of the homes
+for c in ("loss_dutch", "loss_french", "depth", "floor", "flats"): a[c] = a[c]/a["homes"]      # mean of the exposed homes (k EUR, m, m2)
+a["price_m2"] = price.reindex(a.index)
+a["region"] = x.assign(region=x["town"].str[:2].map(region)).groupby("area")["region"].agg(lambda r: r.mode()[0])
 a["income_ratio"] = a["income"]/a["residents"]/national_income
 a["km_of_coast"] = np.maximum(km.reindex(a.index).fillna(0), np.sqrt(a["km2"]))
 a["payers"] = a.index.map(payers)
@@ -163,7 +227,8 @@ NICER = {"Métropole Nice Côte d'Azur": "Nice", "Région Nazairienne et de l'Es
          "Saint-Brieuc Armor Agglomération": "Saint-Brieuc", "Arles-Crau-Camargue-Montagnette": "Arles-Camargue"}
 a["name"] = a["name"].replace(NICER)
 a = a[a["homes"] >= 500].sort_values("homes", ascending=False)
-out = a[["name", "residents", "homes", "second", "income_ratio", "km_of_coast", "payers", "km2", "lon", "lat"]].round(3)
+out = a[["name", "residents", "homes", "second", "income_ratio", "km_of_coast", "payers", "km2", "lon", "lat",
+         "region", "depth", "floor", "flats", "loss_dutch", "loss_french", "price_m2"]].round(3)
 out.to_csv(os.path.join(here, "french_areas.csv"), index_label="code")
 print(len(out), "areas,", round(out["residents"].sum()), "residents,", round(out["homes"].sum()), "homes,", round(out["km_of_coast"].sum()), "km")
 print(out.head(30).to_string())
