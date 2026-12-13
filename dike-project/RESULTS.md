@@ -5,134 +5,170 @@
 
 **The question.** When several places share one flood-protection budget, who gets protected, and what does fairness cost?
 
-**What we did, in five steps.**
+**What we did.**
 
-1. We describe 31 Dutch and 71 French coastal areas: cost of raising the dike, flood probability today, what a flood would cost.
-2. For each area, we compute the cheapest plan over 300 years: how much to raise the dike, and when (dynamic programming).
-3. We link the areas with one budget, and share it with several rules: cheapest overall, or fairer rules.
-4. We look at who can pay, and at who lives in the places that depend on dikes.
-5. We check whether the results hold when the assumptions change.
+1. Reproduce the original model for one dike, with its own solver, then solve it exactly (dynamic programming).
+2. Add an uncertain future: 500 possible futures instead of one.
+3. Describe 31 Dutch and 71 French coastal areas with the same method.
+4. Link the areas with one budget, and share it with several rules: cheapest overall, or fairer rules.
+5. Look at who can pay, at who lives in the places that depend on dikes, and check whether the results hold.
 
 **What we find.**
 
 | Question | Short answer | Figures |
 |---|---|---|
-| Does uncertainty matter for one dike? | Yes: raise more, and sooner | b1 |
-| Who gets protected first? | Dense places, not rich ones | d2, d3 |
-| What do fairness rules change? | Income weights: almost nothing. Counting every home the same: more | d4, d5 |
+| Do we reproduce the original model? | Yes: nearly the same plan, total cost within 0.3% | a1, a2 |
+| Does uncertainty matter for one dike? | Yes: raise a little more, and sooner | b2 |
+| Are dikes worth it? | Yes: the cheapest plans avoid at least 94% of the losses | d1 |
+| Who gets protected first? | Dense places, not rich ones | d3 |
+| What do fairness rules change? | Income weights: almost nothing. Counting every home the same: more | d4, d5, d6 |
 | What does it cost to protect the worst-off? | A 1/1000 minimum: +0.6% on the Dutch coast, +25% on the French one | d7 |
 | Who should pay? | Local money alone is not enough for some areas; sharing the cost solves most of it | e1, e2 |
 | Are poorer neighbourhoods more exposed? | In France, yes. In the Netherlands, no clear pattern | f2 |
 | Why do the countries differ? | Not because of the discount rates. Partly because France starts from a weaker protection | g1 |
 
 **Words.** "Protection" = one flood every ... years, on average over the next 100 years. "Losses" = flood damage, deaths and distress, discounted.
-"Cheapest overall" = the plans with the lowest total of dikes + floods. Sources of all the inputs: `README.md`.
+"Cheapest overall" = the plans with the lowest total of dikes + floods. Equations: `METHODS.md`. Sources of the inputs: `README.md`.
 
-## Part a: the data
+## Part a: the original model, one dike
 
-### a1. Two coasts, 102 areas
+### a1. The basic trade-off: pay now, or pay for floods later
 
-![](figures/a1_areas.png)
+![](figures/a1_tradeoff.png)
+
+- Dike ring 15, known future, discount rate 4%, as in the original script. The best first raise is 56 cm, and the total cost 545 M€.
+- The curve is flat near the best point: 10 cm more or less changes little.
+- Waiting one year costs almost the same (white point, 547 M€).
+
+### a2. Our method finds the same result as the original one
+
+![](figures/a2_reproduction.png)
+
+| Method | First raise | Second raise | Total cost |
+|---|---|---|---|
+| Original solver (NSGA-II), limit 1/2000 | 59 cm | 51 cm in year 52 | 547.6 M€ |
+| Our DP, limit 1/2000 | 56 cm | 50 cm in year 47 | 546.2 M€ |
+| Our DP, no limit | 56 cm | 54 cm in year 51 | 545.0 M€ |
+
+- Left: the saw-tooth of the paper. The water rises, the flood probability too, until the next raise.
+- Right: cost against safety. The DP line is below the NSGA-II points: the original solver is close to the best plans, and the DP reaches them.
+- **Careful**: NSGA-II starts from random plans, so another run gives slightly different numbers. The DP always gives the same.
+
+## Part b: one dike, uncertain future
+
+### b1. The water rises between half and twice as fast as expected
+
+![](figures/b1_futures.png)
+
+- Ring 15: 0.76 cm per year in the central future, or 57 cm between today and 2100. The dike strength and the losses are uncertain too.
+- On the two coasts (parts c to g), the central value is 0.67 cm per year, or 50 cm by 2100.
+- **Careful**: these are our ranges, not a climate forecast.
+
+### b2. An uncertain future: raise more, and sooner
+
+![](figures/b2_three_planners.png)
+
+- Three planners, tested in the same 500 futures, over the next 100 years:
+
+| Planner | First raise | Second raise | Investment | Mean loss | Mean loss, worst 5% |
+|---|---|---|---|---|---|
+| Known future | 56 cm | year 51 | 398 M€ | 206 M€ | 922 M€ |
+| Expected cost | 58 cm | year 46 | 465 M€ | 133 M€ | 505 M€ |
+| Risk-averse | 70 cm | year 37 | 627 M€ | 51 M€ | 167 M€ |
+
+- Over 100 years, the first two planners cost almost the same on average (604 and 598 M€). The difference is in the bad futures.
+- **Careful**: the plan is fixed today. A planner who watches the water and adapts would do better.
+
+## Part c: the data of the two coasts
+
+### c1. Two coasts, 102 areas
+
+![](figures/c1_areas.png)
 
 - **Dutch coast**: 31 sections of dike rings, 7.4 M residents, of whom 1.0 M would be under water in one flood.
 - **French coast**: 71 areas, 684,000 residents in low-lying places; we assume that one flood reaches half of them.
 - **Income of the residents / national mean**: 1.02 on the Dutch coast, 0.90 on the French one.
 - **Careful**: the two groups are coasts, not whole countries. The Dutch rivers and lakes are not included.
 
-### a2. What differs between the two coasts
+### c2. What differs between the two coasts
 
-![](figures/a2_inputs.png)
+![](figures/c2_inputs.png)
 
 - The Dutch coast starts 20 to 100 times safer. The cost of dikes per home and the loss per resident are closer.
 - **Careful**: in France, the flood probability today (1/100) and the effect of a raise (38 cm) are the same everywhere, because there are no local data. These are the weakest inputs of the project.
 
-### a3. What we count as a loss: the same things in both countries
+### c3. What we count as a loss: the same things in both countries
 
-![](figures/a3_value_of_a_flood.png)
+![](figures/c3_value_of_a_flood.png)
 
 - We use the official Dutch method for both coasts: damage to buildings, deaths, distress. 44% of the losses are not material, in both countries.
 - Every home has the same value per m², rich or poor. One flood costs 131,000 € per flooded resident on the Dutch coast, and 78,000 € on the French one.
 - **Careful**: a death counts for 6.7 M€ in both countries. The French official value is about half of it (test in g2: deaths not counted).
 
-### a4. Our model ranks the Dutch areas like the official study, but protects them more
+### c4. Our model ranks the Dutch areas like the official study, but protects them more
 
-![](figures/a4_official_optimum.png)
+![](figures/c4_official_optimum.png)
 
 - The official study computed the best flood probability of the same areas with other software. The ranking is nearly the same (correlation 0.92).
 - **Careful**: our plans are stricter, 2.4 times in the median area (from 0.8 to 6.5). So trust the **comparisons** between areas and rules more than the exact levels.
 
-## Parts b and c: one dike
-
-### b1. Ignoring uncertainty doubles the average loss
-
-![](figures/b1_one_dike.png)
-
-- Example of ring 16, from Eijgenraam et al. (2014). Three planners are tested in the same 500 futures:
-
-| Planner | First raise | Second raise | Investment | Mean loss | Mean loss, worst 5% |
-|---|---|---|---|---|---|
-| Known future | 66 cm | year 65 | 1,292 M€ | 539 M€ | 3,036 M€ |
-| Expected cost | 70 cm | year 57 | 1,503 M€ | 268 M€ | 1,386 M€ |
-| Risk-averse | 78 cm | year 45 | 2,417 M€ | 85 M€ | 380 M€ |
-
-- **Careful**: the plan is fixed today. A planner who watches the sea and adapts would do better.
-
-### c1. The sea rises between half and twice as fast as expected
-
-![](figures/c1_futures.png)
-
-- Central value: 0.67 cm per year, or 50 cm between today and 2100. The dike strength and the losses are uncertain too.
-- **Careful**: these are our ranges, not a climate forecast.
-
 ## Part d: several dikes, one budget
 
-### d1. What the two weights favour
+### d1. The cheapest plans avoid almost all the losses
 
-![](figures/d1_fairness_rules.png)
+![](figures/d1_what_plans_achieve.png)
 
-- **Income weights** favour areas with low incomes, but stay close to 1: average incomes differ too little from one area to the other.
-- **Every home the same** favours areas where a flood costs less per home. These weights change much more.
+| Next 100 years | Dutch coast | French coast |
+|---|---|---|
+| Residents flooded, dikes never raised | 214,000 | 7.3 M |
+| Residents flooded, cheapest plans | 12,000 | 22,000 |
+| Losses, dikes never raised | 25.3 billion € | 176.5 billion € |
+| Losses, cheapest plans | 1.5 billion € | 1.1 billion € |
+| Price of the plans (300 years, discounted) | 2.7 billion € | 3.7 billion € |
 
-### d2. Money goes to dense places, not to rich ones
+- **Careful**: the French bars "never raised" are extreme. We assume 1/100 today and an effect of 38 cm, so with the rising sea the same places are flooded again and again (a resident flooded three times counts three times). In reality people would move or protect themselves. Read them as "doing nothing is not an option", not as a forecast.
 
-![](figures/d2_why_protected.png)
+### d2. A plan is a staircase
+
+![](figures/d2_four_areas.png)
+
+- Each raise has a fixed cost, so it is better to raise a lot, rarely. Between two raises, protection goes down.
+- The two large places (Zuid-Holland-Kust, Dunkerque) are much better protected than the two small ones (Ameland, Île de Ré).
+- The French areas raise now, the Dutch ones later: they start from a much better protection.
+
+### d3. Money goes to dense places, not to rich ones
+
+![](figures/d3_why_protected.png)
 
 - Protection follows the number of homes protected per euro of dike (correlation 0.85 and 0.95).
 - House value: no link on the Dutch coast, a negative one on the French coast (-0.33).
 - Income: French poorer areas are better protected (-0.50). On the Dutch coast the link goes the other way (+0.32) but is not significant.
 - **Careful**: this first link is partly expected, because the model looks for the most useful euro. The interesting result is that income goes in opposite directions in the two countries.
+- The dense French ports (Calais, Dunkerque, Le Havre) are poorer, and the dense Dutch west is richer. At equal density, the link with income drops from 0.32 to -0.08 (Netherlands) and from -0.50 to -0.25 (France).
 
-### d3. In France, the poorer half of the residents is better protected
+### d4. Income weights move money towards poorer areas, but only a little
 
-![](figures/d3_poorer_and_richer.png)
+![](figures/d4_income_weights.png)
 
-- This comes from the places, not from a preference: the dense French ports (Calais, Dunkerque, Le Havre) are poorer. On the Dutch coast, the dense west is richer, and it is the richer half that is better protected.
-- Once density is removed, the link with income drops from 0.32 to -0.08 (Netherlands) and from -0.50 to -0.25 (France).
-- **Careful**: on the Dutch coast, the richer "half" is a single area, Zuid-Holland-Kust (3.1 of the 7.4 M residents). The Dutch comparison says little; the French one holds without the two largest areas.
+- With real incomes, areas poorer than the national mean get 3.3% more investment on the Dutch coast and 0.8% more on the French one.
+- If the income gaps were three times larger, they would get 13.5% and 4.3% more. So the weights work; it is the incomes of the areas that are too similar.
+- **Careful**: the right panel is imagined. There is no budget limit here.
 
-### d4. The rules change some areas, rarely the order
+### d5. The rules change some areas, rarely the order
 
-![](figures/d4_who_is_protected.png)
+![](figures/d5_who_is_protected.png)
 
 - Grey and blue marks overlap: income weights change almost nothing. "Every home the same" moves more areas.
 - The Dutch minimum helps the four least protected areas, the Wadden islands.
 
-### d5. What each rule costs, with the same budget
+### d6. What each rule costs, with the same budget
 
-![](figures/d5_rules_and_budget.png)
+![](figures/d6_rules_and_budget.png)
 
 - **Income weights**: losses +1% or less.
 - **Every home the same**: losses +10 to +14% on the Dutch coast with 8 to 6% fewer residents flooded; losses +5 to +7% in France, with no gain in residents.
 - **Minimum 1/1000**: cheap on the Dutch coast with a full budget (+3%), expensive with half of it (+36%). In France, even the full budget cannot pay for it.
 - **Careful**: differences of 1 or 2% mean nothing, because plans move in steps.
-
-### d6. Market prices would help expensive places
-
-![](figures/d6_house_prices.png)
-
-- If losses followed house prices, Île de Ré would go from one flood every 1,382 years to 2,275, and Calais from 69,951 to 45,962.
-- The effect is larger in France because prices differ more there. Poorer French areas stay better protected, but less clearly (-0.50 becomes -0.39).
-- Only 3% of the budget moves.
 
 ### d7. Protecting the worst-off: cheap on the Dutch coast, expensive on the French one
 
@@ -162,22 +198,22 @@
 
 - Each half of the residents has its own objective, with the same budget. The black point is the cheapest overall.
 - Counting the losses of the poorer half twice costs about 3% more losses in both countries. Further on the curve, each gain is smaller and more expensive.
-- **Careful**: on the Dutch coast, the richer half is a single area (see d3).
+- **Careful**: on the Dutch coast, the richer half is a single area, Zuid-Holland-Kust (3.1 of the 7.4 M residents), so the Dutch curve says less.
 
-### d10. Counting second homes changes who is protected
+### d10. Market prices would help expensive places
 
-![](figures/d10_second_homes.png)
+![](figures/d10_house_prices.png)
+
+- If losses followed house prices, Île de Ré would go from one flood every 1,382 years to 2,275, and Calais from 69,951 to 45,962.
+- The effect is larger in France because prices differ more there. Poorer French areas stay better protected, but less clearly (-0.50 becomes -0.39).
+- Only 3% of the budget moves.
+
+### d11. Counting second homes changes who is protected
+
+![](figures/d11_second_homes.png)
 
 - If only permanent residents count, the money goes from the seaside resorts (Île de Ré, Narbonne) to the ports (Le Havre, Calais, Dunkerque).
 - This is a political choice, not a technical one. **Careful**: France only, there are no Dutch data.
-
-### d11. Income weights move money towards poorer areas, but only a little
-
-![](figures/d11_equity_weights.png)
-
-- With real incomes, areas poorer than the national mean get 3.3% more investment on the Dutch coast and 0.8% more on the French one.
-- If the income gaps were three times larger, they would get 13.5% and 4.3% more. So the weights work; it is the incomes of the areas that are too similar.
-- **Careful**: the right panel is imagined. There is no budget limit here.
 
 ## Part e: who can pay?
 
@@ -248,5 +284,5 @@
 ## What to remember about the limits
 
 - **Solid**: the order of the areas, the small effect of income weights, the difference between the two coasts for a minimum.
-- **Fragile**: exact protection levels (a4), French losses when every area pays for itself (g2), anything that depends on the 1/100 of the French coast.
+- **Fragile**: exact protection levels (c4), French losses when every area pays for itself (g2), anything that depends on the 1/100 of the French coast.
 - **Not in the model**: learning over time, failures of one dike that flood two areas, other solutions than dikes (moving homes, raising houses, warnings), people moving in or out, construction lasting several years.

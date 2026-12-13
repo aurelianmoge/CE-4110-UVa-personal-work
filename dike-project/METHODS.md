@@ -2,7 +2,7 @@
 
 > Working notes written with AI, to check the method. The text of the report must be your own.
 
-## 1. One dike (Eijgenraam et al. 2014, unchanged)
+## 1. The original model: one dike (Eijgenraam et al. 2014)
 
 The planner chooses the raise $u_t \ge 0$ (cm) of each year. The height built since today is $h_t = h_{t-1} + u_t$, with $h_{-1} = 0$.
 
@@ -13,43 +13,81 @@ The planner chooses the raise $u_t \ge 0$ (cm) of each year. The height built si
 | Loss in a flood | $V_t = V_0\, e^{\gamma t + \zeta h_t}$ |
 | **Total cost** | $\min_u \sum_t e^{-\delta t}\,[\,I(h_{t-1}, u_t) + P_t V_t\,]$ + losses after year 300 |
 
-**Solved with dynamic programming.** Stage = year, state = height, decision = raise. Backwards from year 300:
+| Symbol | Meaning | Ring 15 |
+|---|---|---|
+| $P_0$ | flood probability today | 1/730 |
+| $V_0$ | loss if a flood happens today | 11,810 M€ |
+| $\alpha$ | how fast the probability falls when the dike is raised (per cm) | 0.0502 |
+| $\eta$ | rise of the water | 0.76 cm per year |
+| $c, b, \lambda$ | cost of a raise: fixed, per cm, and extra for high dikes | 125.6; 1.127; 0.0098 |
+| $\zeta$ | extra loss behind a higher dike (per cm) | 0.0038 |
+| $\gamma, \delta$ | growth of the losses, discount rate | 2%, 4% |
+
+**Solved in two ways, with the same result** (notebook, part a):
+
+1. **NSGA-II**, the evolutionary algorithm of the Rhodium script we started from. It tries 10,000 plans of 6 raises.
+2. **Dynamic programming**, as in homework 5. Stage = year, state = height, decision = raise. Backwards from year 300:
 
 $$F_t(h) = \min_{u \ge 0}\; e^{-\delta t}\, I(h, u) + L_t(h+u) + F_{t+1}(h+u)$$
 
-where $L_t(h)$ is the discounted expected loss of year $t$ at height $h$.
+where $L_t(h)$ is the discounted expected loss of year $t$ at height $h$. DP finds the best plan for certain, on a grid of 2 cm and whole years.
+
+| | Original | Ours |
+|---|---|---|
+| Solver | NSGA-II | DP |
+| Future | one | 500 |
+| Places | one ring at a time | 31 Dutch and 71 French coastal areas |
+| Discount rate | 4% | official rates of today: 2.25% (NL), 3.2% (FR) |
+| Budget | a cap of 1,000 M€ for one ring | one budget shared by all the areas |
+| Fairness | no | weights, or a minimum for everyone |
 
 ## 2. What we add
 
-1. **Uncertainty.** 500 futures $s$ for $P_0$, $V_0$ and $\eta$. $L_t(h)$ becomes the average $\frac{1}{500}\sum_s L_{t,s}(h)$. The plan is fixed today (open loop): this is not stochastic DP, because nobody observes the sea and adapts.
-2. **Risk aversion.** We minimize investment + CVaR, the mean loss of the 5% worst futures.
+1. **Uncertainty.** 500 futures $s$ for $P_0$, $V_0$ and $\eta$. $L_t(h)$ becomes the average $\frac{1}{500}\sum_s L_{t,s}(h)$. The plan is fixed today (open loop): this is not stochastic DP, because nobody observes the water and adapts.
+2. **Risk aversion** (one dike only). We minimize investment + $\text{CVaR}_{5\%}$, the mean loss of the 5% worst futures.
 3. **Several areas $i$, one budget $B$.** With $I_i$ and $L_i$ the total discounted investment and losses of area $i$, and $w_i$ its fairness weight:
 
 $$\min \sum_i (I_i + w_i L_i) \quad \text{subject to} \quad \sum_i I_i \le B$$
 
-The Lagrangian is $\sum_i [(1+\mu) I_i + w_i L_i] - \mu B$. For a given price $\mu$, **each area is a separate DP**. We raise $\mu$ (the shadow price of the budget) until the budget is respected.
+The Lagrangian is $\sum_i [(1+\mu) I_i + w_i L_i] - \mu B$. For a given price $1+\mu$, **each area is a separate DP**. We raise the price until the budget is respected (bisection). $\mu$ is the shadow price of the budget.
 
 | Fairness rule | In the equations |
 |---|---|
 | Cheapest overall | $w_i = 1$ |
-| Income weights | material losses $\times\,(\bar y / y_i)^{1.2}$ |
+| Income weights | material losses $\times\,(\bar y / y_i)^{1.2}$, with $y_i$ the income of the area and $\bar y$ the national mean |
 | Every home the same | $w_i$ such that the loss per flooded home is equal everywhere |
 | Minimum for everyone | average flood probability $\le 1/1000$ every year |
+
+4. **Trade-off curves.** Cost against protection of the worst-off: minimum stricter and stricter (constraint method). Poorer against richer half: weight $w$ from 1/16 to 16 on the losses of the poorer half (weighting method).
+5. **What people can pay.** A raise that costs $I$ is paid back over 30 years: $A = I\,\delta / (1 - e^{-30\delta})$ per year. If an area cannot pay more than a limit, the DP only allows raises with $A$ below it.
 
 ## 3. Seen in class, or not?
 
 | Method | Where | Status |
 |---|---|---|
+| Evolutionary algorithm (NSGA-II) | lectures 6 and 18, homework 8 | class |
 | Backward DP | lectures 10-11, homework 5 | class |
 | Expected cost, CVaR | lecture 12 | class; using CVaR **inside** a DP is an extension |
 | Lagrange multiplier, shadow price | lectures 2, 3 and 7 | class |
 | Trade-off curves (constraint and weighting methods) | lecture 18 | class |
-| **Splitting one large problem into one DP per area with a price (Lagrangian decomposition)** | not in the slides | **advanced**: the best candidate for the bonus points |
+| **One DP per area, linked by a price (Lagrangian decomposition)** | not in the slides | **advanced**: the best candidate for the bonus points |
 
-Why not one DP for all areas? With 71 areas the state would be 71 heights: the curse of dimensionality.
+**The advanced method in plain words.** One DP for all the areas would need the 71 heights at once as its state: impossible (curse of dimensionality). Instead, we ask each area separately: "if one euro of dike costs you 1.50 €, what do you build?" We change this price until the sum of the answers fits the budget. Everybody faces the same price, so the last euro is as useful everywhere.
+
+**Not used**: stochastic DP and direct policy search. They answer another question: how to adapt while the future unfolds.
 
 ## 4. Limits of the methods
 
 - Plans move in steps, so the budget is never spent exactly, and the decomposition can miss a slightly better combination.
 - The risk-averse plan comes from an iterative method (solve, find the worst futures, solve again): good, but not proven optimal.
-- The Rhodium example that the project started from uses an evolutionary algorithm (NSGA-II). We keep its equations and replace the solver by DP. `tests/test_dikes.py` checks that both give the same cost for the same plan.
+
+## 5. Where it is in the code
+
+| Step | Code |
+|---|---|
+| Original model and solver | notebook, part a; `original/eijgenraam_reference.py` |
+| Simple DP, written line by line | notebook, part a |
+| Equations, fast DP for all the areas | `dikes.py`, sections 1 to 3 |
+| CVaR planner | `dikes.py`, section 4 |
+| Shared budget, weights, loans | `dikes.py`, section 5 |
+| Same results in all versions | notebook, part a; `tests/test_dikes.py` |

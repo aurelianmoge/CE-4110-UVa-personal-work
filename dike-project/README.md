@@ -8,12 +8,13 @@ least 500 exposed homes. The 21 rings of Eijgenraam et al. (2014), mostly on riv
 
 | File | What it is |
 |---|---|
-| `dike_fairness.ipynb` | **the project**, from the data to the results, one part per step |
+| `dike_fairness.ipynb` | **the project**: the original model first, then one addition per part |
 | `METHODS.md` | the equations, the solution methods, and which ones come from the class |
 | `RESULTS.md`, `RESULTS.pdf` | what each figure shows, and what to be careful about (same content) |
-| `dikes.py` | the model: one dike (dynamic programming), then several dikes sharing a budget |
+| `dikes.py` | the model, in five steps: equations, one area, best plan (dynamic programming), risk aversion, several areas and one budget |
+| `parallel.py` | only saves time: solves several areas at once and remembers the results |
 | `plots.py` | the figures, one function per figure |
-| `figures/` | the 24 figures, written by the notebook: the letter is the part, the header says if it is data, an assumption, a choice, a result or a check |
+| `figures/` | the 26 figures, written by the notebook: the letter is the part, the header says if it is data, an assumption, a choice, a result or a check |
 | `tests/test_dikes.py` | checks: same costs as the original model, optimality condition of the paper, no cheaper plan nearby, budget, minimum and payment limit respected |
 | `data/areas.csv` | one row per area, everything the model needs |
 | `data/neighbourhoods.csv.gz` | every neighbourhood of the Netherlands and mainland France: income and exposure to floods (part f) |
@@ -23,7 +24,7 @@ least 500 exposed homes. The 21 rings of Eijgenraam et al. (2014), mostly on riv
 | `original/` | the Rhodium example the project started from, with my notes, and `eijgenraam_reference.py`, the part of it that can be imported |
 
 To run it, open `dike_fairness.ipynb` with the project's `venv` as kernel. The results are already saved in it. It takes about two hours
-the first time, and a few minutes afterwards because finished calculations are kept in `.solved.pkl`. To run the tests (15 seconds):
+the first time, and less than a minute afterwards because finished calculations are kept in `.solved.pkl`. To run the tests (15 seconds):
 
 ```bash
 cd dike-project
