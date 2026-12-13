@@ -1,0 +1,52 @@
+place,lon,lat,level_ign_m
+Dunkerque,2.37,51.05,4.75
+Calais,1.85,50.97,5.1
+Boulogne,1.57,50.73,5.75
+Berck,1.55,50.40,6.5
+Baie de Somme,1.55,50.22,6.75
+Dieppe,1.08,49.93,6.25
+Fecamp,0.37,49.77,5.75
+Le Havre,0.10,49.48,4.75
+Ouistreham,-0.25,49.28,4.75
+Grandcamp,-1.04,49.39,4.5
+Barfleur,-1.26,49.67,4.25
+Cherbourg,-1.62,49.65,4.25
+Goury,-1.95,49.72,5.25
+Carteret,-1.80,49.37,6.75
+Granville,-1.61,48.83,7.75
+Mont-Saint-Michel,-1.51,48.65,8.2
+Saint-Malo,-2.02,48.65,7.75
+Saint-Brieuc,-2.72,48.53,7.25
+Paimpol,-3.03,48.79,6.4
+Perros-Guirec,-3.44,48.81,5.75
+Roscoff,-3.97,48.72,5.25
+Le Conquet,-4.78,48.36,4.6
+Brest,-4.50,48.38,4.75
+Penmarch,-4.37,47.80,3.4
+Concarneau,-3.91,47.87,3.4
+Lorient,-3.36,47.72,3.6
+Le Crouesty,-2.90,47.54,3.75
+Saint-Nazaire,-2.20,47.27,4.25
+Noirmoutier,-2.24,47.00,4.1
+Les Sables-d'Olonne,-1.79,46.50,3.75
+La Rochelle,-1.22,46.16,4.1
+Ile d'Aix,-1.17,46.01,4.1
+Oleron ouest,-1.38,45.93,3.4
+Port-Bloc,-1.06,45.57,3.75
+Hourtin,-1.17,45.20,3.6
+Cap Ferret,-1.25,44.63,3.25
+Mimizan,-1.30,44.21,3.25
+Bayonne,-1.52,43.53,3.1
+Socoa,-1.68,43.40,2.9
+Port-Vendres,3.11,42.52,0.92
+Narbonne-Plage,3.18,43.15,0.97
+Sete,3.70,43.40,1.02
+Le Grau-du-Roi,4.13,43.53,0.97
+Saintes-Maries,4.43,43.45,0.92
+Fos,4.90,43.40,0.87
+Marseille,5.35,43.28,1.05
+La Ciotat,5.60,43.17,0.92
+Toulon,5.92,43.12,0.82
+Saint-Tropez,6.64,43.27,0.78
+Cannes,7.00,43.55,0.78
+Nice,7.28,43.69,0.72
