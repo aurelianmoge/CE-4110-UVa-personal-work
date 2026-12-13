@@ -1,5 +1,6 @@
 """The figures of the project, one function per figure. They only draw: every number is computed in the notebook.
-Each figure is saved in figures/ with its number."""
+Each figure is saved in figures/ with the letter of its part. Its header says what it shows (data, assumption, choice, result or
+check) and the question it answers. To remove the headers (for a report with captions): HEADERS_ON = False."""
 import math
 import os
 import numpy as np
@@ -12,13 +13,54 @@ BLUE, ORANGE, GREEN, GREY, LIGHT = "#257de0", "#f47230", "#00b894", "#666666", "
 COLOR = {"NL": BLUE, "FR": ORANGE}
 MARKER = {"NL": "o", "FR": "s"}
 COUNTRY = {"NL": "Netherlands", "FR": "France"}
-NAME = {"NL": "Netherlands (21 areas)", "FR": "French coast (71 areas)"}
+NAME = {"NL": "Dutch coast (31 areas)", "FR": "French coast (71 areas)"}
 
 plt.rcParams.update({"font.size": 12, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,
                      "grid.color": "#e6e6e6", "axes.axisbelow": True, "legend.frameon": False})
 
+# the three key numbers of parts e and g
+NUMBERS = {"minimum": "Cost of a 1/1000 minimum\n(% of total cost)",
+           "income": "Largest effect of income weights\non the investment of an area (%)",
+           "own": "Flood losses if no home pays more\nthan 200 € a year (x1 = best plans)"}
+
+HEADERS_ON = True
+KIND = {"DATA": GREY, "ASSUMPTION": "#8e44ad", "CHOICE": "#00866b", "RESULT": "#222222", "CHECK": "#b7791f"}
+HEADERS = {
+  "a1_areas": ("DATA", "Which places do we compare?"),
+  "a2_inputs": ("ASSUMPTION", "What differs between the two coasts?"),
+  "a3_value_of_a_flood": ("CHOICE", "What do we count as a loss?"),
+  "a4_official_optimum": ("CHECK", "Does our model agree with the official Dutch study?"),
+  "b1_one_dike": ("RESULT", "One dike: when to raise it, and does uncertainty matter?"),
+  "c1_futures": ("ASSUMPTION", "How fast could the sea rise?"),
+  "d1_fairness_rules": ("CHOICE", "Which areas does each fairness rule favour?"),
+  "d2_why_protected": ("RESULT", "What explains the protection of an area?"),
+  "d3_poorer_and_richer": ("RESULT", "Are poorer residents less protected?"),
+  "d4_who_is_protected": ("RESULT", "What does each rule change, area by area?"),
+  "d5_rules_and_budget": ("RESULT", "What does each rule cost, with the same budget?"),
+  "d6_house_prices": ("CHOICE", "What if losses followed house prices?"),
+  "d7_efficiency_and_fairness": ("RESULT", "How much does it cost to protect the worst-off better?"),
+  "d8_safer_than_today": ("RESULT", "Do the cheapest plans leave some areas less safe than today?"),
+  "d9_two_communities": ("RESULT", "One objective per community: what one gains, what the other loses"),
+  "d10_second_homes": ("CHOICE", "Should second homes count?"),
+  "d11_equity_weights": ("RESULT", "Do income weights move money towards poorer areas?"),
+  "e1_who_can_pay": ("RESULT", "What if every area pays for its own dike?"),
+  "e2_real_systems": ("RESULT", "Would the French and the Dutch payment rules work on both coasts?"),
+  "f1_exposure_map": ("DATA", "Who would be flooded without dikes?"),
+  "f2_income_and_exposure": ("RESULT", "Are poorer neighbourhoods more exposed?"),
+  "g1_same_conditions": ("RESULT", "Why do the two countries differ?"),
+  "g2_assumptions": ("CHECK", "Do the results hold if one assumption changes?"),
+  "g3_random_errors": ("CHECK", "Do the results hold if the inputs are wrong in every area?")}
+
 def save(fig, name):
   os.makedirs(os.path.join(HERE, "figures"), exist_ok=True)
+  if HEADERS_ON:
+    kind, question = HEADERS[name]
+    box = fig.get_tightbbox(fig.canvas.get_renderer())             # inches
+    x, y = box.x0/fig.get_figwidth(), (box.y1 + 0.22)/fig.get_figheight()
+    tag = fig.text(x, y, " " + kind + " ", color="white", fontsize=11, fontweight="bold", va="bottom",
+                   bbox=dict(facecolor=KIND[kind], edgecolor="none", pad=3))
+    end = tag.get_window_extent(fig.canvas.get_renderer()).x1/fig.bbox.width
+    fig.text(end + 0.14/fig.get_figwidth(), y, question, fontsize=14, fontweight="bold", va="bottom")
   fig.savefig(os.path.join(HERE, "figures", name + ".png"), dpi=200, bbox_inches="tight")
   plt.show()
 
@@ -44,21 +86,21 @@ def drawCoast(ax):
     ax.plot(line["lon"], line["lat"], color=GREY, linewidth=0.6)
 
 def areasMap(places):
-  """Figure 1: where the areas are, and the income of the people who live there."""
+  """Figure a1: where the areas are, and the income of the people who live there."""
   colors = LinearSegmentedColormap.from_list("income", [ORANGE, "#e3e3e3", BLUE])       # orange: poorer, blue: richer
   scale = Normalize(0.8, 1.2)
   fig, axes = plt.subplots(1, 2, figsize=[12, 6.4])
 
   drawPlaces(axes[0], places[places["country"] == "NL"], size=1.5)
   rings = pd.read_csv(os.path.join(HERE, "data", "dutch_rings.csv"))
-  for (name, part), line in rings.groupby(["name", "part"]):
-    axes[0].fill(line["lon"], line["lat"], facecolor=colors(scale(AREAS.loc[name, "income_ratio"])),
-                 edgecolor=GREY, linewidth=0.6)
-  axes[0].set_title(NAME["NL"])
+  income = AREAS[AREAS["group"] == "NL"].groupby("ring")["income_ratio"].first()
+  for (ring, part), line in rings[rings["ring"].isin(income.index)].groupby(["ring", "part"]):
+    axes[0].fill(line["lon"], line["lat"], facecolor=colors(scale(income[ring])), edgecolor=GREY, linewidth=0.6)
+  axes[0].set_title(NAME["NL"] + "\nin 21 dike rings")
 
   drawPlaces(axes[1], places[places["country"] == "FR"], size=0.4)
   drawCoast(axes[1])
-  a = AREAS[AREAS["country"] == "FR"].sort_values("homes", ascending=False)            # small circles on top
+  a = AREAS[AREAS["group"] == "FR"].sort_values("homes", ascending=False)            # small circles on top
   dots = axes[1].scatter(a["lon"], a["lat"], s=15 + a["homes"]/60, c=a["income_ratio"], cmap=colors, norm=scale,
                          edgecolor="white", linewidth=0.8, zorder=3)
   for name, shift, side in (("Dunkerque", (34, 8), "left"), ("Calais", (-24, 6), "right"),
@@ -68,10 +110,10 @@ def areasMap(places):
   axes[1].set_title(NAME["FR"] + "\ncircle = number of exposed homes")
   fig.colorbar(dots, ax=axes, orientation="horizontal", shrink=0.5, pad=0.03,
                label="Income of residents / national mean")
-  save(fig, "01_areas")
+  save(fig, "a1_areas")
 
 def exposureMap(places):
-  """Figure 10: every neighbourhood that would be flooded without dikes, at the same scale in both countries."""
+  """Figure f1: every neighbourhood that would be flooded without dikes, at the same scale in both countries."""
   fig, axes = plt.subplots(1, 2, figsize=[12, 8], gridspec_kw={"width_ratios": [1, 2.6], "wspace": 0.02})
   for ax, c in zip(axes, COUNTRY):
     x = places[places["country"] == c]
@@ -89,13 +131,107 @@ def exposureMap(places):
   axes[0].set_ylim(middle - height/2, middle + height/2)
   fig.legend(*axes[1].get_legend_handles_labels(), loc="lower center", ncol=2, markerscale=5,
              title="Exposed if there were no dikes")
-  save(fig, "10_exposure_map")
+  save(fig, "f1_exposure_map")
+
+
+######################## Inputs ########################
+
+def strip(ax, values, label, ticks, names=None):
+  """One dot per area, one line per country, on a logarithmic axis. The black line is the median."""
+  for y, c in enumerate(("NL", "FR")):
+    v = values[AREAS.loc[values.index, "group"] == c]
+    shift = np.random.default_rng(0).uniform(-0.22, 0.22, len(v))
+    ax.scatter(v, y + shift, color=COLOR[c], marker=MARKER[c], s=30, alpha=0.6, edgecolor="white", linewidth=0.5)
+    ax.plot([v.median()]*2, [y - 0.34, y + 0.34], color="black", linewidth=2.5)
+  logAxis(ax.xaxis, ticks, names)
+  ax.set_yticks([0, 1])
+  ax.set_yticklabels(["Dutch coast", "French coast"])
+  ax.set_ylim(1.5, -0.5)
+  ax.set_xlabel(label)
+
+def inputs(a):
+  """Figure a2: the inputs that differ between the two coasts. a: rows of areas.csv. Black line: median."""
+  fig, axes = plt.subplots(2, 2, figsize=[13, 5.6], sharey=True)
+  strip(axes[0, 0], 1/a["P0"], "Flood probability today", [100, 1000, 10000], ["1/100", "1/1,000", "1/10,000"])
+  strip(axes[0, 1], math.log(10)/a["alpha"], "Raise that divides the flood probability by 10 (cm)", [30, 50, 100, 200])
+  strip(axes[1, 0], 1e6/a["homes_per_euro"]/1000, "Cost of dividing the probability by 10 (thousand € per flooded home)",
+        [1, 3, 10, 30, 100, 300])
+  strip(axes[1, 1], 1000*a["V0"]/a["flooded"], "Loss in a flood (thousand € per flooded resident)", [50, 100, 200, 500, 1000])
+  fig.tight_layout()
+  save(fig, "a2_inputs")
+
+def valueOfAFlood(parts):
+  """Figure a3. Left: loss per flooded resident. parts: {component: {country: thousand €}}. Middle and right: how the damage
+  of a home and the number of deaths grow with the depth of the water (official Dutch method, used in both countries)."""
+  fig, axes = plt.subplots(1, 3, figsize=[15, 4.8], gridspec_kw={"width_ratios": [1.15, 1, 1]})
+  left = {"NL": 0, "FR": 0}
+  for (part, values), color in zip(parts.items(), ("#1c5cab", "#86b6ef", "#f7b48f", ORANGE)):
+    for y, c in enumerate(("NL", "FR")):
+      axes[0].barh(y, values[c], left=left[c], height=0.55, color=color, edgecolor="white", linewidth=2, label=part if y == 0 else None)
+      axes[0].text(left[c] + values[c]/2, y, "%.0f" % values[c], ha="center", va="center", fontsize=11,
+                   color="white" if color == "#1c5cab" else "black")
+      left[c] += values[c]
+  axes[0].set_yticks([0, 1])
+  axes[0].set_yticklabels(["Dutch\ncoast", "French\ncoast"])
+  axes[0].set_ylim(1.6, -0.5)
+  axes[0].set_xlabel("Thousand € per flooded resident")
+
+  curves = pd.read_csv(os.path.join(HERE, "data", "depth_curves.csv"))
+  x = np.linspace(0, 5, 200)
+  damage = lambda floor, curve: np.interp(x, curves["depth"], curve(floor))
+  axes[1].plot(x, damage(100, lambda m2: curves["building"]*m2 + 70*curves["contents"]), color="#1c5cab", linewidth=2.5,
+               label="Dutch official method (used)")
+  axes[1].plot(x, damage(100, lambda m2: curves["french_house"]*m2/1000), color=GREY, linewidth=2, linestyle="--",
+               label="French official method (tested)")
+  axes[1].set_xlabel("Depth of the water (m)")
+  axes[1].set_ylabel("Damage of a 100 m² house (thousand €)")
+  axes[1].set_ylim(0, 215)
+  axes[1].legend(loc="upper left", fontsize=10)
+  depth = np.maximum(x, 0.01)
+  death = [0.5*(1 + math.erf((math.log(h) - 7.60)/2.75/math.sqrt(2))) for h in depth]
+  axes[2].plot(x, 100*np.array(death), color=ORANGE, linewidth=2.5)
+  axes[2].set_xlabel("Depth of the water (m)")
+  axes[2].set_ylabel("Deaths (% of the residents still there)")
+  fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=4, fontsize=11)
+  fig.tight_layout(rect=(0, 0.07, 1, 1))
+  save(fig, "a3_value_of_a_flood")
+
+def officialOptimum(ours, official):
+  """Figure a4: best protection of each Dutch area, our model against the official study."""
+  fig, ax = plt.subplots(figsize=[6.5, 5.6])
+  ax.scatter(official, ours, color=BLUE, s=50, alpha=0.8)
+  ticks = [300, 1000, 3000, 10000]
+  ax.plot([180, 20000], [180, 20000], color=GREY, linewidth=1.5)
+  ax.text(230, 205, "same result", color=GREY, rotation=41, fontsize=10)
+  for axis, label in ((ax.xaxis, "Official study"), (ax.yaxis, "Our model")):
+    logAxis(axis, ticks, ["1/{:,}".format(x) for x in ticks])
+    axis.set_label_text(label + ": best flood probability")
+  ax.set_xlim(180, 20000)
+  ax.set_ylim(180, 20000)
+  save(fig, "a4_official_optimum")
+
+def futures(rise):
+  """Figure c1: the 500 futures of the sea level. rise: cm per year in each future."""
+  fig, axes = plt.subplots(1, 2, figsize=[13, 4.6], gridspec_kw={"width_ratios": [1.5, 1]})
+  years = np.arange(2025, 2126)
+  axes[0].plot(years, np.outer(years - 2025, rise[:150]), color=BLUE, linewidth=0.5, alpha=0.25)
+  axes[0].plot(years, (years - 2025)*0.67, color="black", linewidth=2.5, label="central future: 0.67 cm per year")
+  axes[0].plot([], [], color=BLUE, linewidth=1, label="other possible futures (150 of the 500)")
+  axes[0].set_xlabel("Year")
+  axes[0].set_ylabel("Rise of the sea since today (cm)")
+  axes[0].legend(loc="upper left")
+  axes[1].hist(75*rise, bins=20, color=BLUE, edgecolor="white")
+  axes[1].axvline(75*0.67, color="black", linewidth=2.5)
+  axes[1].set_xlabel("Rise between today and 2100 (cm)")
+  axes[1].set_ylabel("Number of futures")
+  fig.tight_layout()
+  save(fig, "c1_futures")
 
 
 ######################## One dike ########################
 
 def oneDike(area, plan, costs):
-  """Figure 2. Left: flood probability with and without the plan, in the central future.
+  """Figure b1. Left: flood probability with and without the plan, in the central future.
   Right: distribution of the cost of three planners. costs: {planner: cost in each future}."""
   fig, axes = plt.subplots(1, 2, figsize=[13, 4.5])
   years = np.arange(150)
@@ -117,56 +253,146 @@ def oneDike(area, plan, costs):
   axes[1].set_title("500 possible futures")
   axes[1].legend(loc="lower right")
   fig.tight_layout()
-  save(fig, "02_one_dike")
+  save(fig, "b1_one_dike")
 
 
 ######################## Sharing a budget ########################
 
-def whoIsProtected(rules, largest=21):
-  """Figure 4: protection of each area under each rule. rules: {country: {rule: table of shareBudget}}."""
-  fig, axes = plt.subplots(1, 2, figsize=[14, 7.5], gridspec_kw={"width_ratios": [1.25, 1]})
+def fairnessRules(weights):
+  """Figure d1: weight that each rule gives to the losses of an area (1: no change).
+  weights: {rule: (characteristic of the areas, label, weights)}."""
+  fig, axes = plt.subplots(1, 2, figsize=[13, 4.8], sharey=True)
+  for ax, (rule, (x, label, w)) in zip(axes, weights.items()):
+    for c in ("NL", "FR"):
+      mine = AREAS.loc[x.index, "group"] == c
+      ax.scatter(x[mine], w[mine], color=COLOR[c], marker=MARKER[c], s=45, alpha=0.75, label=NAME[c])
+    ax.axhline(1, color=GREY, linewidth=1.5)
+    ax.set_title(rule)
+    ax.set_xlabel(label)
+  logAxis(axes[1].xaxis, [50, 100, 200, 500, 1000, 2000])
+  logAxis(axes[0].yaxis, [0.2, 0.5, 1, 2], ["x0.2", "x0.5", "x1", "x2"])
+  axes[0].set_ylabel("Weight of the losses of the area")
+  axes[1].legend(loc="upper right")
+  fig.tight_layout()
+  save(fig, "d1_fairness_rules")
+
+def poorerAndRicher(risk):
+  """Figure d3: how often an average resident is flooded. risk: columns country, areas, poorer, richer (years)."""
+  fig, axes = plt.subplots(1, 2, figsize=[13, 4], sharex=True, sharey=True)
+  for ax, (c, x) in zip(axes, risk.groupby("country", sort=False)):
+    for y, (k, row) in enumerate(x.iterrows()):
+      if np.isnan(row["richer"]):
+        ax.annotate("richer half: only one area,\nZuid-Holland-Kust", (row["poorer"], y), xytext=(12, 0), textcoords="offset points",
+                    va="center", fontsize=9)
+        row = row.drop("richer")
+      else:
+        ax.plot([row["poorer"], row["richer"]], [y, y], color="#bbbbbb", linewidth=3, zorder=1)
+      for half, marker, color in (("poorer", "o", COLOR[c]), ("richer", "D", "white")):
+        if half not in row: continue
+        ax.scatter(row[half], y, marker=marker, s=130, facecolor=color, edgecolor=COLOR[c], linewidth=2, zorder=3,
+                   label=half + " half of the residents" if y == 0 else None)
+        ax.annotate("{:,.0f}".format(row[half]), (row[half], y), xytext=(0, 12), textcoords="offset points", ha="center", fontsize=11)
+    ax.set_title(NAME[c])
+    ax.set_xlabel("An average resident is flooded once every ... years")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2)
+  logAxis(axes[0].xaxis, [300, 1000, 3000, 10000, 30000])
+  axes[0].set_xlim(200, 60000)
+  axes[0].set_yticks(range(len(x)))
+  axes[0].set_yticklabels(x["areas"])
+  axes[0].set_ylim(len(x) - 0.6, -0.6)
+  fig.tight_layout()
+  save(fig, "d3_poorer_and_richer")
+
+def rulesAndBudget(results):
+  """Figure d5: losses and residents flooded under each rule, compared with the cheapest plans with the same budget.
+  results: columns country, budget (%), rule, losses, flooded (%; nan: the budget is too small)."""
+  fig, axes = plt.subplots(2, 2, figsize=[13, 6.6], sharey="row", sharex=True)
+  colors = {"Income weights": BLUE, "Every home the same": ORANGE, "Minimum 1/1000": GREEN}
+  for row, (column, label) in zip(axes, (("losses", "Flood losses (%)"), ("flooded", "Residents flooded (%)"))):
+    for ax, (c, x) in zip(row, results.groupby("country", sort=False)):
+      for k, (rule, color) in enumerate(colors.items()):
+        y = x[x["rule"] == rule].sort_values("budget", ascending=False)
+        place = np.arange(len(y)) + 0.26*(k - 1)
+        bars = ax.bar(place, y[column].fillna(0), 0.23, color=color, label=rule)
+        ax.bar_label(bars, ["" if np.isnan(v) else "%+.0f" % v for v in y[column]], fontsize=10, padding=2)
+        for p, v in zip(place, y[column]):
+          if np.isnan(v): ax.text(p, 0, " budget too small", color=color, rotation=90, ha="center", va="bottom", fontsize=9)
+      ax.axhline(0, color=GREY, linewidth=1)
+      ax.set_xticks(range(3))
+      ax.set_xticklabels(["budget 100%", "75%", "50%"])
+      ax.margins(y=0.18)
+    row[0].set_ylabel(label + ",\ncompared with the cheapest plans")
+  for ax, c in zip(axes[0], ("NL", "FR")): ax.set_title(NAME[c])
+  fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="lower center", ncol=3)
+  fig.tight_layout(rect=(0, 0.05, 1, 1))
+  save(fig, "d5_rules_and_budget")
+
+def saferThanToday(x):
+  """Figure d8: flood probability today and with the cheapest plans. x: columns country, today, plan (one flood every ... years)."""
+  fig, axes = plt.subplots(1, 2, figsize=[13, 5.2], sharey=True)
+  for ax, (c, y) in zip(axes, x.groupby("country", sort=False)):
+    y = y.sort_values("plan")
+    place = 100*(np.arange(len(y)) + 0.5)/len(y)
+    worse = (y["plan"] < y["today"]).values
+    ax.vlines(place, y["today"], y["plan"], color="#cccccc", linewidth=1.5, zorder=1)
+    ax.scatter(place, y["today"], color="black", marker="_", s=70, linewidth=2, zorder=3, label="today")
+    ax.scatter(place[~worse], y["plan"][~worse], color=GREEN, s=45, zorder=3, label="next 100 years, safer")
+    ax.scatter(place[worse], y["plan"][worse], color="#d63031", marker="v", s=55, zorder=3, label="next 100 years, less safe")
+    ax.set_title("%s: %d less safe" % (NAME[c], worse.sum()))
+    ax.set_xlabel("Areas, from the least to the most protected (%)")
+    logAxis(ax.yaxis, [100, 1000, 10000, 100000])
+  axes[0].set_ylim(40, 200000)
+  axes[0].set_ylabel("One flood every ... years")
+  axes[0].legend(loc="upper left")
+  fig.tight_layout()
+  save(fig, "d8_safer_than_today")
+
+def whoIsProtected(rules, shown=21):
+  """Figure d4: protection of each area under each rule, for areas spread from the least to the most protected.
+  rules: {country: {rule: table of shareBudget}}."""
+  fig, axes = plt.subplots(1, 2, figsize=[14, 7.5])
   style = ((GREY, "o"), (BLUE, "D"), (ORANGE, "s"), (GREEN, "^"))
   for ax, c in zip(axes, rules):
-    cheapest = rules[c]["Cheapest overall"]["return_period"]
-    shown = AREAS.loc[cheapest.index, "homes"].nlargest(largest).index
-    order = cheapest[shown].sort_values().index
+    cheapest = rules[c]["Cheapest overall"]["return_period"].sort_values()
+    order = cheapest.index[np.linspace(0, len(cheapest) - 1, shown).round().astype(int)]
     for (rule, table), (color, marker) in zip(rules[c].items(), style):
       if table is None: continue                                   # the budget cannot pay for this minimum
       ax.scatter(table.loc[order, "return_period"], range(len(order)), color=color, marker=marker, s=70, alpha=0.85,
                  label=rule, zorder=3)
-    logAxis(ax.xaxis, [100, 1000, 10000, 100000][:4 if c == "NL" else 3])
+    logAxis(ax.xaxis, [10, 100, 1000, 10000, 100000])
+    ax.set_xlim(8, 300000)                                         # same scale in both countries
     ax.set_yticks(range(len(order)))
     ax.set_yticklabels([name[:28] for name in order])
     ax.set_xlabel("One flood every ... years")
-    ax.set_title(NAME[c] if len(cheapest) == len(order) else NAME[c] + ": the %d largest" % largest)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.1), ncol=2, fontsize=11)
-  fig.tight_layout()
-  save(fig, "04_who_is_protected")
+    ax.set_title(NAME[c] + ": %d areas,\nfrom the least to the most protected" % shown)
+  fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=4, fontsize=11)
+  fig.tight_layout(rect=(0, 0.04, 1, 1))
+  save(fig, "d4_who_is_protected")
 
 def whyProtected(panels, correlations):
-  """Figure 3: protection against three characteristics of the areas.
+  """Figure d2: protection against three characteristics of the areas.
   panels: {country: (protection, {label: characteristic})}. correlations: {(country, label): (rho, p-value)}."""
-  fig, axes = plt.subplots(2, 3, figsize=[14, 8.5], sharey="row")
+  fig, axes = plt.subplots(2, 3, figsize=[14, 8.5], sharey=True, sharex="col")
   for row, (c, (protection, characteristics)) in zip(axes, panels.items()):
     for ax, (label, x) in zip(row, characteristics.items()):
       rho, p = correlations[(c, label)]
       ax.scatter(x, protection, color=COLOR[c], s=45, alpha=0.8)
       ax.set_yscale("log")
-      ax.set_xlabel(label)
-      ax.set_title("rank correlation = %.2f (p %s)" % (rho, "< 0.001" if p < 0.001 else "= %.2f" % p), fontsize=12)
+      if c == "FR": ax.set_xlabel(label)
+      ax.set_title("rank correlation = %.2f (p %s)" % (rho, "< 0.001" if p < 0.001 else "= %.3f" % p if p < 0.01 else "= %.2f" % p), fontsize=12)
     row[0].set_xscale("log")
     row[0].set_ylabel(NAME[c] + "\none flood every ... years")
   fig.tight_layout()
-  save(fig, "03_why_protected")
+  save(fig, "d2_why_protected")
 
 def housePrices(change, correlations):
-  """Figure 5. Left: how protection changes when losses follow house prices.
+  """Figure d6. Left: how protection changes when losses follow house prices.
   change: columns country, price (house price / mean), protection (with prices / without).
   Right: rank correlation of protection with income. correlations: {case: {country: value}}."""
   fig, axes = plt.subplots(1, 2, figsize=[13, 5], gridspec_kw={"width_ratios": [1.3, 1]})
   for c, x in change.groupby("country", sort=False):
     axes[0].scatter(x["price"], x["protection"], color=COLOR[c], marker=MARKER[c], s=50, alpha=0.8, label=NAME[c])
-  for name, shift, side in (("Île de Ré", (-9, 4), "right"), ("Calais", (-9, -5), "right")):
+  for name, shift, side in (("Île de Ré", (-9, 4), "right"), ("Calais", (9, -5), "left")):
     axes[0].annotate(name, change.loc[name, ["price", "protection"]], xytext=shift, textcoords="offset points", ha=side)
   axes[0].axhline(1, color=GREY, linewidth=1)
   axes[0].axvline(1, color=GREY, linewidth=1)
@@ -183,28 +409,64 @@ def housePrices(change, correlations):
   axes[1].set_yticks(range(len(correlations)))
   axes[1].set_yticklabels(correlations)
   axes[1].set_ylim(len(correlations) - 0.5, -0.5)
-  axes[1].set_xlim(-0.7, 0.3)
-  axes[1].set_xlabel("Rank correlation of protection with income\n(negative: poorer areas are better protected)")
+  axes[1].set_xlim(-0.7, 0.5)
+  axes[1].set_xlabel("Rank correlation of protection with income\n(negative: poorer areas are better protected,\npositive: richer areas are)")
   fig.tight_layout()
-  save(fig, "05_house_prices")
+  save(fig, "d6_house_prices")
 
-def priceOfMinimum(price):
-  """Figure 6: cost and effect of a minimum protection for everyone. price: columns country, minimum, cost, flooded."""
-  fig, axes = plt.subplots(1, 2, figsize=[13, 4.8])
-  for ax, column, label in zip(axes, ("cost", "flooded"),
-                               ("Extra total cost (%)", "Change in residents flooded in 100 years (%)")):
-    for c, x in price.groupby("country", sort=False):
-      ax.plot(x["minimum"], x[column], color=COLOR[c], marker=MARKER[c], linewidth=2, label=NAME[c])
-    ticks = [100, 300, 1000, 3000, 10000, 30000]
-    logAxis(ax.xaxis, ticks, ["1/{:,}".format(x) for x in ticks])
-    ax.set_xlabel("Minimum protection for everyone (yearly flood probability)")
-    ax.set_ylabel(label)
-  axes[0].legend(loc="upper left")
+def efficiencyAndFairness(front, rules):
+  """Figure d7: what it costs to protect the least protected area better.
+  front: columns country, minimum, cost (% more than the cheapest plans), worst (protection of the least protected area),
+         person (EUR per resident flooding avoided). rules: columns country, rule, cost, worst."""
+  fig, axes = plt.subplots(1, 2, figsize=[14, 5.5])
+  markers = {"Cheapest overall": "o", "Income weights": "D", "Every home the same": "s", "Nobody worse than today": "*"}
+  for c, x in front.groupby("country", sort=False):
+    start = rules[(rules["country"] == c) & (rules["rule"] == "Cheapest overall")]
+    axes[0].plot([*start["cost"], *x["cost"]], [*start["worst"], *x["worst"]], color=COLOR[c], linewidth=2, label=NAME[c])
+    axes[1].plot(x["minimum"], x["person"]/1000, color=COLOR[c], linewidth=2, marker=MARKER[c], label=NAME[c])
+    for rule, y in rules[rules["country"] == c].set_index("rule").iterrows():
+      axes[0].scatter(y["cost"], y["worst"], color=COLOR[c], marker=markers[rule], s=220 if markers[rule] == "*" else 70,
+                      edgecolor="white", zorder=3)
+  handles = axes[0].get_legend_handles_labels()[0]
+  handles += [plt.Line2D([], [], color=GREY, marker=m, linestyle="", markersize=13 if m == "*" else 8, label=rule)
+              for rule, m in markers.items()]
+  axes[0].legend(handles=handles, loc="lower right", fontsize=10)
+  logAxis(axes[0].yaxis, [30, 100, 300, 1000, 3000, 10000, 30000])
+  axes[0].set_xlabel("Extra total cost (%), compared with the cheapest plans")
+  axes[0].set_ylabel("Least protected area:\none flood every ... years")
+  axes[0].set_title("Lines: a minimum for everyone, stricter and stricter", fontsize=12)
+  ticks = [30, 100, 300, 1000, 3000, 10000, 30000]
+  logAxis(axes[1].xaxis, ticks, ["1/%d" % x if x < 10000 else "1/%dk" % (x/1000) for x in ticks])
+  logAxis(axes[1].yaxis, [25, 50, 100, 200, 300])
+  axes[1].set_title("What each flooding avoided costs", fontsize=12)
+  axes[1].set_xlabel("Minimum protection for everyone (yearly flood probability)")
+  axes[1].set_ylabel("Cost of the minimum\n(thousand € per resident flooding avoided)")
   fig.tight_layout()
-  save(fig, "06_price_of_a_minimum")
+  save(fig, "d7_efficiency_and_fairness")
+
+def communities(front):
+  """Figure d9: one objective per community. Residents flooded in the poorer and in the richer half of the residents, with the
+  same budget, when the losses of the poorer half count more and more. front: columns country, weight, poorer, richer, losses."""
+  fig, axes = plt.subplots(1, 2, figsize=[13, 5.2])
+  for ax, (c, x) in zip(axes, front.groupby("country", sort=False)):
+    ax.plot(x["richer"], x["poorer"], color=COLOR[c], marker=MARKER[c], linewidth=2)
+    for k, y in x.iterrows():
+      if y["weight"] in (1/16, 1/4, 1, 4, 16):
+        label = {1/16: "1/16", 1/4: "1/4"}.get(y["weight"], "%g" % y["weight"])
+        ax.annotate("x" + label, (y["richer"], y["poorer"]), xytext=(7, 5), textcoords="offset points", fontsize=11)
+    y = x[x["weight"] == 1].iloc[0]
+    ax.scatter(y["richer"], y["poorer"], color="black", s=110, zorder=4, label="cheapest overall")
+    ax.set_title(NAME[c])
+    ax.set_xlabel("Residents flooded in 100 years, richer half")
+    ax.margins(0.12)
+    for axis in (ax.xaxis, ax.yaxis): axis.set_major_formatter("{x:,.0f}")
+  axes[0].set_ylabel("Residents flooded in 100 years,\npoorer half")
+  axes[0].legend(title="x2, x4...: weight given to\nthe losses of the poorer half")
+  fig.tight_layout()
+  save(fig, "d9_two_communities")
 
 def secondHomes(every_home, only_residents, largest=25):
-  """Figure 7: protection of the French areas if second homes count or not."""
+  """Figure d10: protection of the French areas if second homes count or not."""
   a = AREAS.loc[every_home.index].nlargest(largest, "homes").sort_values("second_home_share")
   y = range(len(a))
   fig, ax = plt.subplots(figsize=[9, 7.5])
@@ -217,46 +479,95 @@ def secondHomes(every_home, only_residents, largest=25):
   ax.set_xlabel("One flood every ... years")
   ax.set_title("The %d largest French areas (share of second homes)" % largest)
   ax.legend(loc="upper center", bbox_to_anchor=(0.4, -0.1), ncol=2)
-  save(fig, "07_second_homes")
+  save(fig, "d10_second_homes")
 
 
 ######################## Who pays ########################
 
-def whoPays(who):
-  """Figure 8: flood losses with a shared fund or with each area for itself.
-  who: columns country, contribution, case, losses (1 = best plans)."""
-  fig, axes = plt.subplots(1, 2, figsize=[13, 4.8], sharey=True)
-  for ax, c in zip(axes, COUNTRY):
-    for (case, x), color, marker in zip(who[who["country"] == c].groupby("case", sort=False), (BLUE, ORANGE), ("o", "s")):
-      ax.plot(x["contribution"], x["losses"], color=color, marker=marker, linewidth=2, label=case)
-    logAxis(ax.yaxis, [1, 3, 10, 30, 100], ["x1", "x3", "x10", "x30", "x100"])
-    ax.set_title(NAME[c])
-    ax.set_xlabel("Contribution per home (100% = enough in a shared fund)")
-  axes[0].set_ylabel("Flood losses of the next 100 years\n(x1 = best plans)")
-  axes[1].legend(loc="upper right")
-  fig.tight_layout()
-  save(fig, "08_who_pays")
+def equityWeights(change):
+  """Figure d11: change in investment when losses are weighted by income.
+  change: {case: {country: (poorer areas, richer areas)}}, in %."""
+  fig, axes = plt.subplots(1, len(change), figsize=[13, 4.2], sharey=True)
+  for ax, (case, countries) in zip(axes, change.items()):
+    for k, (group, color) in enumerate((("areas poorer than the national mean", BLUE), ("areas richer than the national mean", ORANGE))):
+      bars = ax.bar(np.arange(len(countries)) + 0.38*(k - 0.5), [v[k] for v in countries.values()], 0.36, color=color, label=group)
+      ax.bar_label(bars, fmt="%+.1f%%", padding=3)
+    ax.axhline(0, color=GREY, linewidth=1)
+    ax.set_xticks(range(len(countries)))
+    ax.set_xticklabels([NAME[c] for c in countries])
+    ax.set_title(case)
+    ax.margins(y=0.2)
+  axes[0].set_ylabel("Change in investment (%)")
+  fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=2)
+  fig.tight_layout(rect=(0, 0.08, 1, 1))
+  save(fig, "d11_equity_weights")
 
-def frenchTax(need, limit=40):
-  """Figure 9: tax needed by each French area (€ per inhabitant per year), against the legal limit."""
-  a = AREAS.loc[need.index]
-  fig, ax = plt.subplots(figsize=[8, 5.5])
-  ax.scatter(a["second_home_share"], need, color=BLUE, s=20 + a["homes"]/60, alpha=0.75, edgecolor="white")
-  ax.axhline(limit, color=GREY, linestyle="--", linewidth=1.5)
-  ax.text(0, limit + 1.5, "legal limit of the tax", color=GREY, fontsize=11)
-  for name in need.index[need > limit]:
-    shift, side = ((8, -11), "left") if need[name] < limit + 2 else ((-17, 3), "right")      # close to the line: name under it
-    ax.annotate(name, (a.loc[name, "second_home_share"], need[name]), xytext=shift, textcoords="offset points",
-                ha=side, va="center", fontsize=10)
-  ax.set_xlabel("Share of second homes (circle = number of exposed homes)")
-  ax.set_ylabel("Tax needed for the best plan\n(€ per inhabitant per year)")
-  save(fig, "09_french_tax")
+def whoPays(who):
+  """Figure e1: every area pays for its own dike, up to a limit per home.
+  who: columns country, limit (€ per home per year), losses (1 = best plans), areas (% that can afford their best plan)."""
+  fig, axes = plt.subplots(1, 2, figsize=[13, 4.8])
+  for c, x in who.groupby("country", sort=False):
+    axes[0].plot(x["limit"], x["areas"], color=COLOR[c], marker=MARKER[c], linewidth=2, label=NAME[c])
+    axes[1].plot(x["limit"], x["losses"], color=COLOR[c], marker=MARKER[c], linewidth=2, label=NAME[c])
+  for ax in axes:
+    logAxis(ax.xaxis, [50, 100, 200, 500, 1000, 2000, 5000])
+    ax.set_xlabel("Most that a home can pay (€ per year)")
+  axes[0].set_ylabel("Areas that can pay for their best plan (%)")
+  axes[0].set_ylim(0, 103)
+  logAxis(axes[1].yaxis, [1, 2, 5, 10, 20], ["x1", "x2", "x5", "x10", "x20"])
+  axes[1].set_ylabel("Flood losses of the next 100 years\n(x1 = the money can move between areas)")
+  axes[0].legend(loc="lower right")
+  fig.tight_layout()
+  save(fig, "e1_who_can_pay")
+
+def realSystems(tax, limit=40):
+  """Figure e2: local tax that each area needs for its best plan, under three payment rules.
+  tax: {country: {rule: € per inhabitant per year, one value per area}}."""
+  fig, axes = plt.subplots(1, 2, figsize=[13, 4.4], sharey=True, sharex=True)
+  for ax, (c, rules) in zip(axes, tax.items()):
+    for y, (rule, v) in enumerate(rules.items()):
+      v = v.clip(lower=0.1)                                        # areas that need no raise for 100 years: on the left edge
+      shift = np.random.default_rng(0).uniform(-0.2, 0.2, len(v))
+      above = (v > limit).values
+      ax.scatter(v[~above], (y + shift)[~above], color=COLOR[c], marker=MARKER[c], s=35, alpha=0.6, edgecolor="white", linewidth=0.5)
+      ax.scatter(v[above], (y + shift)[above], color="#d63031", marker="X", s=60)
+      ax.text(5000, y, "%d of %d\nabove" % (above.sum(), len(v)), ha="right", va="center", fontsize=10,
+              color="#d63031" if above.any() else GREY)
+    ax.axvline(limit, color=GREY, linestyle="--", linewidth=1.5)
+    ax.set_title(NAME[c])
+    ax.set_xlabel("Local tax needed (€ per inhabitant per year)")
+  logAxis(axes[0].xaxis, [0.1, 1, 10, 40, 100, 1000], ["0", "1", "10", "40", "100", "1,000"])
+  axes[0].set_xlim(0.07, 6000)
+  axes[0].set_yticks(range(len(rules)))
+  axes[0].set_yticklabels(rules)
+  axes[0].set_ylim(len(rules) - 0.5, -0.6)
+  axes[0].text(34, 0.5, "legal limit\nin France", color=GREY, fontsize=10, ha="right", va="center")
+  fig.tight_layout()
+  save(fig, "e2_real_systems")
+
+def sameConditions(steps):
+  """Figure g1: the two countries when we remove their differences one after the other. steps: columns (country, number)."""
+  fig, axes = plt.subplots(1, 3, figsize=[14, 4], sharey=True)
+  for ax, (number, label) in zip(axes, NUMBERS.items()):
+    for c in ("NL", "FR"):
+      ax.plot(steps[(c, number)], range(len(steps)), color=COLOR[c], marker=MARKER[c], markersize=9, linewidth=1.5, label=NAME[c])
+    ax.set_xlabel(label)
+    if number == "own":
+      ax.set_xlim(0.9, 25)
+      logAxis(ax.xaxis, [1, 2, 5, 10, 20], ["x1", "x2", "x5", "x10", "x20"])
+    else: ax.set_xlim(left=0)
+  axes[0].set_yticks(range(len(steps)))
+  axes[0].set_yticklabels(steps.index)
+  axes[0].invert_yaxis()
+  fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=2)
+  fig.tight_layout(rect=(0, 0.08, 1, 1))
+  save(fig, "g1_same_conditions")
 
 
 ######################## Income and exposure, assumptions ########################
 
 def incomeAndExposure(fifths, gaps):
-  """Figure 11. Left: exposure of each income group compared with its country. fifths: one column per country.
+  """Figure f2. Left: exposure of each income group compared with its country. fifths: one column per country.
   Right: income of exposed neighbourhoods compared with the others. gaps: columns country, comparison, gap, low, high."""
   fig, axes = plt.subplots(1, 2, figsize=[13, 5], gridspec_kw={"width_ratios": [1, 1.25]})
   for c, shift in (("NL", -0.2), ("FR", 0.2)):
@@ -279,26 +590,48 @@ def incomeAndExposure(fifths, gaps):
   axes[1].invert_yaxis()
   axes[1].set_xlabel("Income of exposed neighbourhoods vs the others (%)")
   fig.tight_layout()
-  save(fig, "11_income_and_exposure")
+  save(fig, "f2_income_and_exposure")
 
 def assumptions(checks):
-  """Figure 12: the three key numbers under each assumption. checks: columns (country, number)."""
-  fig, axes = plt.subplots(1, 3, figsize=[14, 5], sharey=True)
-  labels = {"minimum": "Cost of a 1/1000 minimum\n(% of total cost)",
-            "income": "Largest effect of income weights\non the investment of an area (%)",
-            "own": "Flood losses if each area pays for itself\n(times those of the shared fund)"}
-  for ax, (number, label) in zip(axes, labels.items()):
+  """Figure g2: the three key numbers under each assumption. checks: columns (country, number)."""
+  fig, axes = plt.subplots(1, 3, figsize=[14, 5.5], sharey=True)
+  for ax, (number, label) in zip(axes, NUMBERS.items()):
     for c, shift in (("NL", -0.13), ("FR", 0.13)):
       x = checks[(c, number)]
       ax.axvline(x.iloc[0], color=COLOR[c], linewidth=1, linestyle=":")
       ax.scatter(x, np.arange(len(x)) + shift, color=COLOR[c], marker=MARKER[c], s=50, zorder=3, label=NAME[c])
     ax.set_xlabel(label)
-  logAxis(axes[0].xaxis, [0.3, 1, 3, 10, 30, 100])
+  axes[0].set_xscale("symlog", linthresh=1)
+  axes[0].set_xticks([0, 1, 10, 100])
+  axes[0].set_xticklabels(["0", "1", "10", "100"])
   axes[1].set_xlim(left=0)
-  logAxis(axes[2].xaxis, [3, 10, 30])
   axes[0].set_yticks(range(len(checks)))
   axes[0].set_yticklabels(checks.index, fontsize=10)
   axes[0].invert_yaxis()
-  fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", ncol=2)
-  fig.tight_layout(rect=(0, 0, 1, 0.93))
-  save(fig, "12_assumptions")
+  axes[2].set_xlim(0.9, 70)
+  logAxis(axes[2].xaxis, [1, 2, 5, 10, 20, 50], ["x1", "x2", "x5", "x10", "x20", "x50"])
+  fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=2)
+  fig.tight_layout(rect=(0, 0.06, 1, 1))
+  save(fig, "g2_assumptions")
+
+def randomErrors(draws):
+  """Figure g3: the results with our inputs (first row of draws) and with 10 random sets of errors.
+  draws: columns (country, result)."""
+  results = list(dict.fromkeys(result for c, result in draws.columns))
+  fig, axes = plt.subplots(1, len(results), figsize=[14, 3.2], sharey=True)
+  for ax, result in zip(axes, results):
+    for y, c in enumerate(("NL", "FR")):
+      v = draws[(c, result)].astype(float)
+      ax.plot([v.iloc[1:].min(), v.iloc[1:].max()], [y, y], color=COLOR[c], linewidth=8, alpha=0.2, solid_capstyle="round")
+      ax.scatter(v.iloc[1:], [y]*(len(v) - 1), color=COLOR[c], marker=MARKER[c], s=40, alpha=0.7)
+      ax.scatter(v.iloc[0], y, color="black", marker="|", s=420, linewidth=3, zorder=3)
+    if "Correlation" in result: ax.axvline(0, color=GREY, linewidth=1)
+    else:
+      ax.set_xlim(0.9, 40)
+      logAxis(ax.xaxis, [1, 2, 5, 10, 20], ["x1", "x2", "x5", "x10", "x20"])
+    ax.set_xlabel(result)
+  axes[0].set_yticks([0, 1])
+  axes[0].set_yticklabels(["Dutch coast", "French coast"])
+  axes[0].set_ylim(1.5, -0.5)
+  fig.tight_layout()
+  save(fig, "g3_random_errors")

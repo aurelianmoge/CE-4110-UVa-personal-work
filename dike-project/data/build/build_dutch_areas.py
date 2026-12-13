@@ -1,5 +1,5 @@
-"""Builds dutch_areas.csv: who lives behind each of the 21 dike rings of Eijgenraam et al. (2014),
-and dutch_rings.csv: the outline of these rings, only to draw the maps.
+"""Builds dutch_areas.csv: who lives behind each Dutch dike ring that we use, and dutch_rings.csv: the outline of these
+rings, only to draw the maps. Two groups: the rings of the coast, and the 21 rings of Eijgenraam et al. (2014).
 
 Sources (open data)
   dike rings                    Rijkswaterstaat, polygons of 2012
@@ -17,7 +17,8 @@ from pyproj import Transformer
 
 here = os.path.dirname(os.path.abspath(__file__))
 cache = sys.argv[1]
-RINGS = [10, 11, 15, 16, 22, 23, 24, 35, 38, 41, 42, 43, 44, 45, 47, 48, 49, 50, 51, 52, 53]
+COAST = [1, 2, 3, 4, 5, 6, 12, 13, 14, 17, 18, 19, 20, 25, 26, 27, 28, 29, 30, 31, 32]
+PAPER = [10, 11, 15, 16, 22, 23, 24, 35, 38, 41, 42, 43, 44, 45, 47, 48, 49, 50, 51, 52, 53]
 
 ######################## Downloads ########################
 
@@ -67,7 +68,7 @@ land = cbsTable("86211NED", "AlleRegioIndelingen", ["TotaalLand_5"])["TotaalLand
 to_lonlat = Transformer.from_crs(28992, 4326, always_xy=True)
 tree = shapely.STRtree(shapes)
 table, outline = [], []
-for ring in RINGS:
+for ring in COAST + PAPER:
   parts = [f for f in rings if f["geometry"] and f["properties"]["dijkringnr"].strip() == str(ring)]
   name = parts[0]["properties"]["dijkring"]
   area = shapely.union_all([shapely.make_valid(shapely.from_geojson(json.dumps(f["geometry"]))) for f in parts])
@@ -85,10 +86,10 @@ for ring in RINGS:
   for k, part in enumerate(shapely.get_parts(area.simplify(200))):
     if part.area < 1e6: continue                                  # too small to be seen on a map
     lon, lat = to_lonlat.transform(*shapely.get_coordinates(part.exterior).T)
-    outline += [(name, k, x, y) for x, y in zip(lon.round(4), lat.round(4))]
+    outline += [(ring, k, x, y) for x, y in zip(lon.round(4), lat.round(4))]
 
 columns = ["ring", "name", "population", "income_keur", "woz_keur", "density_per_km2"]
 table = pd.DataFrame(table, columns=columns)
 table.to_csv(os.path.join(here, "dutch_areas.csv"), index=False)
-pd.DataFrame(outline, columns=["name", "part", "lon", "lat"]).to_csv(os.path.join(here, "..", "dutch_rings.csv"), index=False)
+pd.DataFrame(outline, columns=["ring", "part", "lon", "lat"]).to_csv(os.path.join(here, "..", "dutch_rings.csv"), index=False)
 print(table.to_string())
