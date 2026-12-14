@@ -36,7 +36,7 @@ ones about a minute, because finished calculations are kept in `.solved.pkl`. Te
 
 | Already done by others | Added in this project |
 |---|---|
-| Equations and data of 21 rings: Eijgenraam et al. (2014). Code with the NSGA-II solver: Rhodium example | the same model solved with dynamic programming; 500 uncertain futures; risk-averse plan (CVaR) |
+| Equations, data of 21 rings, and dynamic programming for simple dikes: Eijgenraam et al. (2014). Python code with another solver (NSGA-II): Rhodium example | our own dynamic programming code, checked against the example; 500 uncertain futures; risk-averse plan (CVaR) |
 | Data of the Dutch coast: Deltares (2011) | data of the French coast, built with the same method |
 | Lagrangian relaxation: Fisher (1981) | one budget shared by many dikes, with one DP per dike |
 | Income weights: Kind et al. (2017). Counting homes: Johnson & Geldner (2023). Fairness principles on the Rhine: Ciullo et al. (2020) | these principles compared with the same budget, in two countries; what the two payment systems change |

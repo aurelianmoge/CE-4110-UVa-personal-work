@@ -45,8 +45,9 @@
 \toprule
 \textbf{Already done by others} & \textbf{Added in this project}\\
 \midrule
-Equations of the dike model, data of 21 rings (Eijgenraam et al. 2014) & 500 uncertain futures in the DP, risk-averse plan (CVaR)\\
-Code of the model with NSGA-II (example of the Rhodium library) & The same model solved with DP, and the comparison of both\\
+Equations of the dike model, data of 21 rings, \emph{and DP for simple dikes} (Eijgenraam et al. 2014) & 500 uncertain futures in the DP, risk-averse plan (CVaR)\\
+Python code of this model, solved with NSGA-II (example of the Rhodium library) & Our own DP code, checked against this example\\
+Plans that adapt to the observed water, with DPS and the Borg algorithm (Garner \& Keller 2018) & Not used: our plans are fixed (section 4.2)\\
 Income weights (Kind et al. 2017), counting homes instead of values (Johnson \& Geldner 2023) & These principles compared with the \emph{same} budget, in two countries\\
 Dutch coastal data (Deltares 2011) & French coastal data, built with the Dutch method\\
 Lagrangian relaxation, a classical method (Fisher 1981) & Its use to share a budget between 102 dikes\\
@@ -157,7 +158,7 @@ Discount rate, growth & 2.25\%, 2\% & 3.2\%, 1.6\% & official\\
 
 \subsection{One dike: from NSGA-II to dynamic programming}
 
-\textbf{The original solver.} NSGA-II is an evolutionary algorithm. One ``individual'' is a full plan: 6 raises and 6 dates. The algorithm keeps the best plans, mixes them, changes them at random, and repeats. Here: 10{,}000 plans tested, three objectives (total cost, mean and highest flood probability).
+\textbf{The starting code: NSGA-II.} We start from the example of the Rhodium library. It takes the model of Eijgenraam et al.\ but solves it with NSGA-II, which \emph{neither of the two reference papers uses}. NSGA-II is an evolutionary algorithm. One ``individual'' is a full plan: 6 raises and 6 dates. The algorithm keeps the best plans, mixes them, changes them at random, and repeats. Here: 10{,}000 plans tested, three objectives (total cost, mean and highest flood probability).
 
 \inclass{Lectures 6 and 18, homework 8. As lecture 18 says, the result is only the best \emph{among the plans tested}: no proof that nothing better exists.}
 
@@ -212,6 +213,31 @@ $F_t(h)$ is the \emph{cost-to-go}: the lowest possible cost from year $t$ on, if
 \end{itemize}
 
 \incode{The DP is written line by line in section 1 of \texttt{dike\_fairness.ipynb}. \texttt{findBestPlan} in \texttt{dikes.py} does the same with tables, to be fast.}
+
+\textbf{Why DP, and not another method?} The proposal left two options open: DPS as in Garner and Keller, or the non-adaptive plan of Eijgenraam et al. The question decided. We compare \emph{many areas} under \emph{many rules}, so we need a method that is fast, and precise enough to see small differences.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+\textbf{Method} & \textbf{Good for} & \textbf{Why not here}\\
+\midrule
+NSGA-II, Borg & several objectives at once, any model & The result changes with the random draw, and it is slow\\
+MINLP (Eijgenraam) & dikes made of many segments & Each of our areas has one height: not needed\\
+Exact formula (Eijgenraam) & understanding one simple dike & Not made for 500 futures, or a minimum protection every year\\
+DPS (Garner \& Keller) & plans that react to the observed water & Needs an evolutionary algorithm for its rules, so the same problem, with 102 dikes\\
+Stochastic DP & the same & The water level becomes a second state: possible, but heavier\\
+\textbf{DP} & one state, a plan fixed today & \textbf{Chosen}. It cannot learn from the water\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{itemize}
+\item \textbf{Precision} (\texttt{appendix.ipynb}, section F). Ten runs of NSGA-II, with ten random draws, give between 546.2 and 558.7 \Meuro\ (DP: 546.2, always). The error can reach 2\%. Income weights change the total cost by about 0.1\%: with NSGA-II we could not tell this effect from luck.
+\item \textbf{Speed.} One plan takes 0.07 second with DP and 8 seconds with NSGA-II. The project needs almost 29{,}000 plans: about half an hour of calculation against more than 60 hours.
+\item \textbf{One budget.} Our way to share a budget (section 4.3) solves every dike again for each price. It needs a fast and reliable solver.
+\end{itemize}
+
+\debate{This is not a proof that DP is better than evolutionary algorithms. They win when there are several states or objectives. With only one objective (total cost), one NSGA-II run out of ten even found 545.9 \Meuro, slightly below our 546.2, because it is not limited to steps of 2 cm; the worst found 569.1. And the choice has a price: we gave up the adaptive plans of the proposal.}
 
 \debate{DP is exact only on its grid (2 cm, whole years). It works because one dike has \emph{one} state. With several states it quickly becomes impossible, which is the problem of section 4.3.}
 
@@ -331,10 +357,10 @@ Each figure: how to read it, what it shows, what it implies, what can be discuss
 
 \fig{02_reproduction.png}{$\star$ Notebook, section 1.}
 \begin{itemize}
-\item \textbf{Read, left.} Flood probability over time, on a log scale. It climbs with the water and falls at each raise. \textbf{Right.} Each orange point is a plan of the original solver; the blue line is our DP with stricter and stricter limits. Best = bottom left.
-\item \textbf{Shows.} With the same 1/2000 limit: 547.6 \Meuro\ for the original solver, 546.2 for ours. The line is below the points: for the same safety, DP is at least as cheap.
+\item \textbf{Read, left.} Flood probability over time, on a log scale. It climbs with the water and falls at each raise. \textbf{Right.} Each orange point is a plan of the Rhodium example (NSGA-II); the blue line is our DP with stricter and stricter limits. Best = bottom left.
+\item \textbf{Shows.} With the same 1/2000 limit: 547.6 \Meuro\ for NSGA-II, 546.2 for our DP. The line is below the points: for the same safety, DP is at least as cheap.
 \item \textbf{Implies.} The model is correctly reproduced, so what follows rests on something solid. And lecture 18 is confirmed: an evolutionary algorithm comes close, without reaching the best.
-\item \textbf{Discuss.} NSGA-II starts at random: another run gives slightly different points. It also looked for three objectives at once, so the comparison on cost alone is a bit severe.
+\item \textbf{Discuss.} NSGA-II starts at random: other runs give 546 to 559 \Meuro\ (section 4.1). It also looked for three objectives at once, so the comparison on cost alone is a bit severe.
 \end{itemize}
 
 \fig{03_three_planners.png}{Notebook, section 2. In the report as a table.}
