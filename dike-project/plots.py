@@ -127,7 +127,7 @@ def tradeoff(raise_now, cost_now, cost_later):
 
 def reproduction(probabilities, standard, policies, front):
   """Figure 2. Left: flood probability of each year. probabilities: {plan: array}.
-  Right: cost and highest flood probability of the policies of the original solver, and of the DP with stricter and stricter limits.
+  Right: cost and highest flood probability of the plans of the Rhodium example (NSGA-II), and of the DP with stricter and stricter limits.
   policies, front: columns cost, probability."""
   fig, axes = plt.subplots(1, 2, figsize=[10.4, 3.8])
   for (label, P), color, style in zip(probabilities.items(), (GREY, ORANGE, BLUE), ("-", "-", "--")):
@@ -141,7 +141,7 @@ def reproduction(probabilities, standard, policies, front):
   axes[0].yaxis.set_minor_locator(plt.NullLocator())
   axes[0].legend(loc="upper left", fontsize=11)
   axes[1].scatter(policies["cost"], policies["probability"], color=ORANGE, s=30, alpha=0.7,
-                  label="original solver (NSGA-II), 100 policies")
+                  label="Rhodium example (NSGA-II), 100 plans")
   axes[1].plot(front["cost"], front["probability"], color=BLUE, marker="o", linewidth=2,
                label="our DP, with a stricter and stricter limit")
   logAxis(axes[1].yaxis, [1/1000, 1/2000, 1/5000, 1/10000, 1/20000, 1/50000],
