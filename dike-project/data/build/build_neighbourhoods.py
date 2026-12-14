@@ -18,7 +18,7 @@ country, never the two countries directly.
 
 Needs rasterio, geopandas, pyogrio, h5py, py7zr, scipy. About 3 GB of downloads (links below), kept in a cache folder:
   python data/build/build_neighbourhoods.py CACHE_FOLDER"""
-import glob, json, os, sys, zipfile
+import json, os, sys, zipfile
 import numpy as np
 import pandas as pd
 import geopandas as gpd

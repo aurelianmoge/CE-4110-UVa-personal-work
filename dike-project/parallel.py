@@ -6,7 +6,8 @@ from concurrent.futures import ProcessPoolExecutor
 import pandas as pd
 
 class Solver():
-  """Never solves the same problem twice. The results are kept in a file, which is ignored as soon as the model or the data change.
+  """Never solves the same problem twice. The results are kept in a file, which is ignored as soon as the model or the data
+  change.
 
   Inputs:
     function: solves one problem. Takes one job (tuple) and returns a dictionary of results

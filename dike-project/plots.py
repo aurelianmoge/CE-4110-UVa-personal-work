@@ -127,7 +127,8 @@ def tradeoff(raise_now, cost_now, cost_later):
 
 def reproduction(probabilities, standard, policies, front):
   """Figure 2. Left: flood probability of each year. probabilities: {plan: array}.
-  Right: cost and highest flood probability of the plans of the Rhodium example (NSGA-II), and of the DP with stricter and stricter limits.
+  Right: cost and highest flood probability of the plans of the Rhodium example (NSGA-II), and of the DP with stricter and
+  stricter limits.
   policies, front: columns cost, probability."""
   fig, axes = plt.subplots(1, 2, figsize=[10.4, 3.8])
   for (label, P), color, style in zip(probabilities.items(), (GREY, ORANGE, BLUE), ("-", "-", "--")):
@@ -232,7 +233,8 @@ def whyProtected(panels, correlations):
       ax.scatter(x, protection, color=COLOR[c], s=45, alpha=0.8)
       ax.set_yscale("log")
       if c == "FR": ax.set_xlabel(label)
-      ax.set_title("rank correlation = %.2f (p %s)" % (rho, "< 0.001" if p < 0.001 else "= %.3f" % p if p < 0.01 else "= %.2f" % p), fontsize=12)
+      ax.set_title("rank correlation = %.2f (p %s)" % (rho, "< 0.001" if p < 0.001 else "= %.3f" % p if p < 0.01 else "= %.2f" % p),
+                   fontsize=12)
     row[0].set_xscale("log")
     row[0].set_ylabel(NAME[c] + "\none flood every ... years")
   fig.tight_layout()
@@ -263,7 +265,8 @@ def rulesAndBudget(results):
   results: columns country, budget (%), rule, losses, flooded (%; nan: the budget is too small)."""
   fig, axes = plt.subplots(2, 2, figsize=[10.4, 5.3], sharey="row", sharex=True)
   colors = {"Income weights": BLUE, "Every home the same": ORANGE, "Minimum 1/1000": GREEN}
-  for row, (column, label) in zip(axes, (("losses", "Flood losses\n(%, vs cheapest)"), ("flooded", "Residents flooded\n(%, vs cheapest)"))):
+  for row, (column, label) in zip(axes, (("losses", "Flood losses\n(%, vs cheapest)"),
+                                          ("flooded", "Residents flooded\n(%, vs cheapest)"))):
     for ax, (c, x) in zip(row, results.groupby("country", sort=False)):
       for k, (rule, color) in enumerate(colors.items()):
         y = x[x["rule"] == rule].sort_values("budget", ascending=False)
@@ -509,7 +512,8 @@ def whoIsProtected(rules, shown=21):
   save(fig, "A06_who_is_protected")
 
 def saferThanToday(x):
-  """Figure A7: flood probability today and with the cheapest plans. x: columns country, today, plan (one flood every ... years)."""
+  """Figure A7: flood probability today and with the cheapest plans.
+  x: columns country, today, plan (one flood every ... years)."""
   fig, axes = plt.subplots(1, 2, figsize=[13, 5.2], sharey=True)
   for ax, (c, y) in zip(axes, x.groupby("country", sort=False)):
     y = y.sort_values("plan")
@@ -554,7 +558,8 @@ def housePrices(change, correlations):
   axes[1].set_yticklabels(correlations)
   axes[1].set_ylim(len(correlations) - 0.5, -0.5)
   axes[1].set_xlim(-0.7, 0.5)
-  axes[1].set_xlabel("Rank correlation of protection with income\n(negative: poorer areas are better protected,\npositive: richer areas are)")
+  axes[1].set_xlabel("Rank correlation of protection with income\n"
+                     "(negative: poorer areas are better protected,\npositive: richer areas are)")
   fig.tight_layout()
   save(fig, "A08_house_prices")
 

@@ -10,10 +10,6 @@ from eijgenraam_reference import evaluate_ring
 
 PAPER = d.GROUPS["paper"]                       # the rings of Eijgenraam et al. (2014)
 
-def floodProbability(area, plan):
-  """Yearly flood probability of a plan, average over the futures."""
-  return area.flood[np.arange(d.T), (plan/d.CM).astype(int)]
-
 
 class TestOneDike(unittest.TestCase):
 
@@ -21,7 +17,7 @@ class TestOneDike(unittest.TestCase):
     for name in PAPER:
       area = d.Area(name, delta=0.04, known_future=True)
       plan = d.findBestPlan(area)
-      if floodProbability(area, plan).max() > 0.5: continue        # the original lets P exceed 1
+      if d.yearlyFlood(area, plan).max() > 0.5: continue        # the original lets P exceed 1
       steps = d.raises(plan)
       waits = np.diff([0] + [t for t, u in steps])                 # the original takes waiting times, not years
       investment, losses = evaluate_ring(int(area.id), [u for t, u in steps], waits)[:2]
@@ -69,14 +65,13 @@ class TestOneDike(unittest.TestCase):
   def test_minimum_is_respected(self):
     area = d.Area("Île de Ré")
     plan = d.findBestPlan(area, minimum=1/500)
-    self.assertLessEqual(floodProbability(area, plan).max(), 1/500)
-
+    self.assertLessEqual(d.yearlyFlood(area, plan).max(), 1/500)
 
   def test_never_worse_than_today(self):
     area = d.Area("Vannes")
-    P = floodProbability(area, d.findBestPlan(area, minimum="today"))
+    P = d.yearlyFlood(area, d.findBestPlan(area, minimum="today"))
     self.assertLessEqual(P.max(), area.flood[0, 0])
-    self.assertGreater(floodProbability(area, d.findBestPlan(area)).max(), area.flood[0, 0])
+    self.assertGreater(d.yearlyFlood(area, d.findBestPlan(area)).max(), area.flood[0, 0])
 
   def test_loans(self):
     """Paying back a raise of this year costs its price, in present value."""
