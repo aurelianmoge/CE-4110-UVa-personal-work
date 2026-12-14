@@ -46,7 +46,7 @@ Finally, a limitation is that average incomes may hide huge disparities within a
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.85\textwidth]{figures/why_protected.pdf}
+  \includegraphics[width=0.75\textwidth]{figures/why_protected.pdf}
   \caption{\todo{Caption}}
   \label{fig:protected}
 \end{figure}
@@ -95,7 +95,7 @@ Counting every home the same gives the same value to any flooded house, regardle
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.8\textwidth]{figures/rules_and_budget.pdf}
+  \includegraphics[width=0.75\textwidth]{figures/rules_and_budget.pdf}
   \caption{\todo{Caption}}
   \label{fig:rules}
 \end{figure}
@@ -108,32 +108,10 @@ Without any budget limit, the same minimum has a very different cost on the two 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.9\textwidth]{figures/efficiency_and_fairness.pdf}
+  \includegraphics[width=0.8\textwidth]{figures/efficiency_and_fairness.pdf}
   \caption{\todo{Caption}}
   \label{fig:fairness}
 \end{figure}
-
-\begin{table}[htbp]
-  \centering
-  \caption{\todo{Caption: changes compared with the cheapest plans, no budget limit}}
-  \label{tab:fairness}
-  \small
-  \begin{tabular}{lrrrr}
-    \toprule
-    & \multicolumn{2}{c}{Dutch coast} & \multicolumn{2}{c}{French coast}\\
-    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-    Rule & Total cost & Residents flooded & Total cost & Residents flooded\\
-    \midrule
-    Income weights          & $+0.1\%$  & $-1.7\%$  & $+0.0\%$  & $-1.0\%$\\
-    Every home the same     & $+5.3\%$  & $-8.4\%$  & $+1.9\%$  & $-23.8\%$\\
-    Minimum 1/1000          & $+0.6\%$  & $-3.5\%$  & $+24.9\%$ & $-76.5\%$\\
-    Nobody worse than today & $+26.9\%$ & $-52.6\%$ & $+9.1\%$  & $-31.8\%$\\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\subsection{One objective per community}
-\label{sec:results-communities}
 
 We then split the residents of each coast into a poorer and a richer half (Figure~\ref{fig:communities}). When the poorer half counts more, the richer half is more exposed to flooding. \todo{Why, and by how much?}
 % The budget is fixed: protecting one half better takes money from the other. French coast, poorer half counted twice:
@@ -141,23 +119,13 @@ We then split the residents of each coast into a poorer and a richer half (Figur
 However, the model cannot tell us which point to choose. \todo{Why? Think of the Pareto front}
 % No point is better than another for both halves. Choosing one = deciding how much each community counts: a political choice.
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.75\textwidth]{figures/two_communities.pdf}
-  \caption{\todo{Caption}}
-  \label{fig:communities}
-\end{figure}
-
-\subsection{Who can pay}
+\subsection{Who can pay, and do the results hold?}
 \label{sec:results-payment}
 
 \todo{If every area pays alone, how many exceed 40~\euro\ per inhabitant? Figure~\ref{fig:payment}}
 % 19 of 31 (Dutch coast) and 13 of 71 (French coast). French rule: 13 and 5. Dutch rule: 3 and 0.
 The Dutch rule works better on both coasts. \todo{Why, and what does it mean for a minimum standard?}
 % The cost is shared by more people: 10% is local, against 60% in France. Without shared funding, some areas cannot respect a standard.
-
-\subsection{Do the results hold?}
-\label{sec:results-robustness}
 
 \todo{What did we test?}
 % 12 tests, one assumption at a time: discount rate, sea-level rise, value of a death, dike costs, flood probability today...
