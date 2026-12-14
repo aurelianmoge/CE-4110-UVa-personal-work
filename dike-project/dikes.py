@@ -1,12 +1,13 @@
-"""The dike model, in five steps.
+"""The dike model, in six steps.
 
   1. The equations of Eijgenraam et al. (2014)            same as in original/
   2. One area: its data, and 500 possible futures         added
   3. The best plan of one dike: dynamic programming       same method as homework 5
   4. A risk-averse planner (CVaR)                         added
   5. Several areas: one shared budget, fairness weights   added
+  6. Compare the fairness rules                           added
 
-Part a of the notebook writes the simplest version of the DP line by line and compares it with the original model.
+Section 1 of dike_fairness.ipynb writes the simplest version of the DP line by line and compares it with the original model.
 Here is the version used for all the areas: same equations, written with tables so that it runs fast.
 Units: million euros, cm, years. t = 0 is today, and h = 0 is the dike of today."""
 import functools
@@ -62,7 +63,7 @@ class Area():
     name: name of the area in areas.csv
     known_future: if True, only one future, the central one
     worst: futures to average over (None: all of them), used by the risk-averse planner
-  Inputs that change one assumption (part g of the notebook):
+  Inputs that change one assumption (to test if the results hold):
     delta: discount rate (None: official rate of the country)
     slr: the speed of sea-level rise is multiplied by a factor between 1/slr and slr
     cost, flood_today: multiply the dike costs, and the flood probability today
@@ -277,7 +278,8 @@ def solveArea(job):
           "return_period": 1/P[:100].mean(),            # one flood every ... years, over the next 100 years
           "people_flooded": area.flooded*P[:100].sum()}      # residents, over the next 100 years
 
-solver = Solver(solveArea, [os.path.join(HERE, f) for f in ("dikes.py", "data/areas.csv")], os.path.join(HERE, ".solved.pkl"))
+solver = Solver(solveArea, [os.path.join(HERE, f) for f in ("dikes.py", "data/areas.csv")],
+                os.path.join(HERE, ".solved.pkl"))
 
 def solveAreas(names, weights, ks, minimum, options):
   """Table with one row per area: the results of its best plan when the price of a euro of dike is STEP^k."""
@@ -297,9 +299,10 @@ def shareBudget(names, budget=np.inf, weights=None, minimum=None, spend_all=Fals
     minimum: highest yearly flood probability allowed anywhere (None: no limit)
     spend_all: if money is left, lower the price below 1 until it is spent, to compare rules fairly
     options: changed assumptions, see Area
-  Output: table with one row per area, or None if the budget cannot pay for the minimum"""
+  Output: table with one row per area, or None if the budget cannot pay for the minimum.
+          Column price: the price of a euro of dike. Price - 1 = shadow price of the budget"""
   w = [1.0 if weights is None else weights[n] for n in names]
-  table = lambda k: solveAreas(names, w, [k]*len(names), minimum, options)
+  table = lambda k: solveAreas(names, w, [k]*len(names), minimum, options).assign(price=STEP**k)
   fits = lambda k: table(k)["investment"].sum() <= budget*(1 + 1e-9)
   if fits(0) and not spend_all: return table(0)
   low, high = (-300, 0) if fits(0) else (0, 500)
@@ -323,7 +326,8 @@ def eachForItself(limit, **options):
   best = solveAreas(list(limit.index), [1.0]*len(limit), [0]*len(limit), None, options)
   poor = [n for n in limit.index if best.loc[n, "yearly_payment"] > limit[n]*(1 + 1e-9)]
   if not poor: return best
-  jobs = [(n, 1.0, 0, None, (float(limit[n]), first), tuple(sorted(options.items()))) for n in poor for first in (0, 10, 20)]
+  jobs = [(n, 1.0, 0, None, (float(limit[n]), first),
+           tuple(sorted(options.items()))) for n in poor for first in (0, 10, 20)]
   tried = solver.solve(jobs)
   for n in poor:
     plans = tried.loc[n]
@@ -340,7 +344,7 @@ def incomeWeights(names, epsilon=1.2, gaps=1):
   gaps: multiplies the income gaps between the areas (1: real incomes)."""
   a = AREAS.loc[names]
   second = a["second_home_share"]
-  income = a["income_ratio"] if gaps == 1 else 1 + gaps*(a["income_ratio"] - 1)
+  income = 1 + gaps*(a["income_ratio"] - 1)
   euro = (1 - second)*income**(-epsilon) + second
   return (euro*a["material"] + a["people"])/a["V0"]
 
@@ -358,3 +362,32 @@ def priceRatio(scale):
   value = (AREAS["price"]*AREAS["homes_flooded"]).groupby(keys).transform("sum")
   homes = AREAS["homes_flooded"].groupby(keys).transform("sum")
   return AREAS["price"]/(value/homes)
+
+
+######################## 6. Compare the fairness rules ########################
+
+MINIMUM = 1/1000                                # highest yearly flood probability of the rule "minimum for everyone"
+
+def totalCost(table):
+  """Dikes + floods (M€), all areas together."""
+  return table["investment"].sum() + table["losses"].sum()
+
+def compareRules(names, budget):
+  """The same budget shared with four rules. Output: {rule: table, or None if the budget is too small}"""
+  return {"Cheapest overall": shareBudget(names, budget, spend_all=True),
+          "Income weights": shareBudget(names, budget, incomeWeights(names), spend_all=True),
+          "Every home the same": shareBudget(names, budget, equalWeights(names), spend_all=True),
+          "Minimum 1/1000": shareBudget(names, budget, minimum=MINIMUM, spend_all=True)}
+
+def keyNumbers(names, **options):
+  """Three numbers that sum up the results, to see if they hold when an assumption changes (options: see Area).
+    minimum: what a minimum for everyone adds to the total cost (%)
+    income: largest change of investment in one area because of the income weights (%)
+    own: losses if every area pays for itself, at most 200 € per home and per year (1 = losses of the best plans)"""
+  best = shareBudget(names, **options)
+  minimum = shareBudget(names, minimum=MINIMUM, **options)
+  weighted = shareBudget(names, weights=incomeWeights(names), **options)
+  own = eachForItself(200*AREAS.loc[names, "homes"]/1e6, **options)
+  return {"minimum": 100*(totalCost(minimum)/totalCost(best) - 1),
+          "income": 100*(weighted["investment"]/best["investment"] - 1).abs().max(),
+          "own": own["losses_100y"].sum()/best["losses_100y"].sum()}

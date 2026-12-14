@@ -3,8 +3,8 @@
 Two groups of areas, built with the SAME method, plus the rings of the paper:
   NL     31 sections of dike rings on the Dutch coast (North Sea, Wadden Sea, Zeeland, mouths of the rivers)
   FR     71 low-lying areas of the French mainland coast: all those with at least 500 exposed homes
-  paper  the 21 rings of Eijgenraam et al. (2014), mostly on rivers, with their own data. Used for one dike (parts b and c)
-         and as a check (part g)
+  paper  the 21 rings of Eijgenraam et al. (2014), mostly on rivers, with their own data. Used for one dike
+         and as a check
 
 WHAT IS THE SAME IN BOTH COUNTRIES (method of the Dutch cost-benefit study, Deltares 2011, "WV21")
   loss in a flood      material = 1.6 x direct damage (what the damage models forget, and risk aversion, section 4.4 and 4.6)
