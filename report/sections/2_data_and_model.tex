@@ -1,13 +1,25 @@
 % DATA AND MODEL (15 points)
 % Asked: the data and the model, and how they were acquired.
 % Material: guide, section 3; data/README.md (value, source and quality of every input)
+%
+% Marks in this file:  "% FROM YOUR PROPOSAL": sentences you wrote there, slightly adapted.
+%                      "% TO ADD": facts, for you to put in your own words. Delete the comments at the end.
 \section{Data and model}
 \label{sec:data}
 
 \subsection{The original model}
 \label{sec:model}
 
-\todo{Who made it, what the planner decides, what the trade-off is}
+The initial model, introduced by \citet{eijgenraam2014}, relies on a trade-off between two costs. On the one hand, the cost of heightening increases with building decisions. On the other hand, the (expected) cost of flooding decreases with them. Heightening too little is suboptimal, because the expected damages that another centimeter of heightening would have avoided are larger than the cost of this extra centimeter. Conversely, building too much is not optimal either, because it generates an unnecessary extra cost compared to the damages it avoids.
+% TO ADD (the fixed cost): c is paid for any raise, even 1 cm, so it is better to raise a lot, rarely.
+%   This is why the best plans look like a staircase. Your reasoning "centimeter by centimeter" holds once a raise is decided.
+
+At each stage (year), the planner decides whether or not to heighten a dike, and by how much. This decision $u_t$ changes the state for the next stage, which is defined by $h_t = h_{t-1} + u_t$. The cost of this investment is given by a function $I(h_{t-1}, u_t)$. It is balanced by the expected cost of flooding, which is reduced by investing. This expected cost is given by the product of $P_t$, the probability of flooding, and $V_t$, the losses if a flood occurs.
+% FROM YOUR PROPOSAL (3 sentences)
+Since past heightening increases the cost of further work but lowers the probability of flooding, the decision depends on how much the dike has already been raised. Therefore, it is a dynamic problem, like those we have seen in class. Since these costs occur at different dates, we also discount them: the discount rate $\delta$ reflects both people's preference for the present and expected economic growth (a lower discount rate gives more weight to future losses).
+% TO ADD: h_t is the height built since today (h = 0 today), in cm. Horizon: 300 years.
+
+The program can therefore be written as follows:
 
 \begin{equation}
   \min_{u}\ \sum_{t} e^{-\delta t}\,\big[\, I(h_{t-1}, u_t) + P_t V_t \,\big],
@@ -25,6 +37,18 @@
   P_t &= P_0\, e^{\alpha (\eta t - h_t)} \label{eq:probability}\\
   V_t &= V_0\, e^{\gamma t + \zeta h_t} \label{eq:loss}
 \end{align}
+
+% FROM YOUR PROPOSAL (2 sentences)
+Eqs.~\eqref{eq:investment} to \eqref{eq:loss} give the investment cost, the flood probability and the losses in case of flooding. Note that each additional centimeter reduces the flood probability by the same percentage, so it is less and less worth it in absolute terms.
+
+\todo{Meaning of the parameters}
+% TO ADD (pick two or three, the table gives the rest):
+%   lambda: a high dike is also wider, so each new centimeter costs more.
+%   alpha (eta t - h_t): only the difference between the water and the dike matters. 10 cm of dike cut the probability by 40%.
+%   If nobody acts, the probability grows by alpha*eta = 3.8% a year: it doubles every 18 years.
+%   gamma: the economy behind the dike grows. zeta: behind a higher dike, a flood is deeper and does more damage.
+%   Example: 56 cm today cost 327 MEuro. Expected loss today: P0*V0 = 16.2 MEuro per year.
+Table~\ref{tab:parameters} lists their values for dike ring 15.
 
 % Same model as in the proposal, where c is written kappa and b is written nu.
 \begin{table}[htbp]
@@ -54,6 +78,14 @@
 \label{sec:coasts}
 
 \todo{Which places, where the data come from, what is assumed, which inputs are weak}
+% TO ADD:
+%   Which places: 31 dike sections on the Dutch coast, 71 local authorities on the French one (Fig. fig:areas). All coasts, so the same hazard.
+%   Why two countries: legal standards and national funding in the Netherlands; no national standard and a local tax in France.
+%   Loss in a flood, V = M + D, built in the same way in both countries (official Dutch method, slager2017):
+%     M: damage to buildings. D: deaths and distress, about 44% of the losses in both countries.
+%   Dutch data: official study (deltares2011). Incomes: cbs2022 and insee2019.
+%   Weak inputs, to admit: in France, a flood probability of 1/100 today everywhere, and half of the exposed residents flooded at once.
+%   Discount rates used for the two coasts: 2.25% (Netherlands) and 3.2% (France), the official ones, not the 4% of Table tab:parameters.
 % Sources: deltares2011, slager2017, andre2013, insee2019, cbs2022, cerema2022
 
 \begin{figure}[htbp]
