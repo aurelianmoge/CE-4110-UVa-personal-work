@@ -54,9 +54,11 @@ The Lagrangian is $\sum_i [(1+\mu) I_i + w_i L_i] - \mu B$. For a given price $1
 | Fairness rule | In the equations |
 |---|---|
 | Cheapest overall | $w_i = 1$ |
-| Income weights | material losses $\times\,(\bar y / y_i)^{1.2}$, with $y_i$ the income of the area and $\bar y$ the national mean |
-| Every home the same | $w_i$ such that the loss per flooded home is equal everywhere |
-| Minimum for everyone | average flood probability $\le 1/1000$ every year |
+| Income weights (equity weights) | $w_i = \dfrac{[(1-s_i)\,\omega_i + s_i]\,M_i + D_i}{M_i + D_i}$ with $\omega_i = (\bar y / y_i)^{\varepsilon}$, $\varepsilon = 1.2$ |
+| Every home the same | $w_i = \dfrac{\sum_j V_j / \sum_j N_j}{V_i / N_i}$ |
+| Minimum for everyone | $w_i = 1$, and average flood probability $\le 1/1000$ every year |
+
+$y_i$: mean income of the residents of area $i$; $\bar y$: national mean; $\varepsilon$: aversion to inequality (0 = no weight). $V_i = M_i + D_i$: material losses, and deaths and distress. $D_i$ is not weighted, because a life already counts the same everywhere. $s_i$: share of second homes, whose owners' income is unknown (weight 1). $N_i$: homes flooded. The income weights $w_i$ go from 0.92 to 1.16 on the Dutch coast and from 0.93 to 1.13 on the French one.
 
 4. **Trade-off curves.** Cost against protection of the worst-off: minimum stricter and stricter (constraint method). Poorer against richer half: weight $w$ from 1/16 to 16 on the losses of the poorer half (weighting method).
 5. **What people can pay.** A raise that costs $I$ is paid back over 30 years: $A = I\,\delta / (1 - e^{-30\delta})$ per year. If an area cannot pay more than a limit, the DP only allows raises with $A$ below it.
