@@ -15,9 +15,9 @@ from rhodium import *
 # (maybe adding another parameter for the weight of the dike ring ?
 # - based on the socioeconomic importance of the area protected by the dike ring)
 params = ("c", "b", "lam", "alpha", "eta", "zeta", "V0", "P0", "max_Pf") 
-# these parameters respectively mean: c = acceleration of sea-level rise, b = linear rate of sea-level rise, 
-# lam = ?, alpha = decrease of flood probability with dike height, eta = structural water-level rise,
-# zeta = increase of losses per cm of heigtening, V0 = initial value of the expected loss,
+# these parameters respectively mean: c = fixed cost of a raise (M€), b = cost per cm (M€/cm),
+# lam = increase of the cost with height, alpha = decrease of flood probability with dike height, eta = structural water-level rise,
+# zeta = increase of losses per cm of heightening, V0 = initial value of the loss if a flood occurs,
 # P0 = initial failure probability, max_Pf = maximum failure probability allowed for the ring
 raw_data = {
     10 : ( 16.6939, 0.6258, 0.0014, 0.033027, 0.320, 0.003774,  1564.9, 0.00044, 1/2000),
