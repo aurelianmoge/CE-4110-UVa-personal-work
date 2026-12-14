@@ -1,21 +1,17 @@
 % RESULTS AND DISCUSSION (15 points)
-% Asked: what you found, with figures and tables.
-% Every figure needs: a sentence in the text that refers to it (Figure~\ref{fig:...}) and a short caption.
-% The guide (dike-project/notes/guide.pdf, section 5) explains each figure.
+% This file is a PLAN, not text. Bold text in [ ]: the questions to answer, in the order of the sentences.
+% The % lines give the facts and the numbers. A paragraph = what the figure shows, why, what it implies, what is debatable.
+% The guide (dike-project/notes/guide.pdf, section 5) explains each figure. Refer to every figure: Figure~\ref{fig:...}
 \section{Results and discussion}
 \label{sec:results}
 
 \subsection{One dike}
 \label{sec:results-one-dike}
 
-\todo{Text}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth]{reproduction.pdf}
-  \caption{\todo{Caption}}
-  \label{fig:reproduction}
-\end{figure}
+\todo{1 paragraph, Table~\ref{tab:planners}: (1) What does the planner do differently when the future is uncertain, then when they are risk-averse? (2) What do they pay, and what do they avoid? (3) So is planning for uncertainty cheaper, or is it insurance?}
+% Higher and earlier raises: 56, 58, 70 cm today; second raise in year 51, 46, 37.
+% Investment + mean loss over 100 years: 604, 598, 678 MEuro. Losses in the 5% worst futures: 922, 505, 167.
+% Debatable: the range of the futures is our choice, not a climate forecast.
 
 \begin{table}[htbp]
   \centering
@@ -36,14 +32,22 @@
 \subsection{Who gets protected}
 \label{sec:results-protected}
 
-\todo{Text}
+\todo{Paragraph 1, Figure~\ref{fig:protected}: (1) What explains the protection of an area best? (2) Does it favor the rich? (3) Why is it the opposite in France?}
+% Rank correlation of protection with homes per euro of dike: 0.85 (Dutch) and 0.95 (French). With house value: 0.02 and -0.33.
+% With income: +0.32 (p = 0.08, not significant) and -0.50. In France the dense ports (Calais, Dunkerque, Le Havre) are poorer.
+% At equal density, the link with income: -0.08 and -0.25. This goes against the first sentence of section 3.4: a surprise to discuss.
+% Debatable: density is partly built in (the model looks for the most useful euro); areas hide their poor and rich neighborhoods.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{why_protected.pdf}
+  \includegraphics[width=0.85\textwidth]{figures/why_protected.pdf}
   \caption{\todo{Caption}}
   \label{fig:protected}
 \end{figure}
+
+\todo{Paragraph 2, Table~\ref{tab:price}: (1) What happens to protection when the budget is cut by half? (2) What does the shadow price say to a government?}
+% Half of the budget: one more euro would save 3.5 euros (Dutch) or 6.1 euros (French) beyond its own cost.
+% Median French area: from 1/1542 to 1/142. Losses multiplied by 2.6 (Dutch) and 5.9 (French).
 
 \begin{table}[htbp]
   \centering
@@ -67,25 +71,31 @@
 \subsection{What fairness costs}
 \label{sec:results-fairness}
 
-\todo{Text}
+\todo{Paragraph 1, equity weights (the idea of the proposal): (1) Do they help poorer areas? (2) How much? (3) Why so little? (4) Does another $\varepsilon$ change this?}
+% Investment in poorer areas: +3.3% (Dutch), +0.8% (French). Richer areas: -2.5%, -0.9%. Fig. fig:weights, in the appendix.
+% Why: mean incomes are close to each other (weights from 0.92 to 1.16), and a weight is worth only ln(w)/alpha, about 2 cm of dike in Calais.
+% epsilon = 3: +9.3% and +3.0%. Income gaps three times larger: +13.5% and +4.3%.
+
+\todo{Paragraph 2, Figure~\ref{fig:rules}, same budget for every rule: (1) Which rule costs the most, and when? (2) What happens when the budget shrinks?}
+% Losses compared with the cheapest plans, Dutch coast. Every home the same: +14, +12, +10% (budget 100, 75, 50%), and 6 to 8% fewer residents flooded.
+% Minimum 1/1000: +3, +7, +36%. French coast: even the full budget cannot pay for this minimum.
+% So: fairness is cheap when there is enough money, expensive when there is not. Differences of 1 or 2% mean nothing.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.9\textwidth]{income_weights.pdf}
-  \caption{\todo{Caption}}
-  \label{fig:weights}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.9\textwidth]{rules_and_budget.pdf}
+  \includegraphics[width=0.8\textwidth]{figures/rules_and_budget.pdf}
   \caption{\todo{Caption}}
   \label{fig:rules}
 \end{figure}
 
+\todo{Paragraph 3, Figure~\ref{fig:fairness} and Table~\ref{tab:fairness}, no budget limit: (1) What does the same minimum cost on each coast? (2) Why this difference? (3) What would a single European standard mean?}
+% Minimum 1/1000: +0.6% (Dutch), +24.9% (French). Per flooding avoided: 64,000 and 71,000 euros, almost the same.
+% Reason: with the cheapest plans, 31 French areas are below 1/1000, and no Dutch one. More to do, not a more expensive fairness.
+% Nobody worse than today: +26.9% on the Dutch coast, because 19 of 31 areas would become less safe than today with the cheapest plans.
+
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{efficiency_and_fairness.pdf}
+  \includegraphics[width=0.9\textwidth]{figures/efficiency_and_fairness.pdf}
   \caption{\todo{Caption}}
   \label{fig:fairness}
 \end{figure}
@@ -112,11 +122,14 @@
 \subsection{One objective per community}
 \label{sec:results-communities}
 
-\todo{Text}
+\todo{1 paragraph, Figure~\ref{fig:communities}: (1) What is on each axis? (2) What does one half lose when the other gains? (3) Can the model choose the right point?}
+% Counting the poorer half twice costs about 3% more losses on both coasts.
+% French coast: flooded residents of the poorer half 1,507 -> 766, of the richer half 20,436 -> 21,826.
+% Debatable: on the Dutch coast, the richer half is a single area (Zuid-Holland-Kust), so this curve says less.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.9\textwidth]{two_communities.pdf}
+  \includegraphics[width=0.75\textwidth]{figures/two_communities.pdf}
   \caption{\todo{Caption}}
   \label{fig:communities}
 \end{figure}
@@ -124,17 +137,16 @@
 \subsection{Who can pay}
 \label{sec:results-payment}
 
-\todo{Text}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth]{real_systems.pdf}
-  \caption{\todo{Caption}}
-  \label{fig:payment}
-\end{figure}
+\todo{1 paragraph, Figure~\ref{fig:payment} in the appendix: (1) How many areas could not pay alone? (2) What do the two national rules change? (3) So what is missing in a protection standard alone?}
+% Areas above 40 euros per inhabitant and per year. Alone: 19 of 31 (Dutch), 13 of 71 (French). French rule: 13 and 5. Dutch rule: 3 and 0.
+% The 5 French areas left: Noirmoutier, Re, Pays Bigouden Sud, Oleron, Auray Quiberon. More than half of their homes are second homes.
+% Debatable: national money is not free, people who live far from the sea pay too.
 
 \subsection{Do the results hold?}
 \label{sec:results-robustness}
 
-\todo{Text}
-% No figure here, to save space. Numbers: guide, section 5.5. Figure: dike-project/figures/12_assumptions.png
+\todo{1 short paragraph: (1) What did we change? (2) Which result always holds? (3) Which one is fragile?}
+% One assumption changed at a time (12 tests): discount rate, sea-level rise, value of a death, dike costs, flood probability today...
+% Always true: a 1/1000 minimum costs more on the French coast (12 to 45%) than on the Dutch one (0.2 to 2.3%);
+%   income weights never change the investment of one area by more than 13%.
+% Fragile: the exact protection levels, because of the French 1/100. Not tested here: several errors together.

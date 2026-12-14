@@ -1,21 +1,18 @@
 % DATA AND MODEL (15 points)
 % Asked: the data and the model, and how they were acquired.
 % Material: guide, section 3; data/README.md (value, source and quality of every input)
-%
-% Marks in this file:  "% FROM YOUR PROPOSAL": sentences you wrote there, slightly adapted.
-%                      "% TO ADD": facts, for you to put in your own words. Delete the comments at the end.
+% Bold text in [ ]: still to write. The % lines below it give the order of the ideas and the facts.
 \section{Data and model}
 \label{sec:data}
 
 \subsection{The original model}
 \label{sec:model}
 
-The initial model, introduced by \citet{eijgenraam2014}, relies on a trade-off between two costs. On the one hand, the cost of heightening increases with building decisions. On the other hand, the (expected) cost of flooding decreases with them. Heightening too little is suboptimal, because the expected damages that another centimeter of heightening would have avoided are larger than the cost of this extra centimeter. Conversely, building too much is not optimal either, because it generates an unnecessary extra cost compared to the damages it avoids.
+The initial model, introduced by \citet{eijgenraam2014}, relies on a trade-off between two costs. On the one hand, the cost of heightening increases with building decisions. On the other hand, the (expected) cost of flooding decreases with them. Heightening too little is suboptimal, because the expected damages that another centimeter of heightening would have avoided are larger than the cost of this extra centimeter. Conversely, building too much is not optimal either, because the extra cost exceeds the damages it avoids.
 % TO ADD (the fixed cost): c is paid for any raise, even 1 cm, so it is better to raise a lot, rarely.
 %   This is why the best plans look like a staircase. Your reasoning "centimeter by centimeter" holds once a raise is decided.
 
-At each stage (year), the planner decides whether or not to heighten a dike, and by how much. This decision $u_t$ changes the state for the next stage, which is defined by $h_t = h_{t-1} + u_t$. The cost of this investment is given by a function $I(h_{t-1}, u_t)$. It is balanced by the expected cost of flooding, which is reduced by investing. This expected cost is given by the product of $P_t$, the probability of flooding, and $V_t$, the losses if a flood occurs.
-% FROM YOUR PROPOSAL (3 sentences)
+At each stage (year), the planner decides whether or not to heighten a dike, and by how much. This decision $u_t$ changes the state for the next stage, $h_t = h_{t-1} + u_t$. The cost of this investment, $I(h_{t-1}, u_t)$, is balanced by a lower expected cost of flooding, which is the product of $P_t$, the probability of flooding, and $V_t$, the losses if a flood occurs.
 Since past heightening increases the cost of further work but lowers the probability of flooding, the decision depends on how much the dike has already been raised. Therefore, it is a dynamic problem, like those we have seen in class. Since these costs occur at different dates, we also discount them: the discount rate $\delta$ reflects both people's preference for the present and expected economic growth (a lower discount rate gives more weight to future losses).
 % TO ADD: h_t is the height built since today (h = 0 today), in cm. Horizon: 300 years.
 
@@ -38,10 +35,9 @@ The program can therefore be written as follows:
   V_t &= V_0\, e^{\gamma t + \zeta h_t} \label{eq:loss}
 \end{align}
 
-% FROM YOUR PROPOSAL (2 sentences)
 Eqs.~\eqref{eq:investment} to \eqref{eq:loss} give the investment cost, the flood probability and the losses in case of flooding. Note that each additional centimeter reduces the flood probability by the same percentage, so it is less and less worth it in absolute terms.
 
-\todo{Meaning of the parameters}
+\todo{Parameters, 2 or 3 sentences: why does a fixed cost $c$ lead to large, rare raises? Why does only $\eta t - h_t$ matter?}
 % TO ADD (pick two or three, the table gives the rest):
 %   lambda: a high dike is also wider, so each new centimeter costs more.
 %   alpha (eta t - h_t): only the difference between the water and the dike matters. 10 cm of dike cut the probability by 40%.
@@ -77,7 +73,7 @@ Table~\ref{tab:parameters} lists their values for dike ring 15.
 \subsection{The Dutch and French coasts}
 \label{sec:coasts}
 
-\todo{Which places, where the data come from, what is assumed, which inputs are weak}
+\todo{Two coasts, 2 short paragraphs: (1) Which places, and why these two countries? (2) What is a loss made of, where do the data come from, and which two French inputs are weak?}
 % TO ADD:
 %   Which places: 31 dike sections on the Dutch coast, 71 local authorities on the French one (Fig. fig:areas). All coasts, so the same hazard.
 %   Why two countries: legal standards and national funding in the Netherlands; no national standard and a local tax in France.
@@ -90,7 +86,7 @@ Table~\ref{tab:parameters} lists their values for dike ring 15.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.85\textwidth]{areas.png}
+  \includegraphics[width=0.85\textwidth]{figures/areas.png}
   \caption{\todo{Caption}}
   \label{fig:areas}
 \end{figure}

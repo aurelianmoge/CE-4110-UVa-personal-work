@@ -2,7 +2,7 @@
 % Asked: how the problem is formulated, which optimization methods, which software,
 %        and a clear line between what existed before and what you added.
 % Material: guide, sections 1 and 4; README.md "What comes from where"
-% Marks: "% FROM YOUR PROPOSAL" and "% TO ADD", as in section 2.
+% Bold text in [ ]: still to write. The % lines below it give the order of the ideas and the facts.
 \section{Methods}
 \label{sec:methods}
 
@@ -10,38 +10,29 @@
 \label{sec:reproduction}
 
 To find the optimal solution to this problem, we can use several methods we have seen in class.
-% FROM YOUR PROPOSAL (2 sentences)
 Without uncertainty, the entire schedule can be determined at the beginning (open loop), which is the framework adopted by \citet{eijgenraam2014}. However, under uncertainty, it becomes valuable to adapt decisions based on observations over time (closed loop), as in \citet{garner2018}. They show that such an adaptive method, direct policy search (DPS), finds better solutions than a schedule fixed in advance.
-\todo{Why we did not choose DPS}
-% REMOVED from your draft: "However, as seen in class, this no longer holds with too many objectives."
-%   Two problems. (1) Evolutionary algorithms, used by DPS, are made for several objectives (lecture 18).
-%   In lecture 17, what limits DP is the number of STATES, not of objectives. (2) One dike has only one objective here: total cost.
-% ALSO CHANGED: Garner and Keller do not compare DPS with the exact formula of Eijgenraam et al., but with a fixed schedule
-%   optimized by the same evolutionary algorithm (Borg).
-% TO ADD, the real reasons (guide, section 4.1; appendix.ipynb, section F):
-%   The question needs many dikes and many rules: almost 29,000 plans to compute. Speed: 0.07 s with DP, 8 s with NSGA-II.
-%   Precision: ten runs of NSGA-II give between 546 and 559 MEuro, DP always 546. Equity weights change the total cost by 0.1%:
-%   with a random algorithm, this effect would be hidden. DPS needs such an algorithm too.
-%   What we lose: our plans cannot adapt to the observed water.
-This is why, for this project, we went back to a classic dynamic programming (DP) method. Concretely, we write the Bellman equation of our problem as follows:
+However, we chose to keep a single objective, the same as in \citet{eijgenraam2014}, while the evolutionary algorithms used by DPS are mostly useful for several objectives. Moreover, such algorithms are slow when many dikes and many rules have to be considered. This is why, for this project, we went back to a classic dynamic programming (DP) method. This prevents us from adapting decisions to observations, but it is much faster.
+% A stronger argument, if you want one more sentence: precision. Ten runs of NSGA-II on the same dike give 546 to 559 MEuro, DP always 546.
+%   Equity weights change the total cost by 0.1% only: a random algorithm would hide this effect. One plan: 0.07 s with DP, 8 s with NSGA-II.
+Concretely, we write the Bellman equation of our problem as follows:
 
 \begin{equation}
   F_t(h) = \min_{u \geq 0}\ \big[\, e^{-\delta t}\, I(h, u) + L_t(h+u) + F_{t+1}(h+u) \,\big]
   \label{eq:dp}
 \end{equation}
 
-% TO ADD: stage = year t, state = height h, decision = raise u (grid: 300 years, every 2 cm up to 900 cm).
-%   F_t(h): lowest cost from year t on. L_t(h): discounted expected loss of year t. Solved backwards, as in homework 5 (capacity expansion).
-%   Not new: Eijgenraam et al. already use DP for simple dikes.
-\todo{How we checked it: the Rhodium example, solved with NSGA-II}
-% TO ADD: same cost function, same ring, same 1/2000 limit: 547.6 MEuro for the example, 546.2 for our DP (Fig. fig:reproduction).
-%   deb2002 (NSGA-II), hadjimichael2020 (Rhodium). Software: Python, our own code for the DP.
+In this model, the stage is the year $t$, the state is the height $h$, and the decision is the raise $u$. The grid covers 300 years and heights up to 900~cm, in steps of 2~cm. In the formula above, $F_t(h)$ is the lowest cost from year $t$ on, while $L_t(h)$ is the discounted expected loss of year $t$. The model is solved backwards. \citet{eijgenraam2014} already use DP for simple dikes, but they treat each dike separately, while ours share one budget (Section~\ref{sec:budget}).
+
+\todo{Check, 1 or 2 sentences: which code did we start from, and do we find the same cost?}
+% Rhodium example (hadjimichael2020), which solves the same model with NSGA-II (deb2002). Ring 15, limit 1/2000:
+%   547.6 MEuro for the example, 546.2 for our DP (Fig. fig:reproduction, in the appendix). Software: Python, our own code for the DP.
 
 \subsection{Uncertain future}
 \label{sec:uncertainty}
 
-The first modification we made was to consider uncertainty, through 500 possible, simulated futures. For a given height $h$, the losses are no longer known for certain, but vary around the predicted value.
-% TO ADD, what is drawn at random in each future: rise of the water (half to twice as fast, the same draw for all areas),
+Our first modification is to consider uncertainty, through 500 simulated futures. For a given height $h$, the losses are no longer known for certain, but vary around the predicted value.
+\todo{1 sentence: what is drawn at random?}
+% In each future: rise of the water (half to twice as fast, the same draw for all areas),
 %   flood probability today (half to twice), losses (up to 30% lower or higher).
 Therefore, we first computed the average of these losses, used as the expected cost in the objective function:
 
@@ -51,8 +42,7 @@ Therefore, we first computed the average of these losses, used as the expected c
 \end{equation}
 
 We also used the conditional value at risk (CVaR) we have seen in class, in a risk-averse framework.
-% FROM YOUR PROPOSAL (1 sentence)
-While \citet{garner2018} make sure the dike holds in at least 80\% of the years and possible states, they do not consider the tail of the distribution of the damages; on the contrary, we aim to minimize the expected damages in the worst states, in addition to the investment:
+While \citet{garner2018} make sure the dike holds in at least 80\% of the years and possible states, they do not consider the tail of the distribution of the damages. On the contrary, we aim to minimize the investment plus the expected damages in the 5\% worst states:
 
 \begin{equation}
   \min\ I + \mathrm{CVaR}_{5\%}(L),
@@ -65,17 +55,16 @@ While \citet{garner2018} make sure the dike holds in at least 80\% of the years 
 \subsection{Several dikes, one budget}
 \label{sec:budget}
 
-Another extension we wanted to add to the initial model consists of considering decisions for different rings at the same time. The idea is to have them share a budget $B$. This leads to the following model, where $I_i$ and $L_i$ are the total investment and losses of area $i$, and $w_i$ a weight defined in Section~\ref{sec:fairness}:
+Our main extension consists of considering several dikes at the same time, and having them share a budget $B$. This leads to the following model, where $I_i$ and $L_i$ are the total investment and losses of area $i$, and $w_i$ a weight defined in Section~\ref{sec:fairness}:
 
 \begin{equation}
   \min\ \sum_i \big( I_i + w_i L_i \big) \quad \text{subject to} \quad \sum_i I_i \leq B
   \label{eq:budget}
 \end{equation}
 
-In this context, we consider a lot of dikes at the same time, which makes one large DP impossible.
-% CHANGED: "a lot of objectives" -> "a lot of dikes". The sum is still ONE objective; the number of states explodes.
+With so many dikes, one large DP is impossible.
 % TO ADD: the state would be the height of every dike at once: 451^71 combinations for France. This is the curse of dimensionality (lecture 17).
-\todo{The price, and how it is found}
+\todo{The price, 4 or 5 sentences: (1) Why is one large DP impossible? (2) What does $\mu$ replace, and why can each dike then be solved alone? (3) How do we find the right $\mu$? (4) What does $\mu$ mean for a policymaker? (5) This method was not seen in class: say it.}
 % TO ADD: only the budget links the dikes. We replace it by a price mu (Lagrange multiplier, lecture 2), and each dike solves its own DP,
 %   as if one euro of dike cost 1 + mu euros. If all the plans together are too expensive, we raise mu and solve again (bisection).
 %   mu is the shadow price of the budget: what one more euro would save, beyond its own cost.
@@ -91,27 +80,23 @@ In this context, we consider a lot of dikes at the same time, which makes one la
 \label{sec:fairness}
 
 Some papers point out that protecting a neighborhood based on its aggregated value tends to overprotect wealthy neighborhoods \citep{johnson2023}. However, the marginal benefit of money is decreasing: an additional euro is valued more by a poor household than by a rich one \citep{kind2017}.
-% FROM YOUR PROPOSAL (1 sentence)
 For instance, 1~\Meuro\ of poor people's houses might be more important to preserve than a single house that is worth 1~\Meuro.
-Therefore, we can modify the model to make a euro matter more when it is lost by a poorer household. This is equivalent to weighting the losses:
+Therefore, we weight the losses, so that a euro matters more when it is lost by a poorer household:
 
 \begin{equation}
   \omega_i = \left( \frac{\bar{y}}{y_i} \right)^{\varepsilon}, \qquad \varepsilon = 1.2
   \label{eq:equity}
 \end{equation}
 
-% FROM YOUR PROPOSAL (2 sentences)
 \noindent where $y_i$ is the average income of area $i$, $\bar{y}$ the average income of the country, and $\varepsilon$ the aversion to inequality ($\varepsilon = 0$ gives the standard model). With a single dike height, all neighborhoods behind the dike face the same flood probability, so the weights only change the protection level between areas.
 For this project, we chose $\varepsilon = 1.2$, the central value of \citet{kind2017}, but we also conducted a sensitivity analysis to check its relevance.
 % The test (appendix.ipynb, section D): epsilon from 0 to 3. Kind et al. use a range of 0.5 to 2.
 %   Investment in poorer areas, Dutch / French coast: +3.3% / +0.8% with 1.2; +5.9% / +1.8% with 2; +9.3% / +3.0% with 3.
 
-Concerning second homes, the weights are harder to decide: their owners are probably richer than the rest of the population, and one could argue politically that second homes are less important to protect. However, we decided to keep a neutral weight, equal to 1, for those houses.
-% CHANGED: "statistically richer" -> "probably richer" (we have no source). TO ADD, the reason: we do not know the income of the owners.
+Second homes are harder to weight: their owners are probably richer than the rest of the population, and one could argue politically that these homes are less important to protect. However, we decided to keep a neutral weight, equal to 1.
 % No data on second homes in the Dutch areas: s_i = 0 there.
 
 In our model, we value not only material losses ($M_i$), but also human losses ($D_i$). The latter are difficult to value, because a human life is priceless. We decided to follow the Dutch convention, in which a death costs 6.7~\Meuro\ \citep{deltares2011}. Unlike material losses, human losses are not weighted.
-% CHANGED: 6M dollars -> 6.7 million EUROS. D_i also includes distress and evacuation: 12,000 euros per flooded resident.
 % TO ADD, why no weight: a life already has the same value everywhere, for the rich and for the poor.
 With $s_i$ the share of second homes, this gives the following weights:
 
@@ -121,8 +106,7 @@ With $s_i$ the share of second homes, this gives the following weights:
 \end{equation}
 % TO ADD, if you want: w_i goes from 0.92 to 1.16 (Dutch coast) and from 0.93 to 1.13 (French coast).
 
-We propose two alternative fairness measures. The first one consists of ignoring home values and the amount of money that is lost because of a flood \citep{johnson2023}. In this context, we consider a flooded house as a disaster, no matter how it was valued. This is obviously extreme, and potentially costly. However, there might be a political gain to this approach, so we implemented it as well, at least for reference. With $V_i$ the losses and $N_i$ the number of flooded homes in area $i$, the weights are then defined as follows:
-% CHANGED: "probably very costly" -> "potentially costly". Your results: only +5.3% (Dutch coast) and +1.9% (French coast) of total cost.
+We propose two alternative fairness measures. The first one consists of ignoring home values and the amount of money that is lost because of a flood \citep{johnson2023}. In this context, a flooded house is a disaster, no matter how it was valued. This is obviously extreme, and potentially costly, but there might be a political gain to this approach. With $V_i$ the losses and $N_i$ the number of flooded homes in area $i$, the weights are then defined as follows:
 
 \begin{equation}
   w_i = \frac{\sum_j V_j \big/ \sum_j N_j}{V_i / N_i}
@@ -136,7 +120,7 @@ The other alternative measure consists of ensuring that everyone has a minimum l
   \label{eq:minimum}
 \end{equation}
 % TO ADD: 1/1000 is our choice; other levels are tested (Fig. fig:fairness). In the DP, heights that are too low are forbidden (infinite cost).
-\todo{Two other rules used in the results: nobody worse than today, and one objective per community}
+\todo{Two last rules, 1 sentence each: nobody worse than today; one objective per community}
 % TO ADD: nobody worse than today: the same constraint, with today's probability of each area as the limit (Table of section 4.3).
 %   One objective per community: residents split into a poorer and a richer half; we change the weight of the poorer half from 1/16 to 16
 %   and draw the Pareto front (weighting method, lecture 18).
@@ -144,7 +128,7 @@ The other alternative measure consists of ensuring that everyone has a minimum l
 \subsection{Who pays}
 \label{sec:payment}
 
-\todo{Loans over 30 years, French and Dutch payment rules}
+\todo{Who pays, 3 sentences: (1) What is $A$? (2) The French rule and its limit. (3) The Dutch rule.}
 % TO ADD: a raise that costs I is paid back over 30 years, with a constant yearly payment A. France: 100 MEuro cost 5.2 MEuro a year.
 %   French rule: 60% local, 40% State; the local tax cannot exceed 40 euros per inhabitant and per year.
 %   Dutch rule: 10% local water board, 40% all the water boards together, 50% State.
