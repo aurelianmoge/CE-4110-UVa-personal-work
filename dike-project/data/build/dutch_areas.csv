@@ -1,0 +1,43 @@
+ring,name,population,income_keur,woz_keur,density_per_km2
+1,Schiermonnikoog,884,29.4,332,110
+2,Ameland,3198,27.38,307,104
+3,Terschelling,2418,30.26,419,127
+4,Vlieland,333,33.4,322,1425
+5,Texel,12975,28.17,327,105
+6,Friesland en Groningen,1111665,26.94,240,240
+12,Wieringen,20704,28.4,280,97
+13,Noord-Holland,1115734,30.21,328,768
+14,Zuid-Holland,4118168,33.46,374,1985
+17,IJsselmonde,384163,27.64,261,3283
+18,Pernis,4395,30.1,239,3057
+19,Rozenburg,8982,29.4,230,3821
+20,Voorne-Putten,155985,31.94,280,857
+25,Goeree-Overflakkee,50176,30.56,293,227
+26,Schouwen Duivenland,33225,30.11,293,157
+27,Tholen en St. Philipsland,25426,27.32,230,194
+28,Noord-Beveland,7005,29.54,243,91
+29,Walcheren,113587,28.68,241,582
+30,Zuid-Beveland west,75721,29.46,273,295
+31,Zuid-Beveland oost,20411,26.4,244,289
+32,Zeeuwsch Vlaanderen,102901,29.87,234,147
+10,Mastenbroek,55936,28.29,327,616
+11,IJsseldelta,67975,26.87,295,518
+15,Lopiker- en Krimpenerwaard,200327,30.74,330,672
+16,Alblasserwaard en de Vijfheerenlanden,217628,29.13,302,579
+22,Eiland van Dordrecht,105572,29.54,256,2444
+23,Biesbosch,124,38.11,502,9
+24,Land van Altena,53815,29.48,321,348
+35,Donge,97301,29.64,297,808
+38,Bommelerwaard,46027,30.16,338,463
+41,Land van Maas en Waal,189395,29.07,297,785
+42,Ooij en Millingen,11969,30.05,295,402
+43,"Betuwe, Tieler- en Culemborgerwaarden",357060,29.85,317,605
+44,Kromme Rijn,740161,35.32,417,1325
+45,Gelderse Vallei,358333,30.42,356,1033
+47,Arnhemse- en Velpsebroek,74070,29.27,251,3848
+48,Rijn en IJssel,188923,28.56,271,537
+49,IJsselland,19964,30.68,320,212
+50,Zutphen,43658,28.86,261,1112
+51,Gorssel,12482,34.16,413,197
+52,Oost Veluwe,117831,29.42,319,389
+53,Salland,233566,29.49,296,586

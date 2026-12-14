@@ -1,4 +1,9 @@
 # ignore the files (to be updated according to the data processed)
 *.csv
+!dike-project/data/**/*.csv
 *.parquet
 venv/
+
+.solved.pkl
+.solved.pkl.new
+.DS_Store
