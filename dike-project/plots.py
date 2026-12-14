@@ -51,7 +51,7 @@ HEADERS = {
   "A12_random_errors": ("CHECK", "Do the results hold if the inputs are wrong in every area?"),
   "A13_exposure_map": ("DATA", "Who would be flooded without dikes?"),
   "A14_income_and_exposure": ("RESULT", "Are poorer neighbourhoods more exposed?")}
-REPORT = ["02_reproduction", "04_areas", "06_why_protected", "07_income_weights", "08_rules_and_budget",
+REPORT = ["01_tradeoff", "02_reproduction", "04_areas", "06_why_protected", "07_income_weights", "08_rules_and_budget",
           "09_efficiency_and_fairness", "10_two_communities", "11_real_systems"]
 
 def save(fig, name):
