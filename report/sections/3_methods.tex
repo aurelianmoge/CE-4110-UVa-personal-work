@@ -1,0 +1,100 @@
+% METHODS (15 points, and up to 5 bonus points for a method beyond the class)
+% Asked: how the problem is formulated, which optimization methods, which software,
+%        and a clear line between what existed before and what you added.
+% Material: guide, sections 1 and 4; README.md "What comes from where"
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Reproducing the original model}
+\label{sec:reproduction}
+
+\todo{NSGA-II, then dynamic programming: stage, state, decision}
+% deb2002 (NSGA-II), hadjimichael2020 (Rhodium)
+
+\begin{equation}
+  F_t(h) = \min_{u \geq 0}\ \big[\, e^{-\delta t}\, I(h, u) + L_t(h+u) + F_{t+1}(h+u) \,\big]
+  \label{eq:dp}
+\end{equation}
+
+\subsection{Uncertain future}
+\label{sec:uncertainty}
+
+\todo{500 futures, what is drawn at random, expected cost, risk aversion}
+% rockafellar2000 (CVaR)
+
+\begin{equation}
+  L_t(h) = \frac{1}{500} \sum_{s=1}^{500} L_{t,s}(h)
+  \label{eq:expected}
+\end{equation}
+
+\begin{equation}
+  \min\ I + \mathrm{CVaR}_{5\%}(L),
+  \qquad \mathrm{CVaR}_{5\%}(L) = \mathbb{E}\big[\, L \mid L \text{ among the 5\% highest} \,\big]
+  \label{eq:cvar}
+\end{equation}
+
+\subsection{Several dikes, one budget}
+\label{sec:budget}
+
+\todo{Why one large DP is impossible, the price, how it is found (bisection)}
+% fisher1981 (Lagrangian relaxation). This is the method beyond the class: say so.
+
+\begin{equation}
+  \min\ \sum_i \big( I_i + w_i L_i \big) \quad \text{subject to} \quad \sum_i I_i \leq B
+  \label{eq:budget}
+\end{equation}
+
+\begin{equation}
+  \min\ \sum_i \big[ (1+\mu)\, I_i + w_i L_i \big] - \mu B
+  \label{eq:lagrangian}
+\end{equation}
+
+\subsection{Equity weights and other fairness rules}
+\label{sec:fairness}
+
+% ---- Equity weights: the idea of the proposal, now inside Eq. (eq:budget)
+\todo{Equity weights: why a euro matters more to a poorer household, meaning of $\varepsilon$}
+% kind2017. epsilon = 0: standard model, no weight. Here epsilon = 1.2.
+% y_i: mean income of the residents of area i. \bar{y}: national mean income.
+% Example: an income 20% below the national mean gives (1/0.8)^1.2 = 1.31.
+
+\begin{equation}
+  \omega_i = \left( \frac{\bar{y}}{y_i} \right)^{\varepsilon}, \qquad \varepsilon = 1.2
+  \label{eq:equity}
+\end{equation}
+
+\todo{Why only the material losses are weighted, and why second homes keep a weight of 1}
+% V_i = M_i + D_i: material losses M_i, deaths and distress D_i (loss in a flood today).
+% D_i is not weighted: a life already has the same value everywhere.
+% s_i: share of second homes. The income of their owners is unknown: weight 1. s_i = 0 in the Dutch data.
+% w_i is the weight used in Eq. (eq:budget). It goes from 0.92 to 1.16 (Dutch coast) and from 0.93 to 1.13 (French coast).
+
+\begin{equation}
+  w_i = \frac{\big[ (1 - s_i)\, \omega_i + s_i \big]\, M_i + D_i}{M_i + D_i}
+  \label{eq:weights}
+\end{equation}
+
+% ---- The two other rules
+\todo{Every home the same; minimum for everyone}
+% johnson2023. N_i: homes flooded in area i. The loss per flooded home, w_i V_i / N_i, becomes equal everywhere.
+
+\begin{equation}
+  w_i = \frac{\sum_j V_j \big/ \sum_j N_j}{V_i / N_i}
+  \label{eq:homes}
+\end{equation}
+
+% P_{i,t}: flood probability of area i in year t, average over the 500 futures. Here w_i = 1.
+\begin{equation}
+  P_{i,t} \leq \frac{1}{1000} \quad \text{for every area } i \text{ and every year } t
+  \label{eq:minimum}
+\end{equation}
+
+\subsection{Who pays}
+\label{sec:payment}
+
+\todo{Loans over 30 years, French and Dutch payment rules}
+
+\begin{equation}
+  A = I\, \frac{\delta}{1 - e^{-30\,\delta}}
+  \label{eq:loan}
+\end{equation}

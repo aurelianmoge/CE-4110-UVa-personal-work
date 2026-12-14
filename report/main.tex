@@ -1,0 +1,36 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,textcomp}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,tabularx}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\def\UrlBreaks{\do\/\do\-\do\_}        % long web addresses can be cut
+\graphicspath{{figures/}}
+\newcommand{\euro}{\texteuro}
+\newcommand{\Meuro}{M\texteuro}
+\newcommand{\todo}[1]{\textbf{[#1]}}          % search for "todo" before submitting
+
+\title{\todo{Title}}
+\author{Aurelian Moge\\ \small CE 6250 -- Environmental Systems Modeling and Management}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\input{sections/0_abstract}
+\input{sections/1_introduction}
+\input{sections/2_data_and_model}
+\input{sections/3_methods}
+\input{sections/4_results}
+\input{sections/5_conclusions}
+\input{sections/6_ai_use}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

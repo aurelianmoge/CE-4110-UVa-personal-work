@@ -1,0 +1,64 @@
+% DATA AND MODEL (15 points)
+% Asked: the data and the model, and how they were acquired.
+% Material: guide, section 3; data/README.md (value, source and quality of every input)
+\section{Data and model}
+\label{sec:data}
+
+\subsection{The original model}
+\label{sec:model}
+
+\todo{Who made it, what the planner decides, what the trade-off is}
+
+\begin{equation}
+  \min_{u}\ \sum_{t} e^{-\delta t}\,\big[\, I(h_{t-1}, u_t) + P_t V_t \,\big],
+  \qquad h_t = h_{t-1} + u_t, \quad u_t \geq 0
+  \label{eq:objective}
+\end{equation}
+
+\begin{align}
+  I(h_{t-1}, u_t) &=
+    \begin{cases}
+      0 & \text{if } u_t = 0\\
+      (c + b\,u_t)\, e^{\lambda (h_{t-1} + u_t)} & \text{if } u_t > 0
+    \end{cases}
+    \label{eq:investment}\\
+  P_t &= P_0\, e^{\alpha (\eta t - h_t)} \label{eq:probability}\\
+  V_t &= V_0\, e^{\gamma t + \zeta h_t} \label{eq:loss}
+\end{align}
+
+% Same model as in the proposal, where c is written kappa and b is written nu.
+\begin{table}[htbp]
+  \centering
+  \caption{\todo{Caption: parameters of dike ring 15, \citet{eijgenraam2014}}}
+  \label{tab:parameters}
+  \small
+  \begin{tabular}{llrl}
+    \toprule
+    Symbol & Meaning & Value & Unit\\
+    \midrule
+    $c$       & Fixed cost of a raise                        & 125.64   & \Meuro\\
+    $b$       & Cost per cm                                  & 1.127    & \Meuro/cm\\
+    $\lambda$ & Increase of the cost with height             & 0.0098   & 1/cm\\
+    $P_0$     & Flood probability today                      & 0.00137  & 1/yr\\
+    $\alpha$  & Decrease of the flood probability with height & 0.0502  & 1/cm\\
+    $\eta$    & Rise of the water                            & 0.76     & cm/yr\\
+    $V_0$     & Loss if flooded today                        & 11\,810  & \Meuro\\
+    $\gamma$  & Growth of the losses                         & 0.02     & 1/yr\\
+    $\zeta$   & Increase of the losses with height           & 0.00376  & 1/cm\\
+    $\delta$  & Discount rate                                & 0.04     & 1/yr\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{The Dutch and French coasts}
+\label{sec:coasts}
+
+\todo{Which places, where the data come from, what is assumed, which inputs are weak}
+% Sources: deltares2011, slager2017, andre2013, insee2019, cbs2022, cerema2022
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{areas.png}
+  \caption{\todo{Caption}}
+  \label{fig:areas}
+\end{figure}
