@@ -141,7 +141,8 @@ In words: add up, over 300 years, what we spend on the dike and what floods cost
 \toprule
 \textbf{Input} & \textbf{Dutch coast} & \textbf{French coast} & \textbf{Quality}\\
 \midrule
-Flood probability today & 1/2000 to 1/10{,}000, official & 1/100 everywhere, our assumption & \textbf{weak} for France\\
+Flood probability today & 1/2000 to 1/10{,}000, official & from the official flood maps (1/17 to 1/2{,}750); 1/100 where there is none & \textbf{weak} to fair for France\\
+Rise of the sea & IPCC, local: 0.61 to 0.66 cm/yr & IPCC, local: 0.54 to 0.74 cm/yr & solid\\
 Residents flooded at once & official, per section & half of those exposed, our assumption & \textbf{weak} for France\\
 Cost of dikes & official, per section & 1.2 \Meuro\ per km for 50 cm, from the works after the Xynthia storm & fair\\
 Discount rate, growth & 2.25\%, 2\% & 3.2\%, 1.6\% & official\\
@@ -382,8 +383,8 @@ Each figure: how to read it, what it shows, what it implies, what can be discuss
 \fig[0.86\textwidth]{06_why_protected.png}{$\star$ Notebook, section 4.}
 \begin{itemize}
 \item \textbf{Read.} One point per area. Higher = better protected. Top: Dutch coast, bottom: French coast. Each column tests one explanation. Rank correlation: $+1$ = same order, 0 = no link, $-1$ = opposite order.
-\item \textbf{Shows.} Density is by far the strongest link (0.85 and 0.95). House value: no link on the Dutch coast, a negative one on the French coast ($-0.33$), so expensive places do not come first. Income goes in opposite directions: $+0.32$ on the Dutch coast (not significant), $-0.50$ on the French one.
-\item \textbf{Implies.} Efficiency is not automatically ``for the rich''. In France the dense ports (Calais, Dunkerque, Le Havre) are poorer, so the cheapest plans protect poorer areas better. At equal density, the link with income almost disappears ($-0.08$) or is halved ($-0.25$).
+\item \textbf{Shows.} Density is by far the strongest link (0.85 and 0.95). House value: no link on the Dutch coast, a negative one on the French coast ($-0.35$), so expensive places do not come first. Income goes in opposite directions: $+0.32$ on the Dutch coast (not significant), $-0.51$ on the French one.
+\item \textbf{Implies.} Efficiency is not automatically ``for the rich''. In France the dense ports (Calais, Dunkerque, Le Havre) are poorer, so the cheapest plans protect poorer areas better. At equal density, the link with income almost disappears ($-0.08$) or is halved ($-0.28$).
 \item \textbf{Discuss.} The link with density is partly built in: the model looks for the most useful euro. The surprise is income. And this compares \emph{areas}; it says nothing about poor people inside an area.
 \end{itemize}
 
@@ -396,16 +397,16 @@ Each figure: how to read it, what it shows, what it implies, what can be discuss
     \cmidrule(lr){2-4}\cmidrule(lr){5-7}
     Budget & Shadow price & Losses & Median area & Shadow price & Losses & Median area\\
     \midrule
-    100\% & 0.0  & 1{,}808 \Meuro  & 1/3606 & 0.0  & 1{,}112 \Meuro  & 1/1542\\
-    75\%  & 0.9  & 2{,}707 \Meuro  & 1/2725 & 1.4  & 2{,}572 \Meuro  & 1/483\\
-    50\%  & 3.5  & 4{,}623 \Meuro  & 1/1998 & 6.1  & 6{,}547 \Meuro  & 1/142\\
-    25\%  & 22.3 & 11{,}410 \Meuro & 1/1102 & 30.4 & 20{,}533 \Meuro & 1/41\\
+    100\% & 0.0  & 1{,}795 \Meuro  & 1/3618 & 0.0  & 1{,}019 \Meuro  & 1/1491\\
+    75\%  & 0.9  & 2{,}694 \Meuro  & 1/2714 & 1.5  & 2{,}522 \Meuro  & 1/593\\
+    50\%  & 3.4  & 4{,}530 \Meuro  & 1/2073 & 6.0  & 6{,}346 \Meuro  & 1/159\\
+    25\%  & 21.0 & 10{,}836 \Meuro & 1/1153 & 26.9 & 19{,}000 \Meuro & 1/47\\
     \bottomrule
   \end{tabular}
 \end{center}
 \begin{itemize}
 \item \textbf{Read.} Shadow price: what one more euro of dikes would save, \emph{beyond} its own cost (\euro). Losses: total, discounted. Median area: its flood probability, mean of the next 100 years.
-\item \textbf{Shows.} With half of the money, one more euro would save 3.50 \euro\ (Dutch coast) or 6.10 \euro\ (French coast) beyond its cost. In the median French area, protection falls from 1/1542 to 1/142.
+\item \textbf{Shows.} With half of the money, one more euro would save 3.42 \euro\ (Dutch coast) or 5.96 \euro\ (French coast) beyond its cost. In the median French area, protection falls from 1/1491 to 1/159.
 \end{itemize}
 
 \begin{itemize}
@@ -417,7 +418,7 @@ Each figure: how to read it, what it shows, what it implies, what can be discuss
 \fig[0.86\textwidth]{07_income_weights.png}{$\star$ Notebook, section 5. Left: real incomes. Right: imagined.}
 \begin{itemize}
 \item \textbf{Read.} How much more (or less) is invested in the areas below and above the national mean income, when equity weights are added.
-\item \textbf{Shows.} With real incomes: $+3.3\%$ in poorer Dutch areas and $+0.8\%$ in poorer French ones. With income gaps three times larger: $+13.5\%$ and $+4.3\%$.
+\item \textbf{Shows.} With real incomes: $+3.5\%$ in poorer Dutch areas and $+1.0\%$ in poorer French ones. With income gaps three times larger: $+13.8\%$ and $+4.0\%$.
 \item \textbf{Implies.} The weights go in the right direction, but they are a weak tool here. This answers the idea of the proposal: an honest ``it works, but little'', with a reason.
 \item \textbf{Discuss.} Would $\varepsilon = 2$ change the message? Only by a few centimetres (section 4.4). In cities with strong contrasts between dikes, such as New Orleans, the answer could be different.
 \end{itemize}
@@ -425,7 +426,7 @@ Each figure: how to read it, what it shows, what it implies, what can be discuss
 \fig[0.9\textwidth]{08_rules_and_budget.png}{$\star$ Notebook, section 5. The central figure for ``one shared budget''.}
 \begin{itemize}
 \item \textbf{Read.} Each bar compares a rule with the cheapest plans, \emph{with the same money}. Top: losses. Bottom: residents flooded. From left to right the budget shrinks.
-\item \textbf{Shows.} Income weights: $+1\%$ of losses at most. Every home the same: $+10$ to $+14\%$ of losses on the Dutch coast, but 6 to 8\% fewer residents flooded. A minimum of 1/1000: $+3\%$ of losses with the full Dutch budget, $+36\%$ with half of it. In France, even the full budget cannot pay for it.
+\item \textbf{Shows.} Income weights: $+1\%$ of losses at most. Every home the same: $+8$ to $+13\%$ of losses on the Dutch coast, but 7 to 9\% fewer residents flooded. A minimum of 1/1000: $+2\%$ of losses with the full Dutch budget, $+28\%$ with half of it. In France, even the full budget cannot pay for it.
 \item \textbf{Implies.} Fairness is cheap when money is sufficient and expensive when it is not. A minimum protects the weakest areas first, and the others pay when the budget is cut.
 \item \textbf{Discuss.} Differences of 1 or 2\% mean nothing (plans move in steps).
 \end{itemize}
@@ -433,7 +434,7 @@ Each figure: how to read it, what it shows, what it implies, what can be discuss
 \fig{09_efficiency_and_fairness.png}{$\star$ Notebook, section 5. The main result.}
 \begin{itemize}
 \item \textbf{Read, left.} Horizontal: what a rule costs more than the cheapest plans. Vertical: protection of the \emph{worst} protected area. Up is fairer, left is cheaper. \textbf{Right.} The same cost, per resident who is no longer flooded.
-\item \textbf{Shows.} A 1/1000 minimum costs $+0.6\%$ (Dutch coast) and $+24.9\%$ (French coast). Per flooding avoided, this minimum costs almost the same: 64{,}000 and 71{,}000 \euro. (With stricter ones, the Dutch coast becomes more expensive.)
+\item \textbf{Shows.} A 1/1000 minimum costs $+0.6\%$ (Dutch coast) and $+24.3\%$ (French coast). Per flooding avoided, this minimum costs almost the same: 69{,}000 and 76{,}000 \euro. (With stricter ones, the Dutch coast becomes more expensive.)
 \item \textbf{Implies.} France does not pay more because fairness is more expensive there, but because there is more to do: with the cheapest plans, 31 French areas are below 1/1000 and no Dutch one. A single European standard would not be the same effort for all.
 \item \textbf{Also.} ``Nobody worse than today'' costs $+27\%$ on the Dutch coast: the model would let 19 of the 31 areas become less safe, because they are so safe already. Politically, hard to accept.
 \item \textbf{Discuss.} ``The worst area'' is one way to measure fairness (the idea of the philosopher John Rawls: judge a society by its worst-off). One tiny area can decide everything.
@@ -442,7 +443,7 @@ Each figure: how to read it, what it shows, what it implies, what can be discuss
 \fig[0.9\textwidth]{10_two_communities.png}{$\star$ Notebook, section 5. The suggestion of the professor: one objective per community.}
 \begin{itemize}
 \item \textbf{Read.} Each point is a way to share the same budget. Horizontal: flooded residents of the richer half. Vertical: those of the poorer half. The labels are the weight given to the poorer half.
-\item \textbf{Shows.} What one half gains, the other loses: a Pareto front. Counting the poorer half twice costs about 3\% more losses overall.
+\item \textbf{Shows.} What one half gains, the other loses: a Pareto front. Counting the poorer half twice costs about 3\% more losses overall. With the cheapest plans, the two coasts are opposite: most residents flooded are in the poorer half on the Dutch coast (10{,}094 against 1{,}901), in the richer half on the French one (18{,}787 against 1{,}397).
 \item \textbf{Implies.} No point is ``the right one''. The model shows the choices, society chooses.
 \item \textbf{Discuss.} On the Dutch coast the richer half is \emph{one} area, Zuid-Holland-Kust, so that curve says less. The French one is more solid.
 \end{itemize}
@@ -452,7 +453,7 @@ Each figure: how to read it, what it shows, what it implies, what can be discuss
 \fig[0.9\textwidth]{11_real_systems.png}{$\star$ Notebook, section 6.}
 \begin{itemize}
 \item \textbf{Read.} One point per area: the local tax it needs for its best plan. Red crosses: above the French limit of 40 \euro\ per inhabitant and per year. Three rows, from no help to a lot of help.
-\item \textbf{Shows.} Alone: 19 of 31 Dutch and 13 of 71 French areas are above the limit. With the French rule: 13 and 5. With the Dutch rule: 3 and 0.
+\item \textbf{Shows.} Alone: 17 of 31 Dutch and 14 of 71 French areas are above the limit. With the French rule: 12 and 5. With the Dutch rule: 2 and 0.
 \item \textbf{Implies.} The best plan on paper is useless if the area cannot pay for it. Sharing the cost is a fairness tool as strong as the rules on protection. The French limit creates a problem for a few small places with many second homes.
 \item \textbf{Discuss.} National money is not free: all taxpayers pay, including those who live far from the sea.
 \end{itemize}
@@ -462,8 +463,8 @@ Each figure: how to read it, what it shows, what it implies, what can be discuss
 \fig[0.95\textwidth]{12_assumptions.png}{Notebook, section 7. In the report as a few sentences.}
 \begin{itemize}
 \item \textbf{Read.} Each row changes one assumption. If the points stay near the dotted line, the result does not depend on it.
-\item \textbf{Shows.} A 1/1000 minimum always costs more on the French coast (12 to 45\%) than on the Dutch one (0.2 to 2.3\%). Income weights never move the investment of any area by more than 13\%.
-\item \textbf{Fragile.} The losses when every area pays alone: between 10 and 48 times the best plans in France.
+\item \textbf{Shows.} A 1/1000 minimum always costs more on the French coast (12 to 43\%) than on the Dutch one (0.2 to 2.1\%). Income weights never move the investment of any area by more than 16\%.
+\item \textbf{Fragile.} The losses when every area pays alone: between 10 and 44 times the best plans in France.
 \item \textbf{Discuss.} One change at a time does not test several errors together. \texttt{appendix.ipynb} does it with random errors: the links with density and income keep their sign.
 \end{itemize}
 

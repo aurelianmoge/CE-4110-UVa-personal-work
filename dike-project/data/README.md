@@ -24,7 +24,7 @@ The notebooks only need the files above. To rebuild the data, in this order (eac
 | Distress and evacuation | 12,000 € per resident flooded | Deltares (2011) | solid for the Netherlands; applied to France |
 | Deaths | 6.7 M€ per death, injuries included | Deltares (2011) | same. The French official value is lower, about 3 M€; "not counted" is tested |
 | Number of deaths, France | depends on depth; 15% of residents evacuated | SSM2017; Deltares (2011) | fair. Check: 0.24% of the flooded residents (median area), against 0.27% on the Dutch coast |
-| Sea-level rise | +60 cm by 2100 | rule of the French coastal risk plans (2011) | solid; the Dutch study used about +85 cm |
+| Sea-level rise | local, 0.54 to 0.74 cm a year (+43 to +59 cm from 2020 to 2100): IPCC AR6 median, scenario SSP2-4.5, at the nearest tide gauge (else the IPCC grid), with the movement of the land | IPCC AR6 (Fox-Kemper et al. 2021; Zenodo 6382554) | solid; high emissions (SSP5-8.5) and the old 0.67 everywhere tested |
 | Uncertainty of the sea-level rise | x0.5 to x2, the same draws for all areas | our range | fair; x1.5 and x2.5 tested |
 | How the cost grows with height | same curve | Cerema / Eau France (2014) | fair |
 | Loans | every raise is paid back over 30 years; an area that cannot afford its best plan raises its dike again when the loan is paid back | our rule | a choice |
@@ -37,7 +37,7 @@ The notebooks only need the files above. To rebuild the data, in this order (eac
 |---|---|---|---|
 | Discount rate | 2.25% | 3.2% | official rates; 4% tested |
 | Growth of losses | 2% | 1.6% a year | Eijgenraam et al.; French flood-programme rules |
-| Flood probability today | 1/2,000 to 1/10,000 per section, after the works in progress (Deltares 2011, Table 3.2) | 1/100 everywhere: dikes rebuilt since 2010 are designed for a Xynthia-like event | Netherlands solid; France **weak**: the same for all areas. x0.5 and x2 tested |
+| Flood probability today | 1/2,000 to 1/10,000 per section, after the works in progress (Deltares 2011, Table 3.2) | official flood maps (TRI, Floods Directive, 2020): such that the residents flooded each year are the same as in the maps (frequent event 1/30, medium 1/100, rare 1/1000); 1/100 where the maps cover less than a quarter of the residents | Netherlands solid; France fair where mapped (80% of the residents), **weak** elsewhere. x0.5 and x2 tested |
 | Cost of dikes | cost of dividing the probability by 10, per section (Table 4.3) | 1.2 M€ per km for 50 cm: 290 M€ for 240 km after Xynthia (ministry, 2019). Check: La Couarde, 5.8 M€ for 4 km | Netherlands solid; France fair: the same per km everywhere. x0.5 and x2 tested |
 | Raise that divides the probability by 10 | 30 to 250 cm per section, read on a map (Figure 4.3) | 38 cm: middle of five sites (SHOM-CETMEF 2012, Cerema) | fair. The French value covers the water level, not the waves, so it is probably too favourable |
 | Residents flooded in one event | per section (Table 4.2) | half of the exposed residents. Official maps of the Xynthia coast: 25% to 97%, 54% together | Netherlands solid; France **weak**: losses x1/2 to x2 tested |
