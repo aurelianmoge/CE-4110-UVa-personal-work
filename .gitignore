@@ -7,3 +7,6 @@ venv/
 .solved.pkl
 .solved.pkl.new
 .DS_Store
+
+# the report is written on Overleaf, and published later
+report/
