@@ -55,5 +55,4 @@ References are listed in `data/README.md`.
 I used Claude AI (Anthropic) for this study. First, I used it as an integrated tool in my Visual Studio Code session, to help me
 code, implement the model I designed, and plot some results. Some parts were fully written by it, although reviewed by myself
 then. Second, I used it to find additional bibliographical references and data sources. The research question, the ideas and
-interpretations, and the text of the report are all my own, except the figure captions and tables, and language
-corrections.
+interpretations, and the text of the report are all my own, except language corrections.
