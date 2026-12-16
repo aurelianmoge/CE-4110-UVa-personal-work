@@ -55,8 +55,8 @@ REPORT = ["01_tradeoff", "02_reproduction", "04_areas", "06_why_protected", "07_
           "09_efficiency_and_fairness", "10_two_communities", "11_real_systems"]
 
 def save(fig, name):
-  """Writes the figure in figures/, with its header. The figures of the report are also written in ../report/figures, without
-  the header, because they have a caption there."""
+  """Adds the header of the figure and shows it. The figures of the report are also written, without the header (they have a
+  caption there), in ../report/figures when that folder exists."""
   report = os.path.join(HERE, "..", "report", "figures")
   if name in REPORT and os.path.isdir(report):
     ending = ".png" if name == "04_areas" else ".pdf"              # the map has too many points for a pdf
@@ -68,8 +68,6 @@ def save(fig, name):
                  bbox=dict(facecolor=KIND[kind], edgecolor="none", pad=3))
   end = tag.get_window_extent(fig.canvas.get_renderer()).x1/fig.bbox.width
   fig.text(end + 0.14/fig.get_figwidth(), y, question, fontsize=14, fontweight="bold", va="bottom")
-  os.makedirs(os.path.join(HERE, "figures"), exist_ok=True)
-  fig.savefig(os.path.join(HERE, "figures", name + ".png"), dpi=200, bbox_inches="tight")
   plt.show()
 
 def logAxis(axis, ticks, labels=None):
