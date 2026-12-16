@@ -49,3 +49,10 @@ cached until `dikes.py` or `data/areas.csv` change.
 | Income weights (Kind et al. 2017), counting homes (Johnson and Geldner 2023) | these rules compared with the same budget, in two countries, with two funding rules |
 
 References are listed in `data/README.md`.
+
+## Use of AI
+
+I used Claude AI (Anthropic) for this study. First, I used it as an integrated tool in my Visual Studio Code session, to help me
+code, implement the model I designed, and plot some results. Some parts were fully written by it, although reviewed by myself
+then. Second, I used it to find additional bibliographical references and data sources. The research question, the ideas and
+interpretations, and the text of the report are all my own.

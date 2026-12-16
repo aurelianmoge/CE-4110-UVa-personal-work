@@ -23,51 +23,15 @@ NUMBERS = {"minimum": "Cost of a 1/1000 minimum\n(% of total cost)",
            "income": "Largest effect of income weights\non the investment of an area (%)",
            "own": "Flood losses if no home pays more\nthan 200 € a year (x1 = best plans)"}
 
-KIND = {"DATA": GREY, "ASSUMPTION": "#8e44ad", "CHOICE": "#00866b", "RESULT": "#222222", "CHECK": "#b7791f"}
-HEADERS = {
-  "01_tradeoff": ("RESULT", "How high should the first raise be?"),
-  "02_reproduction": ("CHECK", "Do we find the same result as the original model?"),
-  "03_three_planners": ("RESULT", "Does uncertainty change the plan?"),
-  "04_areas": ("DATA", "Which places do we compare?"),
-  "05_what_plans_achieve": ("RESULT", "What do the best plans change?"),
-  "06_why_protected": ("RESULT", "What explains the protection of an area?"),
-  "07_income_weights": ("RESULT", "Do income weights move money towards poorer areas?"),
-  "08_rules_and_budget": ("RESULT", "What does each rule cost, with the same budget?"),
-  "09_efficiency_and_fairness": ("RESULT", "How much does it cost to protect the worst-off better?"),
-  "10_two_communities": ("RESULT", "One objective per community: what one gains, what the other loses"),
-  "11_real_systems": ("RESULT", "Would the French and the Dutch payment rules work on both coasts?"),
-  "12_assumptions": ("CHECK", "Do the results hold if one assumption changes?"),
-  "A01_inputs": ("ASSUMPTION", "What differs between the two coasts?"),
-  "A02_value_of_a_flood": ("CHOICE", "What do we count as a loss?"),
-  "A03_official_optimum": ("CHECK", "Does our model agree with the official Dutch study?"),
-  "A04_futures": ("ASSUMPTION", "How fast could the water rise?"),
-  "A05_four_areas": ("RESULT", "What does a best plan look like?"),
-  "A06_who_is_protected": ("RESULT", "What does each rule change, area by area?"),
-  "A07_safer_than_today": ("RESULT", "Do the cheapest plans leave some areas less safe than today?"),
-  "A08_house_prices": ("CHOICE", "What if losses followed house prices?"),
-  "A09_second_homes": ("CHOICE", "Should second homes count?"),
-  "A10_who_can_pay": ("RESULT", "What if every area pays for its own dike?"),
-  "A11_same_conditions": ("RESULT", "Why do the two countries differ?"),
-  "A12_random_errors": ("CHECK", "Do the results hold if the inputs are wrong in every area?"),
-  "A13_exposure_map": ("DATA", "Who would be flooded without dikes?"),
-  "A14_income_and_exposure": ("RESULT", "Are poorer neighbourhoods more exposed?")}
 REPORT = ["01_tradeoff", "02_reproduction", "04_areas", "06_why_protected", "07_income_weights", "08_rules_and_budget",
           "09_efficiency_and_fairness", "10_two_communities", "11_real_systems"]
 
 def save(fig, name):
-  """Adds the header of the figure and shows it. The figures of the report are also written, without the header (they have a
-  caption there), in ../report/figures when that folder exists."""
+  """Shows the figure. The figures of the report are also written in ../report/figures, when that folder exists."""
   report = os.path.join(HERE, "..", "report", "figures")
   if name in REPORT and os.path.isdir(report):
     ending = ".png" if name == "04_areas" else ".pdf"              # the map has too many points for a pdf
     fig.savefig(os.path.join(report, name.split("_", 1)[1] + ending), dpi=300, bbox_inches="tight")
-  kind, question = HEADERS[name]
-  box = fig.get_tightbbox(fig.canvas.get_renderer())               # inches
-  x, y = box.x0/fig.get_figwidth(), (box.y1 + 0.22)/fig.get_figheight()
-  tag = fig.text(x, y, " " + kind + " ", color="white", fontsize=11, fontweight="bold", va="bottom",
-                 bbox=dict(facecolor=KIND[kind], edgecolor="none", pad=3))
-  end = tag.get_window_extent(fig.canvas.get_renderer()).x1/fig.bbox.width
-  fig.text(end + 0.14/fig.get_figwidth(), y, question, fontsize=14, fontweight="bold", va="bottom")
   plt.show()
 
 def logAxis(axis, ticks, labels=None):
