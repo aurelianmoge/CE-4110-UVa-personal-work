@@ -23,6 +23,10 @@
    (7.60; 2.75), when 15% of them have been evacuated (value of the Dutch cost-benefit study for the coast).
 7. HOUSE PRICE. Median EUR/m2 of the sales of 2022-2025 within 300 m of exposed homes (DVF, the tax register of sales;
    sales of a single home, with or without a garage).
+8. FLOODED TODAY. Official flood maps of the European Floods Directive (TRI maps, 2020 reporting, Georisques): the zones
+   flooded by the sea in a frequent (10 to 30 years), medium (100 years or more, dikes may fail) and rare (1000 years) event.
+   Exposed residents whose cell centre is in each zone, and in the outline of a territory with a map of sea floods (covered):
+   the maps exist only for the territories at high risk (TRI).
 
 Files needed in the cache folder:
   insee.zip     see build_neighbourhoods.py
@@ -30,13 +34,14 @@ Files needed in the cache folder:
   communes.json https://geo.api.gouv.fr/communes?fields=code,nom,codeEpci,codeDepartement,population&format=json
   epci.json     https://geo.api.gouv.fr/epcis?fields=code,nom,population
   osm_coast.json  {id: [[lon, lat], ...]}, the ways natural=coastline of mainland France (Overpass API)
-The sales are downloaded by the script (sales.csv.gz, about 150 MB of downloads).
+The sales and the flood maps are downloaded by the script (sales.csv.gz, about 150 MB; tri/*.zip, about 1.6 GB).
 Also writes french_cells.npz in the cache: the exposed share of each cell, used by build_neighbourhoods.py (run this first).
   python data/build/build_french_areas.py CACHE_FOLDER"""
-import io, json, os, sys, time, urllib.request, zipfile
+import io, json, os, sys, time, urllib.error, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import pandas as pd
+import shapefile                                                     # pyshp, to read the flood maps
 import shapely
 from pyproj import Transformer
 from scipy.spatial import cKDTree
@@ -199,13 +204,53 @@ distance, nearest = cKDTree(low[["e", "n"]].values + 100).query(
 price = sales["price"][distance < 300].groupby(low["area"].values[nearest[distance < 300]]).median()
 print("Sales near exposed homes:", (distance < 300).sum())
 
+######################## Flooded today: official flood maps ########################
+os.makedirs(path("tri"), exist_ok=True)
+SCENARIOS = {"01for": "frequent", "02moy": "medium", "04fai": "rare"}
+zones = {s: ([], []) for s in [*SCENARIOS.values(), "covered"]}     # outer rings, holes; covered: outline of the territory
+
+def readRings(z, name, zone):
+  """Adds the rings of a shapefile of the zip z to zones[zone] (a hole turns counter-clockwise, area > 0)."""
+  read = lambda ext: io.BytesIO(z.read(name[:-4] + ext))
+  for shape in shapefile.Reader(shp=read(".shp"), shx=read(".shx"), dbf=read(".dbf")).shapes():
+    for ring in np.split(np.array(shape.points), shape.parts[1:]):
+      dx, dy = ring[:, 0] - ring[0, 0], ring[:, 1] - ring[0, 1]
+      area = (dx[:-1]*dy[1:] - dx[1:]*dy[:-1]).sum()/2
+      hole = area > 0 and zone != "covered"                           # an outline has no holes
+      if len(ring) >= 4 and abs(area) > 1: zones[zone][hole].append(shapely.polygons(ring))
+
+for department in sorted(set(x["town"].str[:2])):
+  file = path("tri/tri%s.zip" % department)
+  if not os.path.exists(file):
+    try: urllib.request.urlretrieve("https://files.georisques.fr/di_2020/tri_2020_sig_di_%s.zip" % department, file)
+    except urllib.error.HTTPError: continue                          # no territory at high risk in this department
+  z = zipfile.ZipFile(file)
+  sea = {n.split("/")[-2] for n in z.namelist() if "_inondable_03_" in n.lower()}   # territories with a map of sea floods
+  for name in z.namelist():                                          # folder/n_tri_NAME_inondable_03_01for_s_017.shp: 03 = the sea
+    folder, layer = name.split("/")[-2], name.split("/")[-1].lower()
+    if folder not in sea: continue
+    if "_inondable_03_" in layer and layer[-15:-10] in SCENARIOS: readRings(z, name, SCENARIOS[layer[-15:-10]])
+    elif layer.endswith(".shp") and layer[-14:-7] == "_tri_s_": readRings(z, name, "covered")   # n_tri_NAME_tri_s_017.shp
+
+centre = shapely.points(*Transformer.from_crs(3035, 2154, always_xy=True).transform(x["e"].values + 100, x["n"].values + 100))
+def within(polygons):
+  inside = np.zeros(len(x), bool)
+  if polygons: inside[shapely.STRtree(polygons).query(centre, predicate="within")[0]] = True
+  return inside
+for scenario, (outer, holes) in zones.items():
+  inside = within(outer) & ~within(holes)
+  x["tri_" + scenario] = x["residents"]*inside
+  print("Exposed residents in the %s flood zone of the official maps: %.0f thousand" % (scenario, x["tri_" + scenario].sum()/1e3))
+x["tri_covered"] = np.maximum(x["tri_covered"], x["tri_rare"])        # flooded in the maps, so in a mapped territory
+
 ######################## One row per area ########################
 REGION = {"Hauts-de-France": "59 62 80", "Normandie": "76 14 50", "Bretagne": "35 22 29 56", "Pays de la Loire": "44 85",
           "Nouvelle-Aquitaine": "17 33 40 64", "Occitanie": "30 34 11 66", "Provence": "13 83 06"}
 region = {department: r for r, departments in REGION.items() for department in departments.split()}
 x["homes_e"], x["homes_n"] = x["main"]*(x["e"] + 100), x["main"]*(x["n"] + 100)
 a = x.groupby("area")[["residents", "income", "main", "second", "km2", "homes_e", "homes_n",
-                       "loss_dutch", "loss_french", "depth", "floor", "flats", "deaths"]].sum()
+                       "loss_dutch", "loss_french", "depth", "floor", "flats", "deaths",
+                       "tri_covered", "tri_frequent", "tri_medium", "tri_rare"]].sum()
 a["homes"] = a["main"] + a["second"]
 a["lon"], a["lat"] = to_lonlat.transform((a["homes_e"]/a["main"]).values, (a["homes_n"]/a["main"]).values)   # centre of the homes
 for c in ("loss_dutch", "loss_french", "depth", "floor", "flats"): a[c] = a[c]/a["homes"]      # mean of the exposed homes (k EUR, m, m2)
@@ -229,7 +274,8 @@ NICER = {"Métropole Nice Côte d'Azur": "Nice", "Région Nazairienne et de l'Es
 a["name"] = a["name"].replace(NICER)
 a = a[a["homes"] >= 500].sort_values("homes", ascending=False)
 out = a[["name", "residents", "homes", "second", "income_ratio", "km_of_coast", "payers", "km2", "lon", "lat",
-         "region", "depth", "floor", "flats", "loss_dutch", "loss_french", "deaths", "price_m2"]].round(3)
+         "region", "depth", "floor", "flats", "loss_dutch", "loss_french", "deaths", "price_m2",
+         "tri_covered", "tri_frequent", "tri_medium", "tri_rare"]].round(3)
 out.to_csv(os.path.join(here, "french_areas.csv"), index_label="code")
 print(len(out), "areas,", round(out["residents"].sum()), "residents,", round(out["homes"].sum()), "homes,", round(out["km_of_coast"].sum()), "km")
 print(out.head(30).to_string())

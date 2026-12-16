@@ -72,14 +72,15 @@ class Area():
     prices: "group" or "region": material losses follow the house prices, see priceRatio
     rates: use the discount rate and the growth of this country instead
     start: flood probability today, the same for all areas
-    rise: rise of the water (cm per year)
+    rise: rise of the water (cm per year), the same for all areas
+    high_emissions: local rise of the sea with high emissions (IPCC scenario SSP5-8.5)
     decimation: raise (cm) that divides the flood probability by 10, the same for all areas
     errors: seed of random errors in the inputs of this area. Dike costs, losses and flood probability
             are multiplied by 1/2 to 2, alpha by 3/4 to 4/3"""
 
   def __init__(self, name, known_future=False, worst=None, delta=None, slr=2.0, cost=1.0,
                flood_today=1.0, material="material", people=1.0, prices=None, rates=None, start=None, decimation=None,
-               rise=None, errors=None):
+               rise=None, high_emissions=False, errors=None):
     self.name = name
     self.__dict__.update(AREAS.loc[name].to_dict())                # c, b, lam, alpha, eta, zeta, P0, flooded...
     self.delta = DELTA[rates or self.country] if delta is None else delta
@@ -87,7 +88,7 @@ class Area():
     self.c = cost*self.c
     self.b = cost*self.b
     self.P0 = flood_today*(start or self.P0)
-    self.eta = rise or self.eta
+    self.eta = rise or (self.eta_high if high_emissions else self.eta)
     if decimation is not None: self.alpha = math.log(10)/decimation
     price = 1 if prices is None else priceRatio(prices)[name]
     self.V0 = price*AREAS.loc[name, material] + people*self.people

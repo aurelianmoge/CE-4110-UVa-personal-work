@@ -1,44 +1,51 @@
 # Who gets protected? Sharing a dike budget fairly
 
-CE 6250 project. **When several places share one flood-protection budget, who gets protected, and what does fairness cost?**
+Final project of CE 6250 (Environmental Systems Modeling and Management, UVA, Fall 2026).
 
-We start from an existing model of one dike (Eijgenraam et al. 2014), reproduce it, and extend it to 31 Dutch and 71 French coastal
-areas that compete for the same money.
+**Question.** When several places share one flood-protection budget, who gets protected, and what does fairness cost?
 
-## Read in this order
+**Approach.** The dike-heightening model of Eijgenraam et al. (2014), solved by dynamic programming over 500 uncertain futures,
+for 31 Dutch and 71 French coastal areas that share one budget (Lagrangian relaxation). On top of the cheapest plans, we compare
+income weights, a minimum level of protection, counting every home the same, and one objective per community, then the French
+and Dutch rules to fund the dikes.
 
-1. `dike_fairness.ipynb`: **the project**, from the original model to the results, in the order of the report
-2. `notes/guide.pdf`: the ideas, the equations, their link with the class, and how to read each figure (study notes written with AI)
-3. `appendix.ipynb`: checks of the data, and extra results
+**Main findings.**
+- Denser areas get more protection. Poorer residents are more at risk on the Dutch coast, less on the French one.
+- Income weights move little money (+3.5% and +1.0% of investment in poorer areas).
+- A 1/1000 minimum costs +0.6% on the Dutch coast and +24.3% on the French one.
+- With local funding only, 14 French areas exceed the legal limit of 40 € per inhabitant; 5 with the French rule, none with the Dutch rule.
 
 ## Files
 
-| File | What it is |
+| File | Content |
 |---|---|
-| `dikes.py` | the model: equations, one area, best plan (dynamic programming), risk aversion, shared budget, fairness rules |
-| `plots.py` | the figures, one function per figure, in the order of the notebooks |
-| `parallel.py` | only saves time: solves several areas at once and remembers the results |
-| `figures/` | 01 to 12: main notebook. A01 to A14: appendix |
-| `data/` | the data; sources and quality of every input in `data/README.md` |
-| `original/` | the code the project started from (example of the Rhodium library), with my notes |
-| `tests/` | checks: same costs as the original model, no cheaper plan nearby, budget and minimum respected |
+| `dike_fairness.ipynb` | the project, in the order of the report |
+| `appendix.ipynb` | data checks and robustness tests |
+| `dikes.py` | the model: equations, one area, DP, CVaR, shared budget, fairness rules |
+| `plots.py` | one function per figure |
+| `parallel.py` | solves areas in parallel and caches the results (`.solved.pkl`) |
+| `data/` | inputs, with the source and quality of each in `data/README.md`; `data/build/` rebuilds them from public data |
+| `original/` | the starting code (Rhodium example), annotated |
+| `tests/` | same costs as the original model, optimality, budget and minimum respected |
 
-## Run it
-
-Open a notebook with the project's `venv` as kernel. The results are already saved in it. A first run takes one to two hours, the next
-ones about a minute, because finished calculations are kept in `.solved.pkl`. Tests (15 seconds):
+## Run
 
 ```bash
-../venv/bin/python -m unittest discover -s tests
+python -m venv venv
+venv/bin/pip install numpy pandas scipy matplotlib jupyter git+https://github.com/Project-Platypus/Rhodium.git
+venv/bin/python -m unittest discover -s tests       # about 10 s
 ```
 
-## What comes from where
+The notebooks are saved with their outputs. A full run takes one to two hours on 4 cores, then about a minute, since results are
+cached until `dikes.py` or `data/areas.csv` change.
 
-| Already done by others | Added in this project |
+## Existing work and additions
+
+| Existing | Added here |
 |---|---|
-| Equations, data of 21 rings, and dynamic programming for simple dikes: Eijgenraam et al. (2014). Python code with another solver (NSGA-II): Rhodium example | our own dynamic programming code, checked against the example; 500 uncertain futures; risk-averse plan (CVaR) |
-| Data of the Dutch coast: Deltares (2011) | data of the French coast, built with the same method |
-| Lagrangian relaxation: Fisher (1981) | one budget shared by many dikes, with one DP per dike |
-| Income weights: Kind et al. (2017). Counting homes: Johnson & Geldner (2023). Fairness principles on the Rhine: Ciullo et al. (2020) | these principles compared with the same budget, in two countries; what the two payment systems change |
+| Model, data of 21 dike rings, DP for one dike (Eijgenraam et al. 2014); NSGA-II code (Rhodium) | own DP code, checked against the example; 500 futures; CVaR |
+| Dutch coast data (Deltares 2011) | French coast data, built with the same method |
+| Lagrangian relaxation (Fisher 1981) | one budget shared by many dikes, one DP per dike |
+| Income weights (Kind et al. 2017), counting homes (Johnson and Geldner 2023) | these rules compared with the same budget, in two countries, with two funding rules |
 
-References: `data/README.md`.
+References are listed in `data/README.md`.
